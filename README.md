@@ -42,6 +42,7 @@ Demonstrates closed-form Dark-Space orthogonal projection (`P_null = I - U_r U_r
 
 ## Documentation & Code Map
 
+- **Patched `llama.cpp` Engine Hooks:** [llama_cpp_patch/README.md](llama_cpp_patch/README.md) (`+717/-3` unified patch against `8e23278`, `llama-membran.{cpp,h}`, `llama-qwen35-{gfm,loop}.{cpp,h}`, and `5` native C++ tools)
 - **Runnable Demo:** [examples/minimal_nullspace_imprint.py](examples/minimal_nullspace_imprint.py)
 - **Mathematics:** [docs/MATHEMATICS.md](docs/MATHEMATICS.md) & [docs/M1_KAPAZITAET.md](docs/M1_KAPAZITAET.md)
 - **Dark-Space, 1M BasinKV, SplitProtoVault & Public SOTA:** [docs/DARKSPACE_AND_CONTEXT.md](docs/DARKSPACE_AND_CONTEXT.md)

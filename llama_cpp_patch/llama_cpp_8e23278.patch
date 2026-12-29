@@ -1,0 +1,1045 @@
+diff --git a/examples/CMakeLists.txt b/examples/CMakeLists.txt
+index 39f802d..f7e0ac5 100644
+--- a/examples/CMakeLists.txt
++++ b/examples/CMakeLists.txt
+@@ -34,6 +34,11 @@ else()
+     add_subdirectory(gen-docs)
+     add_subdirectory(training)
+     add_subdirectory(diffusion)
++    add_subdirectory(membran-verify)
++    add_subdirectory(membran-kvpull)
++    add_subdirectory(membran-pull-e2e)
++    add_subdirectory(membran-real-bench)
++    add_subdirectory(membran-sidechain)
+     if (NOT GGML_BACKEND_DL)
+         add_subdirectory(convert-llama2c-to-ggml)
+         # these examples use the backends directly and cannot be built with dynamic loading
+diff --git a/include/llama.h b/include/llama.h
+index 9cc17a8..392f5a9 100644
+--- a/include/llama.h
++++ b/include/llama.h
+@@ -1768,6 +1768,71 @@ extern "C" {
+             ggml_opt_epoch_callback   callback_train,
+             ggml_opt_epoch_callback   callback_eval);
+ 
++    //
++    // [MEMBRAN v2] Native capture, Symbiont network (snet), and N4 hooks
++    //
++
++    LLAMA_API void llama_membran_clear(struct llama_model * model);
++
++    LLAMA_API void llama_membran_capture_set(
++            struct llama_model * model,
++            const int32_t      * lout_layers,
++            int32_t              n_lout,
++            const int32_t      * qkv_layers,
++            int32_t              n_qkv,
++            bool                 keep_all_rows);
++
++    LLAMA_API const float * llama_membran_capture_get_lout(const struct llama_model * model, int32_t layer, int64_t ne_out[4]);
++    LLAMA_API const float * llama_membran_capture_get_q   (const struct llama_model * model, int32_t layer, int64_t ne_out[4]);
++    LLAMA_API const float * llama_membran_capture_get_k   (const struct llama_model * model, int32_t layer, int64_t ne_out[4]);
++    LLAMA_API const float * llama_membran_capture_get_v   (const struct llama_model * model, int32_t layer, int64_t ne_out[4]);
++
++    LLAMA_API bool llama_membran_snet_load(struct llama_model * model, const char * path);
++    LLAMA_API bool llama_membran_snet_init_null(
++            struct llama_model * model,
++            int32_t              read_layer,
++            int32_t              write_layer,
++            int32_t              hidden_k,
++            int32_t              n_dec,
++            bool                 include_zero_write);
++    LLAMA_API void llama_membran_snet_set_enabled(struct llama_model * model, bool enabled, float write_scale);
++    LLAMA_API const float * llama_membran_snet_get_decisions(const struct llama_model * model, int64_t ne_out[4]);
++    LLAMA_API double llama_membran_snet_last_us(const struct llama_model * model);
++
++    // [MEMBRAN v2] Multi-layer snet-gated Sidechain `mside`
++    LLAMA_API bool llama_membran_mside_init_null(
++            struct llama_model * model,
++            int32_t              read_layer,
++            const int32_t      * write_layers,
++            int32_t              n_write_layers,
++            int32_t              rank,
++            int32_t              hidden_k,
++            int32_t              n_dec,
++            bool                 gated,
++            bool                 include_zero_write);
++    LLAMA_API void llama_membran_mside_set_enabled(
++            struct llama_model * model,
++            bool                 enabled,
++            float                scale,
++            bool                 gated);
++
++    // [MEMBRAN v2 N1] Native Stateful GRU Symbiont Network `symb` (snet-gated, persistent hidden state)
++    LLAMA_API void llama_membran_symb_set_enabled(
++            struct llama_model * model,
++            bool                 enabled,
++            float                scale,
++            bool                 gated);
++    LLAMA_API void llama_membran_symb_reset(struct llama_model * model);
++
++    // [MEMBRAN v2 N4] Global-only KV Pull (operates EXCLUSIVELY on ISWA kv_base: L5/11/17/23 in Bolt E4B; SWA untouched)
++    LLAMA_API size_t llama_membran_kvbase_get_size(struct llama_context * ctx, llama_seq_id seq_id);
++    LLAMA_API size_t llama_membran_kvbase_get_data(struct llama_context * ctx, uint8_t * dst, size_t size, llama_seq_id seq_id);
++    LLAMA_API size_t llama_membran_kvbase_set_data(struct llama_context * ctx, const uint8_t * src, size_t size, llama_seq_id seq_id);
++    LLAMA_API bool   llama_membran_kvbase_seq_rm  (struct llama_context * ctx, llama_seq_id seq_id, llama_pos p0, llama_pos p1);
++    LLAMA_API void   llama_membran_kvbase_seq_add (struct llama_context * ctx, llama_seq_id seq_id, llama_pos p0, llama_pos p1, llama_pos shift);
++    LLAMA_API void   llama_membran_kvbase_seq_cp  (struct llama_context * ctx, llama_seq_id seq_id_src, llama_seq_id seq_id_dst, llama_pos p0, llama_pos p1);
++    LLAMA_API void   llama_membran_kvswa_clear    (struct llama_context * ctx, bool data);
++
+ #ifdef __cplusplus
+ }
+ #endif
+diff --git a/src/CMakeLists.txt b/src/CMakeLists.txt
+index 426c487..af04d1b 100644
+--- a/src/CMakeLists.txt
++++ b/src/CMakeLists.txt
+@@ -11,6 +11,9 @@ file(GLOB LLAMA_MODELS_SOURCES "models/*.cpp")
+ set(LLAMA_CORE_SOURCES
+     llama.cpp
+     llama-adapter.cpp
++    llama-membran.cpp
++    llama-qwen35-loop.cpp
++    llama-qwen35-gfm.cpp
+     llama-arch.cpp
+     llama-batch.cpp
+     llama-chat.cpp
+diff --git a/src/llama-context.cpp b/src/llama-context.cpp
+index 35308bf..8023289 100644
+--- a/src/llama-context.cpp
++++ b/src/llama-context.cpp
+@@ -1,4 +1,8 @@
+ #include "llama-context.h"
++#include "llama-membran.h"
++#include "llama-qwen35-loop.h"
++#include "llama-qwen35-gfm.h"
++#include "llama-kv-cache-iswa.h"
+ 
+ #include "ggml.h"
+ #include "llama-arch.h"
+@@ -1838,6 +1842,20 @@ llm_graph_result * llama_context::process_ubatch(const llama_ubatch & ubatch, ll
+     // in order to correctly reuse a graph, it's full topology has to be uniquely determined by these parameters
+     const auto gparams = graph_params(res, ubatch, mctx, gtype);
+ 
++    uint64_t membran_ver = model.membran ? model.membran->version : 0;
++    if (auto * lw = qwen35_loop_get(model)) {
++        const bool act = qwen35_loop_should_activate(lw, ubatch);
++        membran_ver ^= (uint64_t(act ? 1 : 0) << 62);
++    }
++    auto * gfm_w = qwen35_gfm_get(model);
++    if (gfm_w) {
++        membran_ver ^= qwen35_gfm_prepare_ubatch(gfm_w, ubatch);
++    }
++    if (membran_ver != membran_version_prev) {
++        gf_res_prev_active = nullptr;
++        membran_version_prev = membran_ver;
++    }
++
+     if (!graph_reuse_disable && gf_res_prev_active == res && res->can_reuse(gparams)) {
+         //LLAMA_LOG_DEBUG("%s: reusing previous graph\n", __func__);
+ 
+@@ -1887,6 +1905,15 @@ llm_graph_result * llama_context::process_ubatch(const llama_ubatch & ubatch, ll
+         return nullptr;
+     }
+ 
++    if (model.membran && model.membran->any_readout()) {
++        ggml_backend_sched_synchronize(sched.get());
++        llama_membran_post_compute(*model.membran);
++    }
++    if (gfm_w && gfm_w->loaded) {
++        ggml_backend_sched_synchronize(sched.get());
++        qwen35_gfm_post_compute(gfm_w, res->get_gf());
++    }
++
+     ret = GGML_STATUS_SUCCESS;
+ 
+     return res;
+@@ -5034,6 +5061,84 @@ size_t llama_state_seq_set_data_ext(llama_context * ctx, const uint8_t * src, si
+     return ctx->state_seq_set_data(seq_id, src, size, flags);
+ }
+ 
++// ---- [MEMBRAN v2 N4] Global-only KV Pull (ISWA kv_base ONLY, SWA untouched) ----
++
++static llama_kv_cache_iswa * membran_get_iswa(llama_context * ctx) {
++    if (!ctx) return nullptr;
++    return dynamic_cast<llama_kv_cache_iswa *>(ctx->get_memory());
++}
++
++size_t llama_membran_kvbase_get_size(llama_context * ctx, llama_seq_id seq_id) {
++    auto * iswa = membran_get_iswa(ctx);
++    if (!iswa || !iswa->get_base()) return 0;
++    ctx->synchronize();
++    llama_io_write_dummy io(false);
++    try {
++        iswa->get_base()->state_write(io, seq_id, 0);
++        return io.n_bytes();
++    } catch (const std::exception & err) {
++        LLAMA_LOG_ERROR("%s: %s\n", __func__, err.what());
++        return 0;
++    }
++}
++
++size_t llama_membran_kvbase_get_data(llama_context * ctx, uint8_t * dst, size_t size, llama_seq_id seq_id) {
++    auto * iswa = membran_get_iswa(ctx);
++    if (!iswa || !iswa->get_base() || !dst) return 0;
++    ctx->synchronize();
++    llama_io_write_host io(dst, size);
++    try {
++        iswa->get_base()->state_write(io, seq_id, 0);
++        return io.n_bytes();
++    } catch (const std::exception & err) {
++        LLAMA_LOG_ERROR("%s: %s\n", __func__, err.what());
++        return 0;
++    }
++}
++
++size_t llama_membran_kvbase_set_data(llama_context * ctx, const uint8_t * src, size_t size, llama_seq_id seq_id) {
++    auto * iswa = membran_get_iswa(ctx);
++    if (!iswa || !iswa->get_base() || !src) return 0;
++    ctx->synchronize();
++    llama_io_read_host io(src, size);
++    try {
++        iswa->get_base()->state_read(io, seq_id, 0);
++        return io.n_bytes();
++    } catch (const std::exception & err) {
++        LLAMA_LOG_ERROR("%s: %s\n", __func__, err.what());
++        io.discard();
++        return 0;
++    }
++}
++
++bool llama_membran_kvbase_seq_rm(llama_context * ctx, llama_seq_id seq_id, llama_pos p0, llama_pos p1) {
++    auto * iswa = membran_get_iswa(ctx);
++    if (!iswa || !iswa->get_base()) return false;
++    ctx->synchronize();
++    return iswa->get_base()->seq_rm(seq_id, p0, p1);
++}
++
++void llama_membran_kvbase_seq_add(llama_context * ctx, llama_seq_id seq_id, llama_pos p0, llama_pos p1, llama_pos shift) {
++    auto * iswa = membran_get_iswa(ctx);
++    if (!iswa || !iswa->get_base()) return;
++    ctx->synchronize();
++    iswa->get_base()->seq_add(seq_id, p0, p1, shift);
++}
++
++void llama_membran_kvbase_seq_cp(llama_context * ctx, llama_seq_id seq_id_src, llama_seq_id seq_id_dst, llama_pos p0, llama_pos p1) {
++    auto * iswa = membran_get_iswa(ctx);
++    if (!iswa || !iswa->get_base()) return;
++    ctx->synchronize();
++    iswa->get_base()->seq_cp(seq_id_src, seq_id_dst, p0, p1);
++}
++
++void llama_membran_kvswa_clear(llama_context * ctx, bool data) {
++    auto * iswa = membran_get_iswa(ctx);
++    if (!iswa || !iswa->get_swa()) return;
++    ctx->synchronize();
++    iswa->get_swa()->clear(data);
++}
++
+ size_t llama_state_seq_save_file(llama_context * ctx, const char * filepath, llama_seq_id seq_id, const llama_token * tokens, size_t n_token_count) {
+     ctx->synchronize();
+ 
+diff --git a/src/llama-context.h b/src/llama-context.h
+index 3e3921c..3899fc8 100644
+--- a/src/llama-context.h
++++ b/src/llama-context.h
+@@ -455,6 +455,7 @@ private:
+     llm_graph_result_ptr gf_res_reserve;
+ 
+     llm_graph_result * gf_res_prev_active = nullptr;
++    uint64_t           membran_version_prev = 0;
+ 
+     // host buffer for the model output (logits and embeddings)
+     ggml_backend_buffer_ptr buf_output;
+diff --git a/src/llama-kv-cache-iswa.cpp b/src/llama-kv-cache-iswa.cpp
+index 8ce8e01..f2f9883 100644
+--- a/src/llama-kv-cache-iswa.cpp
++++ b/src/llama-kv-cache-iswa.cpp
+@@ -103,6 +103,7 @@ llama_kv_cache_iswa::llama_kv_cache_iswa(
+             model, no_alloc, hparams, type_k, type_v,
+             v_trans, offload, unified, size_swa, n_seq_max,
+             hparams.n_swa, hparams.swa_type, mem_other_swa, filter_swa, reuse, share);
++    kv_swa->set_swa_full(swa_full);
+ }
+ 
+ void llama_kv_cache_iswa::clear(bool data) {
+diff --git a/src/llama-kv-cache.cpp b/src/llama-kv-cache.cpp
+index c0166d3..9e9f7fe 100644
+--- a/src/llama-kv-cache.cpp
++++ b/src/llama-kv-cache.cpp
+@@ -2374,8 +2374,8 @@ void llama_kv_cache::state_write(llama_io_write_i & io, llama_seq_id seq_id, lla
+             add_cell = add_cell && !cells.is_empty(i);
+             add_cell = add_cell && (seq_id == -1 || cells.seq_has(i, seq_id));
+ 
+-            // check the cell is not SWA-masked
+-            if (add_cell && seq_id != -1) {
++            // check the cell is not SWA-masked (preserve all cells when swa_full=true for exact 0-ULP replay!)
++            if (add_cell && seq_id != -1 && !swa_full) {
+                 const bool is_masked = llama_hparams::is_masked_swa(n_swa, swa_type, cells.pos_get(i), cells.seq_pos_max(seq_id));
+ 
+                 add_cell = !is_masked;
+diff --git a/src/llama-kv-cache.h b/src/llama-kv-cache.h
+index acff46e..95e0bab 100644
+--- a/src/llama-kv-cache.h
++++ b/src/llama-kv-cache.h
+@@ -160,6 +160,7 @@ public:
+     uint32_t get_size()     const;
+     uint32_t get_n_seq_max() const;
+     uint32_t get_n_stream() const;
++    void     set_swa_full(bool v) { swa_full = v; }
+ 
+     bool get_has_shift() const;
+ 
+@@ -274,6 +275,7 @@ public:
+ private:
+     const llama_model & model;
+     const llama_hparams & hparams;
++    bool swa_full = false;
+ 
+     struct kv_layer {
+         // layer index in the model
+diff --git a/src/llama-memory-hybrid.cpp b/src/llama-memory-hybrid.cpp
+index a93e256..1b07f0f 100644
+--- a/src/llama-memory-hybrid.cpp
++++ b/src/llama-memory-hybrid.cpp
+@@ -1,9 +1,79 @@
+ #include "llama-memory-hybrid.h"
+ 
+ #include "llama-impl.h"
++#include "llama-io.h"
+ #include "llama-model.h"
+ #include "llama-context.h"
+ 
++#include <cstdio>
++#include <cstdlib>
++#include <vector>
++
++namespace {
++
++class membran_file_writer : public llama_io_write_i {
++public:
++    explicit membran_file_writer(FILE * f) : fp(f) {}
++    void write(const void * src, size_t size) override {
++        if (size > 0 && std::fwrite(src, 1, size, fp) != size) {
++            throw std::runtime_error("membran_file_writer: write failed");
++        }
++        total += size;
++    }
++    void write_tensor(ggml_tensor * tensor, size_t offset, size_t size) override {
++        std::vector<uint8_t> buf(size);
++        ggml_backend_tensor_get(tensor, buf.data(), offset, size);
++        write(buf.data(), size);
++    }
++    size_t n_bytes() override { return total; }
++private:
++    FILE * fp;
++    size_t total = 0;
++};
++
++class membran_file_reader : public llama_io_read_i {
++public:
++    explicit membran_file_reader(FILE * f) : fp(f) {}
++    void read(void * dst, size_t size) override {
++        if (size > 0 && std::fread(dst, 1, size, fp) != size) {
++            throw std::runtime_error("membran_file_reader: read failed");
++        }
++        total += size;
++    }
++    void read_tensor(ggml_tensor * tensor, size_t offset, size_t size) override {
++        std::vector<uint8_t> buf(size);
++        read(buf.data(), size);
++        ggml_backend_tensor_set(tensor, buf.data(), offset, size);
++    }
++    size_t n_bytes() override { return total; }
++private:
++    FILE * fp;
++    size_t total = 0;
++};
++
++static void membran_maybe_inject_recr(llama_memory_recurrent * mem_recr, llama_seq_id seq_id) {
++    const char * path = std::getenv("MEMBRAN_RECR_INJECT");
++    if (!path || path[0] == '\0' || seq_id != 0) {
++        return;
++    }
++    FILE * fp = std::fopen(path, "rb");
++    if (!fp) {
++        LLAMA_LOG_ERROR("[MEMBRAN-RECR] cannot open %s\n", path);
++        return;
++    }
++    try {
++        membran_file_reader reader(fp);
++        mem_recr->state_read(reader, 0, 0);
++        LLAMA_LOG_INFO("[MEMBRAN-RECR] injected %.2f MiB constant-size DeltaNet state into seq 0 (0 KV tokens in mem_attn)\n",
++            reader.n_bytes() / (1024.0 * 1024.0));
++    } catch (const std::exception & e) {
++        LLAMA_LOG_ERROR("[MEMBRAN-RECR] inject failed: %s\n", e.what());
++    }
++    std::fclose(fp);
++}
++
++} // namespace
++
+ //
+ // llama_memory_hybrid
+ //
+@@ -141,6 +211,9 @@ bool llama_memory_hybrid::get_can_shift() const {
+ void llama_memory_hybrid::clear(bool data) {
+     mem_attn->clear(data);
+     mem_recr->clear(data);
++    if (data) {
++        membran_maybe_inject_recr(mem_recr.get(), 0);
++    }
+ }
+ 
+ bool llama_memory_hybrid::seq_rm(llama_seq_id seq_id, llama_pos p0, llama_pos p1) {
+@@ -149,7 +222,11 @@ bool llama_memory_hybrid::seq_rm(llama_seq_id seq_id, llama_pos p0, llama_pos p1
+     if (!mem_recr->seq_rm(seq_id, p0, p1)) {
+         return false;
+     }
+-    return mem_attn->seq_rm(seq_id, p0, p1);
++    const bool ok = mem_attn->seq_rm(seq_id, p0, p1);
++    if (ok && seq_id == 0 && p0 <= 0 && p1 < 0) {
++        membran_maybe_inject_recr(mem_recr.get(), 0);
++    }
++    return ok;
+ }
+ 
+ void llama_memory_hybrid::seq_cp(llama_seq_id seq_id_src, llama_seq_id seq_id_dst, llama_pos p0, llama_pos p1) {
+@@ -193,6 +270,22 @@ std::map<ggml_backend_buffer_type_t, size_t> llama_memory_hybrid::memory_breakdo
+ void llama_memory_hybrid::state_write(llama_io_write_i & io, llama_seq_id seq_id, llama_state_seq_flags flags) const {
+     mem_attn->state_write(io, seq_id, flags);
+     mem_recr->state_write(io, seq_id, flags);
++
++    const char * dump_path = std::getenv("MEMBRAN_RECR_DUMP");
++    if (dump_path && dump_path[0] != '\0' && seq_id == 0) {
++        FILE * fp = std::fopen(dump_path, "wb");
++        if (fp) {
++            try {
++                membran_file_writer writer(fp);
++                mem_recr->state_write(writer, seq_id, 0);
++                LLAMA_LOG_INFO("[MEMBRAN-RECR] dumped %.2f MiB pure DeltaNet state to %s\n",
++                    writer.n_bytes() / (1024.0 * 1024.0), dump_path);
++            } catch (const std::exception & e) {
++                LLAMA_LOG_ERROR("[MEMBRAN-RECR] dump failed: %s\n", e.what());
++            }
++            std::fclose(fp);
++        }
++    }
+ }
+ 
+ void llama_memory_hybrid::state_read(llama_io_read_i & io, llama_seq_id seq_id, llama_state_seq_flags flags) {
+diff --git a/src/llama-memory-recurrent.cpp b/src/llama-memory-recurrent.cpp
+index 0af0557..c1c2b7a 100644
+--- a/src/llama-memory-recurrent.cpp
++++ b/src/llama-memory-recurrent.cpp
+@@ -1250,6 +1250,9 @@ bool llama_memory_recurrent::state_read_data(llama_io_read_i & io, uint32_t cell
+         if (cell_count) {
+             // Read and set the keys for the whole cell range
+             io.read_tensor(r_l[il], head * r_size_row, cell_count * r_size_row);
++            if (const char * ao = std::getenv("MEMBRAN_ATTN_ONLY_PULL"); ao && ao[0] == '1') {
++                ggml_backend_tensor_memset(r_l[il], 0, head * r_size_row, cell_count * r_size_row);
++            }
+         }
+ 
+         if (p_l[il] != nullptr) {
+@@ -1294,6 +1297,9 @@ bool llama_memory_recurrent::state_read_data(llama_io_read_i & io, uint32_t cell
+             if (cell_count) {
+                 // Read and set the values for the whole cell range
+                 io.read_tensor(s_l[il], head * s_size_row, cell_count * s_size_row);
++                if (const char * ao = std::getenv("MEMBRAN_ATTN_ONLY_PULL"); ao && ao[0] == '1') {
++                    ggml_backend_tensor_memset(s_l[il], 0, head * s_size_row, cell_count * s_size_row);
++                }
+             }
+         }
+     } else {
+diff --git a/src/llama-model.cpp b/src/llama-model.cpp
+index f06ea2e..9851298 100644
+--- a/src/llama-model.cpp
++++ b/src/llama-model.cpp
+@@ -1,4 +1,5 @@
+ #include "llama-model.h"
++#include "llama-membran.h"
+ 
+ #include "llama-arch.h"
+ #include "llama-ext.h"
+diff --git a/src/llama-model.h b/src/llama-model.h
+index c333446..cff34b4 100644
+--- a/src/llama-model.h
++++ b/src/llama-model.h
+@@ -997,6 +997,9 @@ struct llama_model {
+     // for keeping track of associated LoRA adapters
+     std::unordered_set<llama_adapter_lora *> loras;
+ 
++    // [MEMBRAN v2] optional native capture / snet / N4 hooks (nullptr = untouched upstream)
++    std::unique_ptr<struct llama_membran> membran;
++
+     // which tensors can be prefetched - driven by TENSOR_READ_LAZY
+     std::unordered_set<const ggml_tensor *> can_prefetch;
+ 
+diff --git a/src/models/gemma4.cpp b/src/models/gemma4.cpp
+index 2af261d..27f96d5 100644
+--- a/src/models/gemma4.cpp
++++ b/src/models/gemma4.cpp
+@@ -1,6 +1,9 @@
+ #include "models.h"
++#include "llama-membran.h"
+ #include "llama-impl.h"
+ 
++#include <cstdlib>
++
+ void llama_model_gemma4::load_arch_hparams(llama_model_loader & ml) {
+     hparams.swa_type = LLAMA_SWA_TYPE_STANDARD;
+     ml.get_arr(LLM_KV_ATTENTION_SLIDING_WINDOW_PATTERN, hparams.is_swa_impl);
+@@ -186,6 +189,11 @@ llama_model_gemma4::graph::graph(const llm_graph_params & params) :
+     ggml_tensor * cur;
+     ggml_tensor * inpL;
+ 
++    const llama_membran * mb = (model.membran && model.membran->any_active()) ? model.membran.get() : nullptr;
++    if (mb) {
++        mb->reset_graph_nodes();
++    }
++
+     // do the PLE first to guarantee it is done in the host buffer
+     // ref: https://github.com/ggml-org/llama.cpp/pull/30160
+     ggml_tensor * inp_per_layer = nullptr;
+@@ -227,6 +235,9 @@ llama_model_gemma4::graph::graph(const llm_graph_params & params) :
+     for (int il = (int) hparams.n_layer_kv_from_start; prune_shared && il <= n_layer; ++il) {
+         prune_shared = !cparams.embeddings_layer_inp[il];
+     }
++    if (mb && mb->needs_disable_prune_shared((int) hparams.n_layer_kv_from_start)) {
++        prune_shared = false;
++    }
+ 
+     int64_t n_rows = n_tokens;
+ 
+@@ -234,6 +245,43 @@ llama_model_gemma4::graph::graph(const llm_graph_params & params) :
+     ggml_tensor * inp_prune_keep = nullptr;
+     ggml_tensor * inp_out_ids = prune_shared ? nullptr : build_inp_out_ids();
+ 
++    // [MEMBRAN] Optional damped Euler looping strictly inside KV-sharing layers (L24..L40, zero KV writes).
++    // Inactive when MEMBRAN_LOOP_PASSES is unset or <= 1 -> zero extra graph ops, bit-identical.
++    int   membran_loop_passes = 1;
++    int   membran_loop_start  = (int) hparams.n_layer_kv_from_start;
++    int   membran_loop_end    = n_layer - 2; // leave final layer as clean coda
++    float membran_loop_alpha  = 0.5f;
++    if (const char * env_p = std::getenv("MEMBRAN_LOOP_PASSES")) {
++        membran_loop_passes = std::atoi(env_p);
++    }
++    if (membran_loop_passes > 1) {
++        if (const char * env_s = std::getenv("MEMBRAN_LOOP_START")) {
++            membran_loop_start = std::atoi(env_s);
++        }
++        if (const char * env_e = std::getenv("MEMBRAN_LOOP_END")) {
++            membran_loop_end = std::atoi(env_e);
++        }
++        if (const char * env_a = std::getenv("MEMBRAN_LOOP_ALPHA")) {
++            membran_loop_alpha = std::strtof(env_a, nullptr);
++        }
++        if (membran_loop_start < (int) hparams.n_layer_kv_from_start) {
++            membran_loop_start = (int) hparams.n_layer_kv_from_start;
++        }
++        if (membran_loop_end >= n_layer - 1) {
++            membran_loop_end = n_layer - 2;
++        }
++        if (membran_loop_start > membran_loop_end) {
++            membran_loop_passes = 1;
++        } else {
++            static bool logged_loop = false;
++            if (!logged_loop) {
++                logged_loop = true;
++                LLAMA_LOG_INFO("[MEMBRAN-LOOP] active: passes=%d layers=L%d..L%d alpha=%.3f (KV-shared only, zero KV writes)\n",
++                        membran_loop_passes, membran_loop_start, membran_loop_end, membran_loop_alpha);
++            }
++        }
++    }
++
+     for (int il = 0; il < n_layer; ++il) {
+         if (prune_shared && il == (int) hparams.n_layer_kv_from_start) {
+             ggml_tensor * full     = inp_attn->self_attn_mask.raw;
+@@ -262,6 +310,12 @@ llama_model_gemma4::graph::graph(const llm_graph_params & params) :
+ 
+             inpL = ggml_get_rows(ctx0, inpL, inp_prune_ids);
+             inp_pos = ggml_reshape_1d(ctx0, ggml_get_rows(ctx0, ggml_reshape_2d(ctx0, inp_pos, 1, n_tokens), inp_prune_ids), n_rows);
++            if (mb && mb->snet_h_node != nullptr) {
++                mb->snet_h_node = ggml_get_rows(ctx0, mb->snet_h_node, inp_prune_ids);
++            }
++            if (mb && mb->mside_gate_node != nullptr) {
++                mb->mside_gate_node = ggml_get_rows(ctx0, mb->mside_gate_node, inp_prune_ids);
++            }
+ 
+             inp_attn_prune.self_attn_mask.raw = prune_input->out_mask;
+             inp_attn_prune.self_attn_mask_swa.raw = prune_input->out_mask_swa;
+@@ -295,6 +349,14 @@ llama_model_gemma4::graph::graph(const llm_graph_params & params) :
+             Qcur = build_lora_mm(model.layers[il].wq, cur);
+         }
+         {
++            if (mb && mb->has_q_adapter(il)) {
++                ggml_tensor * q_tmp = ggml_mul_mat(ctx0, mb->q_A[il], cur);
++                ggml_tensor * q_upd = ggml_mul_mat(ctx0, mb->q_B[il], q_tmp);
++                if (mb->q_alpha != 1.0f) {
++                    q_upd = ggml_scale(ctx0, q_upd, mb->q_alpha);
++                }
++                Qcur = ggml_add(ctx0, Qcur, q_upd);
++            }
+             cb(Qcur, "Qcur", il);
+ 
+             Qcur = ggml_reshape_3d(ctx0, Qcur, n_embd_head, n_head, n_rows);
+@@ -304,6 +366,16 @@ llama_model_gemma4::graph::graph(const llm_graph_params & params) :
+ 
+             Qcur = build_rope(Qcur, inp_pos, il);
+             cb(Qcur, "Qcur_pos", il);
++
++            if (mb) {
++                const int qkv_idx = mb->find_cap_qkv(il);
++                if (qkv_idx >= 0) {
++                    ggml_tensor * q_cap = ggml_cont(ctx0, Qcur);
++                    ggml_set_output(q_cap);
++                    ggml_build_forward_expand(gf, q_cap);
++                    mb->cap_q_nodes[qkv_idx] = q_cap;
++                }
++            }
+         }
+ 
+         // self-attention
+@@ -339,6 +411,20 @@ llama_model_gemma4::graph::graph(const llm_graph_params & params) :
+ 
+             cb(Kcur, "Kcur_pos", il);
+ 
++            if (mb) {
++                const int qkv_idx = mb->find_cap_qkv(il);
++                if (qkv_idx >= 0) {
++                    ggml_tensor * k_cap = ggml_cont(ctx0, Kcur);
++                    ggml_tensor * v_cap = ggml_cont(ctx0, Vcur);
++                    ggml_set_output(k_cap);
++                    ggml_set_output(v_cap);
++                    ggml_build_forward_expand(gf, k_cap);
++                    ggml_build_forward_expand(gf, v_cap);
++                    mb->cap_k_nodes[qkv_idx] = k_cap;
++                    mb->cap_v_nodes[qkv_idx] = v_cap;
++                }
++            }
++
+             cur = build_attn(inp_attn, model.layers[il].wo,
+                     nullptr, Qcur, Kcur, Vcur, nullptr, nullptr, nullptr,
+                     hparams.f_attention_scale, il);
+@@ -353,6 +439,9 @@ llama_model_gemma4::graph::graph(const llm_graph_params & params) :
+         if (!prune_shared && il == n_layer - 1 && crop_before_nextn(inp_out_ids)) {
+             cur  = ggml_get_rows(ctx0,  cur, inp_out_ids);
+             inpL = ggml_get_rows(ctx0, inpL, inp_out_ids);
++            if (mb && mb->mside_gate_node != nullptr) {
++                mb->mside_gate_node = ggml_get_rows(ctx0, mb->mside_gate_node, inp_out_ids);
++            }
+         }
+         cur = build_norm(cur,
+                 model.layers[il].attn_post_norm, nullptr,
+@@ -470,8 +559,217 @@ llama_model_gemma4::graph::graph(const llm_graph_params & params) :
+         cur = build_cvec(cur, il);
+         cb(cur, "l_out", il);
+ 
++        if (mb) {
++            const int lout_idx = mb->find_cap_lout(il);
++            if (lout_idx >= 0) {
++                ggml_tensor * l_cap = ggml_cont(ctx0, cur);
++                ggml_set_output(l_cap);
++                ggml_build_forward_expand(gf, l_cap);
++                mb->cap_lout_nodes[lout_idx] = l_cap;
++            }
++            if (mb->snet_active() && il == mb->snet_read_layer) {
++                ggml_tensor * x = cur;
++                if (mb->snet_mu) {
++                    x = ggml_sub(ctx0, x, mb->snet_mu);
++                }
++                if (mb->snet_inv_sd) {
++                    x = ggml_mul(ctx0, x, mb->snet_inv_sd);
++                }
++                ggml_tensor * h = ggml_mul_mat(ctx0, mb->snet_W1, x);
++                if (mb->snet_b1) {
++                    h = ggml_add(ctx0, h, mb->snet_b1);
++                }
++                h = (mb->snet_act == 1) ? ggml_silu(ctx0, h) : ggml_relu(ctx0, h);
++                mb->snet_h_node = h;
++
++                ggml_tensor * dec = ggml_mul_mat(ctx0, mb->snet_W2, h);
++                if (mb->snet_b2) {
++                    dec = ggml_add(ctx0, dec, mb->snet_b2);
++                }
++                ggml_set_output(dec);
++                ggml_build_forward_expand(gf, dec);
++                mb->snet_dec_node = dec;
++
++                if (mb->needs_gate_node()) {
++                    const int64_t gidx = mb->mside_active() ? mb->mside_gate_idx : mb->symb_gate_idx;
++                    ggml_tensor * g_raw = ggml_view_2d(ctx0, dec, 1, dec->ne[1], dec->nb[1], (size_t) gidx * dec->nb[0]);
++                    mb->mside_gate_node = ggml_clamp(ctx0, ggml_cont(ctx0, g_raw), 0.0f, 1.0f);
++                }
++            }
++            if (mb->snet_writes_at(il) && mb->snet_h_node != nullptr) {
++                ggml_tensor * delta = ggml_mul_mat(ctx0, mb->snet_Wwrite, mb->snet_h_node);
++                if (mb->snet_write_scale != 1.0f) {
++                    delta = ggml_scale(ctx0, delta, mb->snet_write_scale);
++                }
++                cur = ggml_add(ctx0, cur, delta);
++            }
++            const int mside_idx = mb->find_mside_layer(il);
++            if (mside_idx >= 0) {
++                const auto & L = mb->mside_layers[mside_idx];
++                ggml_tensor * mdelta = nullptr;
++                if (L.A && L.B) {
++                    ggml_tensor * xin = cur;
++                    if (L.mu) {
++                        xin = ggml_sub(ctx0, xin, L.mu);
++                    }
++                    ggml_tensor * z = ggml_mul_mat(ctx0, L.A, xin);
++                    if (mb->mside_act == 1) {
++                        z = ggml_relu(ctx0, z);
++                    } else if (mb->mside_act == 2) {
++                        z = ggml_silu(ctx0, z);
++                    }
++                    mdelta = ggml_mul_mat(ctx0, L.B, z);
++                }
++                if (L.d) {
++                    if (mdelta) {
++                        mdelta = ggml_add(ctx0, mdelta, L.d);
++                    } else {
++                        mdelta = ggml_repeat(ctx0, L.d, cur);
++                    }
++                }
++                if (mdelta) {
++                    const float eff_scale = mb->mside_scale * L.scale;
++                    if (eff_scale != 1.0f) {
++                        mdelta = ggml_scale(ctx0, mdelta, eff_scale);
++                    }
++                    if (mb->mside_gated && mb->mside_gate_node != nullptr) {
++                        mdelta = ggml_mul(ctx0, mdelta, mb->mside_gate_node);
++                    }
++                    cur = ggml_add(ctx0, cur, mdelta);
++                }
++            }
++            if (mb->symb_writes_at(il)) {
++                const int64_t H = mb->symb_hidden;
++                const int64_t T = cur->ne[1];
++                ggml_tensor * xin = mb->symb_mu ? ggml_sub(ctx0, cur, mb->symb_mu) : cur;
++                ggml_tensor * u = ggml_mul_mat(ctx0, mb->symb_W_in, xin);
++                if (mb->symb_b_in) {
++                    u = ggml_add(ctx0, u, mb->symb_b_in);
++                }
++                u = ggml_silu(ctx0, u);
++                ggml_tensor * gi = ggml_mul_mat(ctx0, mb->symb_W_ih, u);
++                if (mb->symb_b_ih) {
++                    gi = ggml_add(ctx0, gi, mb->symb_b_ih);
++                }
++
++                ggml_tensor * h = mb->symb_h_dev;
++                ggml_tensor * s_all = nullptr;
++                const size_t h_bytes = (size_t) H * sizeof(float);
++                for (int64_t t = 0; t < T; ++t) {
++                    ggml_tensor * gi_r = ggml_view_1d(ctx0, gi, H, (size_t) t * gi->nb[1] + 0 * h_bytes);
++                    ggml_tensor * gi_z = ggml_view_1d(ctx0, gi, H, (size_t) t * gi->nb[1] + 1 * h_bytes);
++                    ggml_tensor * gi_n = ggml_view_1d(ctx0, gi, H, (size_t) t * gi->nb[1] + 2 * h_bytes);
++
++                    ggml_tensor * gh = ggml_mul_mat(ctx0, mb->symb_W_hh, h);
++                    if (mb->symb_b_hh) {
++                        gh = ggml_add(ctx0, gh, mb->symb_b_hh);
++                    }
++                    ggml_tensor * gh_r = ggml_view_1d(ctx0, gh, H, 0 * h_bytes);
++                    ggml_tensor * gh_z = ggml_view_1d(ctx0, gh, H, 1 * h_bytes);
++                    ggml_tensor * gh_n = ggml_view_1d(ctx0, gh, H, 2 * h_bytes);
++
++                    ggml_tensor * r = ggml_sigmoid(ctx0, ggml_add(ctx0, gi_r, gh_r));
++                    ggml_tensor * z = ggml_sigmoid(ctx0, ggml_add(ctx0, gi_z, gh_z));
++                    ggml_tensor * n = ggml_tanh(ctx0, ggml_add(ctx0, gi_n, ggml_mul(ctx0, r, gh_n)));
++                    ggml_tensor * h_new = ggml_add(ctx0, n, ggml_mul(ctx0, z, ggml_sub(ctx0, h, n)));
++
++                    if (mb->symb_gated && mb->mside_gate_node != nullptr) {
++                        ggml_tensor * g_t = ggml_view_1d(ctx0, mb->mside_gate_node, 1, (size_t) t * mb->mside_gate_node->nb[1]);
++                        h = ggml_add(ctx0, h, ggml_mul(ctx0, ggml_sub(ctx0, h_new, h), g_t));
++                    } else {
++                        h = h_new;
++                    }
++                    ggml_tensor * h_col = ggml_reshape_2d(ctx0, h, H, 1);
++                    s_all = s_all ? ggml_concat(ctx0, s_all, h_col, 1) : h_col;
++                }
++                ggml_tensor * h_out = ggml_cont(ctx0, h);
++                ggml_set_output(h_out);
++                ggml_build_forward_expand(gf, h_out);
++                mb->symb_h_out_node = h_out;
++
++                ggml_tensor * sdelta = ggml_mul_mat(ctx0, mb->symb_W_out, s_all);
++                if (mb->symb_b_out) {
++                    sdelta = ggml_add(ctx0, sdelta, mb->symb_b_out);
++                }
++                if (mb->symb_scale != 1.0f) {
++                    sdelta = ggml_scale(ctx0, sdelta, mb->symb_scale);
++                }
++                if (mb->symb_gated && mb->mside_gate_node != nullptr) {
++                    sdelta = ggml_mul(ctx0, sdelta, mb->mside_gate_node);
++                }
++                cur = ggml_add(ctx0, cur, sdelta);
++            }
++        }
++
+         // input for next layer
+         inpL = cur;
++
++        // [MEMBRAN] Extra damped Euler loop passes strictly over KV-sharing layers [membran_loop_start .. membran_loop_end]
++        if (membran_loop_passes > 1 && il == membran_loop_end) {
++            for (int lpass = 1; lpass < membran_loop_passes; ++lpass) {
++                ggml_tensor * h_pass_in = inpL;
++                ggml_tensor * cur_lp = inpL;
++                for (int jl = membran_loop_start; jl <= membran_loop_end; ++jl) {
++                    const int64_t lp_embd_head = hparams.n_embd_head_k(jl);
++                    const int64_t lp_head      = hparams.n_head(jl);
++                    ggml_tensor * lp_in = cur_lp;
++
++                    ggml_tensor * lp_cur = build_norm(lp_in, model.layers[jl].attn_norm, nullptr, LLM_NORM_RMS, jl);
++
++                    ggml_tensor * lp_Q;
++                    if (model.layers[jl].wqkv) {
++                        ggml_tensor * lp_qkv = build_lora_mm(model.layers[jl].wqkv, lp_cur);
++                        const int64_t q_dim = lp_embd_head * lp_head;
++                        lp_Q = ggml_cont(ctx0, ggml_view_2d(ctx0, lp_qkv, q_dim, n_rows, lp_qkv->nb[1], 0));
++                    } else {
++                        lp_Q = build_lora_mm(model.layers[jl].wq, lp_cur);
++                    }
++                    lp_Q = ggml_reshape_3d(ctx0, lp_Q, lp_embd_head, lp_head, n_rows);
++                    lp_Q = build_norm(lp_Q, model.layers[jl].attn_q_norm, nullptr, LLM_NORM_RMS, jl);
++                    lp_Q = build_rope(lp_Q, inp_pos, jl);
++
++                    // Guaranteed KV-shared layer (jl >= n_layer_kv_from_start): reads shared KV, writes nothing
++                    lp_cur = build_attn(inp_attn, model.layers[jl].wo, nullptr,
++                            lp_Q, nullptr, nullptr, nullptr, nullptr, nullptr, hparams.f_attention_scale, jl);
++                    lp_cur = build_norm(lp_cur, model.layers[jl].attn_post_norm, nullptr, LLM_NORM_RMS, jl);
++                    ggml_tensor * lp_attn_out = ggml_add(ctx0, lp_cur, lp_in);
++
++                    lp_cur = build_norm(lp_attn_out, model.layers[jl].ffn_norm, nullptr, LLM_NORM_RMS, jl);
++                    lp_cur = build_ffn(lp_cur,
++                            model.layers[jl].ffn_up,   nullptr,
++                            model.layers[jl].ffn_gate, nullptr,
++                            model.layers[jl].ffn_down, nullptr,
++                            nullptr,
++                            LLM_FFN_GELU, LLM_FFN_PAR, jl);
++                    lp_cur = build_norm(lp_cur, model.layers[jl].ffn_post_norm, nullptr, LLM_NORM_RMS, -1);
++                    lp_cur = ggml_add(ctx0, lp_cur, lp_attn_out);
++
++                    if (inp_per_layer) {
++                        ggml_tensor * lp_pe_in = lp_cur;
++                        lp_cur = build_lora_mm(model.layers[jl].per_layer_inp_gate, lp_cur);
++                        lp_cur = ggml_gelu(ctx0, lp_cur);
++                        ggml_tensor * lp_ple = gemma4_view_2d_slice(ctx0, inp_per_layer, jl);
++                        if (prune_shared) {
++                            lp_ple = ggml_get_rows(ctx0, lp_ple, inp_prune_ids);
++                        }
++                        lp_cur = ggml_mul(ctx0, lp_cur, lp_ple);
++                        lp_cur = build_lora_mm(model.layers[jl].per_layer_proj, lp_cur);
++                        lp_cur = build_norm(lp_cur, model.layers[jl].per_layer_post_norm, nullptr, LLM_NORM_RMS, jl);
++                        lp_cur = ggml_add(ctx0, lp_pe_in, lp_cur);
++                    }
++                    if (model.layers[jl].out_scale) {
++                        lp_cur = ggml_mul(ctx0, lp_cur, model.layers[jl].out_scale);
++                    }
++                    cur_lp = lp_cur;
++                }
++                if (membran_loop_alpha == 1.0f) {
++                    inpL = cur_lp;
++                } else {
++                    ggml_tensor * diff = ggml_sub(ctx0, cur_lp, h_pass_in);
++                    inpL = ggml_add(ctx0, h_pass_in, ggml_scale(ctx0, diff, membran_loop_alpha));
++                }
++            }
++        }
+     }
+     cur = inpL;
+     if (prune_shared) {
+diff --git a/src/models/lfm3.cpp b/src/models/lfm3.cpp
+index 273e160..b1a7dbb 100644
+--- a/src/models/lfm3.cpp
++++ b/src/models/lfm3.cpp
+@@ -1,6 +1,8 @@
+ #include "models.h"
+ #include "../llama-memory-hybrid-iswa.h"
+ 
++#include <cstdlib>
++
+ void llama_model_lfm3::load_arch_hparams(llama_model_loader & ml) {
+     ml.get_key(LLM_KV_SHORTCONV_L_CACHE,           hparams.n_shortconv_l_cache);
+     ml.get_key(LLM_KV_ATTENTION_LAYERNORM_RMS_EPS, hparams.f_norm_rms_eps);
+@@ -149,6 +151,14 @@ llama_model_lfm3::graph<decision>::graph(const llm_graph_params & params) :
+     ggml_tensor * inp_out_ids = build_inp_out_ids();
+ 
+     for (int il = 0; il < n_layer; ++il) {
++        // The eval callback runs on the live block output before both consumers.
++        // KEEP leaves the original tensor and graph untouched.
++        if (!decision && il == 15 && cparams.cb_eval) {
++            const char * port = std::getenv("MEMBRAN_LFM3_H14_RETURN");
++            if (port && port[0] == '1' && port[1] == '\0') {
++                cb(cur, "lfm3_return", il - 1);
++            }
++        }
+         res->t_layer_inp[il] = cur;
+ 
+         auto * prev_cur = cur;
+diff --git a/src/models/qwen35.cpp b/src/models/qwen35.cpp
+index 542e150..df3e1cb 100644
+--- a/src/models/qwen35.cpp
++++ b/src/models/qwen35.cpp
+@@ -1,5 +1,8 @@
+ #include "models.h"
+ #include "llama-memory-recurrent.h"
++#include "llama-qwen35-loop.h"
++#include "llama-qwen35-gfm.h"
++#include <cmath>
+ 
+ void llama_model_qwen35::load_arch_hparams(llama_model_loader & ml) {
+     ml.get_key(LLM_KV_ATTENTION_LAYERNORM_RMS_EPS,       hparams.f_norm_rms_eps);
+@@ -159,10 +162,23 @@ llama_model_qwen35::graph::graph(const llm_graph_params & params) :
+     ggml_tensor * inp_pos     = build_inp_pos();
+     ggml_tensor * inp_out_ids = build_inp_out_ids();
+ 
++    auto * loop_w = qwen35_loop_get(model);
++    const bool loop_active = (loop_w != nullptr && loop_w->gate_active);
++    ggml_tensor * loop_anchor = nullptr;
++
++    auto * gfm_w = qwen35_gfm_get(model);
++    if (gfm_w) {
++        gfm_w->read_proj_by_gf[gf] = nullptr;
++    }
++
+     // MTP/NextN layers are loaded as extra decoder blocks but not executed in the main pass.
+     for (int il = 0; il < n_layer; ++il) {
+         res->t_layer_inp[il] = inpL;
+ 
++        if (loop_active && il == (int) loop_w->loop_start) {
++            loop_anchor = inpL;
++        }
++
+         ggml_tensor * inpSA = inpL;
+ 
+         cur = build_norm(inpL, model.layers[il].attn_norm, nullptr, LLM_NORM_RMS, il);
+@@ -199,6 +215,19 @@ llama_model_qwen35::graph::graph(const llm_graph_params & params) :
+         cur = build_layer_ffn(attn_post_norm, il);
+         cb(cur, "ffn_out", il);
+ 
++        // [MEMBRAN-Loop v1] Permanent Pass-0 Matrix-Fix Imprint (only when g_dock == 1)
++        if (loop_active && loop_w->imprint_scale != 0.0f &&
++            il >= (int) loop_w->imprint_start && il < (int) loop_w->imprint_end) {
++            const uint32_t k = (uint32_t) (il - (int) loop_w->imprint_start);
++            ggml_tensor * imp = ggml_mul_mat(ctx0, loop_w->imprint_A[k], attn_post_norm);
++            imp = ggml_silu(ctx0, imp);
++            imp = ggml_mul_mat(ctx0, loop_w->imprint_B[k], imp);
++            if (loop_w->imprint_scale != 1.0f) {
++                imp = ggml_scale(ctx0, imp, loop_w->imprint_scale);
++            }
++            cur = ggml_add(ctx0, cur, imp);
++        }
++
+         // Residual connection for FFN - add to the tensor from before post_attention_layernorm
+         cur = ggml_add(ctx0, cur, ffn_residual);
+         cb(cur, "post_ffn", il);
+@@ -206,8 +235,76 @@ llama_model_qwen35::graph::graph(const llm_graph_params & params) :
+         cur = build_cvec(cur, il);
+         cb(cur, "l_out", il);
+ 
++        // [MEMBRAN GFM-Symbiont v1] Native read projection (untouched residual) + optional gated write
++        if (gfm_w && gfm_w->loaded) {
++            if (il == (int) gfm_w->read_layer) {
++                ggml_tensor * gfm_proj = ggml_mul_mat(ctx0, gfm_w->P_read, cur);
++                ggml_set_output(gfm_proj);
++                ggml_build_forward_expand(gf, gfm_proj);
++                gfm_w->read_proj_by_gf[gf] = gfm_proj;
++            }
++            if (gfm_w->write_active && il == (int) gfm_w->write_layer) {
++                cur = ggml_add(ctx0, cur, gfm_w->write_delta_dev);
++            }
++        }
++
+         // Input for next layer
+         inpL = cur;
++
++        // [MEMBRAN-Loop v1] Native Workspace-Loop (WorkspaceEntry + frozen SwiGLU FFN reuse + CrossPassMixer + LoopCD-Hidden)
++        if (loop_active && loop_w->n_passes > 1 && loop_w->loop_scale != 0.0f &&
++            il == (int) loop_w->loop_end - 1 && loop_anchor != nullptr) {
++            ggml_tensor * s_0    = inpL;
++            ggml_tensor * s_prev = inpL;
++            const uint32_t n_loop_layers = loop_w->loop_end - loop_w->loop_start;
++
++            for (int p = 1; p < loop_w->n_passes; ++p) {
++                ggml_tensor * sn = build_norm(s_prev,      loop_w->entry_norm_s, nullptr, LLM_NORM_RMS, -1);
++                ggml_tensor * an = build_norm(loop_anchor, loop_w->entry_norm_a, nullptr, LLM_NORM_RMS, -1);
++                ggml_tensor * cat_sa  = ggml_concat(ctx0, sn, an, /*dim=*/ 0);
++                ggml_tensor * delta_e = ggml_mul_mat(ctx0, loop_w->entry_A, cat_sa);
++                delta_e = ggml_silu(ctx0, delta_e);
++                delta_e = ggml_mul_mat(ctx0, loop_w->entry_B, delta_e);
++                if (loop_w->loop_scale != 1.0f) {
++                    delta_e = ggml_scale(ctx0, delta_e, loop_w->loop_scale);
++                }
++
++                ggml_tensor * x = ggml_add(ctx0, s_prev, delta_e);
++                const float g_anc = std::tanh(loop_w->entry_g_anchor[p]) * loop_w->loop_scale;
++                if (g_anc != 0.0f) {
++                    ggml_tensor * diff_a = ggml_sub(ctx0, loop_anchor, s_prev);
++                    x = ggml_add(ctx0, x, ggml_scale(ctx0, diff_a, g_anc));
++                }
++
++                for (uint32_t k = 0; k < n_loop_layers; ++k) {
++                    const int lil = (int) (loop_w->loop_start + k);
++                    ggml_tensor * xn = build_norm(x, model.layers[lil].attn_post_norm, nullptr, LLM_NORM_RMS, lil);
++                    const float g_ffn = std::tanh(loop_w->loop_gate[p * n_loop_layers + k]) * loop_w->loop_scale;
++                    if (g_ffn != 0.0f) {
++                        ggml_tensor * f_out = build_layer_ffn(xn, lil);
++                        x = ggml_add(ctx0, x, ggml_scale(ctx0, f_out, g_ffn));
++                    }
++                    const float g_mix = loop_w->mix_scale[p * n_loop_layers + k] * loop_w->loop_scale;
++                    if (g_mix != 0.0f) {
++                        ggml_tensor * m_out = ggml_mul_mat(ctx0, loop_w->mix_A[k], xn);
++                        m_out = ggml_silu(ctx0, m_out);
++                        m_out = ggml_mul_mat(ctx0, loop_w->mix_B[k], m_out);
++                        if (g_mix != 1.0f) {
++                            m_out = ggml_scale(ctx0, m_out, g_mix);
++                        }
++                        x = ggml_add(ctx0, x, m_out);
++                    }
++                }
++                s_prev = x;
++            }
++
++            if (loop_w->alpha_cd != 0.0f) {
++                ggml_tensor * diff_cd = ggml_sub(ctx0, s_prev, s_0);
++                inpL = ggml_add(ctx0, s_prev, ggml_scale(ctx0, diff_cd, loop_w->alpha_cd));
++            } else {
++                inpL = s_prev;
++            }
++        }
+     }
+     cur = inpL;
+ 
+@@ -495,6 +592,30 @@ ggml_tensor * llama_model_qwen35::graph::build_layer_ffn(ggml_tensor * cur, cons
+     // Qwen3.5 does not use MoE FFN
+     GGML_ASSERT(model.layers[il].ffn_gate_inp == nullptr);
+ 
++    auto * holo = qwen35_holo_get(model);
++    auto * loop_gate_chk = qwen35_loop_get(model);
++    const bool holo_allowed = (loop_gate_chk == nullptr || loop_gate_chk->gate_active);
++    if (holo && holo->loaded && holo_allowed && holo->scale != 0.0f && (int) holo->layer == il) {
++        // Explicit SwiGLU FFN so we read exact down_proj input `par = silu(gate) * up` [n_ff, n_tokens]
++        ggml_tensor * gate = build_lora_mm(model.layers[il].ffn_gate, cur);
++        ggml_tensor * up   = build_lora_mm(model.layers[il].ffn_up,   cur);
++        ggml_tensor * par  = ggml_mul(ctx0, ggml_silu(ctx0, gate), up);
++        ggml_tensor * out  = build_lora_mm(model.layers[il].ffn_down, par);
++
++        // [MEMBRAN-Holo v1] Gradient-free rank-K null-space imprint with hard floor gate:
++        // c = W_org @ par [K, n_tokens]; mask = step(c - floor); act = clamp(c, 0, 1.5) * mask
++        ggml_tensor * c    = ggml_mul_mat(ctx0, holo->W_org, par);
++        ggml_tensor * mask = ggml_step(ctx0, ggml_sub(ctx0, c, holo->floor_t));
++        ggml_tensor * act  = ggml_mul(ctx0, ggml_clamp(ctx0, c, 0.0f, 1.5f), mask);
++        ggml_tensor * dlt  = ggml_mul_mat(ctx0, holo->D_org, act);
++        if (holo->scale != 1.0f) {
++            dlt = ggml_scale(ctx0, dlt, holo->scale);
++        }
++        cur = ggml_add(ctx0, out, dlt);
++        cb(cur, "ffn_out", il);
++        return cur;
++    }
++
+     cur = build_ffn(cur,
+         model.layers[il].ffn_up, NULL,
+         model.layers[il].ffn_gate, NULL,
