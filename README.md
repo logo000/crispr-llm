@@ -1,18 +1,50 @@
 # CRISPR-LLM
 
-> **Note:** This research is being published openly as-is rather than left in a drawer. There is no further time to maintain or expand it — if any of these implementations, measurements, or negative results help someone else, great; if not, that is fine too.
+**CRISPR-LLM explores how to correct recurring mistakes and keep facts up to date without retraining a language model.**
 
-**Gradient-free surgical activation editing, Dark-Space fact memory (`5,000` facts, `0.94 ms` unlearning), 1M-scale memory/context extensions (`1M SplitProtoVault`, `1M BasinKV`), and modular sidechain cassettes for frozen LLMs — zero weight edits and zero backpropagation.**
+An [*imprint*](docs/MATHEMATICS.md) is a correction you can switch on and off.
+When the model's internal signals (its *activations*) match a chosen pattern,
+the imprint changes what the model is likely to write next.
+The model's weights stay unchanged.
+
+## What is this useful for?
+
+- **Get a model out of a loop.** In [one HTML task](docs/QWEN35_4B_BENCHMARKS.md#2-stage-progression-s0-baseline-to-s3-holo-v14),
+  Qwen3.5-4B produced 22,713 characters of repetitive text and no HTML.
+  With the correction enabled, it produced a page that passed the rendering
+  test. The same experiment found no change on three control prompts.
+- **Remove outdated facts selectively.** If a support number changes, you
+  want to remove the old number and keep the rest of the directory.
+  The [V50 memory test](docs/QWEN35_4B_BENCHMARKS.md#4-dark-space-scaling-v42--v48--v50)
+  found no measurable change in 4,000 entries after removing 1,000 others.
+  This works on facts added through imprinting. The model retains what it
+  learned during pretraining.
+
+A new prompt can still trigger an unintended correction. Test both the
+behavior you want to change and the responses you want to preserve.
+
+> **Note:** This research is being published openly as-is rather than left in a drawer. There is no further time to maintain or expand it — if any of these implementations, measurements, or negative results help someone else, great; if not, that is fine too.
 
 ---
 
-## Quickstart (Runs in `< 1 s`, Pure NumPy)
+## Quickstart
+
+Try selective removal with Python and NumPy. The [demo](examples/minimal_nullspace_imprint.py)
+uses synthetic data, so you can run it without downloading a model.
 
 ```bash
 python3 examples/minimal_nullspace_imprint.py
 ```
 
-Demonstrates closed-form Dark-Space orthogonal projection (`P_null = I - U_r U_r^T`), `N = 500` fact imprinting, `~1e-16` prose subspace leakage, and exact block Schur-complement selective unlearning of `100/500` facts with `0.0` drift on the remaining `400` facts.
+The demo stores 500 associations and removes 100. Two lines show how closely
+the retrieved vectors still match their original targets, on average.
+
+- `Remaining 400 recall cos` should be close to **1**. The retained entries still match.
+- `Unlearned 100 mean cos` should be close to **0**. The removed entries show little
+  average alignment with their old targets.
+
+For the implementation details, see [gradient-free activation editing](docs/MATHEMATICS.md),
+[modular sidechain cassettes](src/cassettes) and [long-context experiments](docs/CONTEXT_EXTENSION.md).
 
 ---
 
