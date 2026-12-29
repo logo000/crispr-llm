@@ -1,0 +1,12 @@
+*.gguf
+*.bin
+*.f32
+*.holo
+*.so
+*.so.*
+*.o
+*.elf
+*.bundle
+__pycache__/
+*.pyc
+.env

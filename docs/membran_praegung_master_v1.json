@@ -1,0 +1,2378 @@
+{
+  "meta": {
+    "artifact_id": "membran_praegung_master_v1",
+    "version": "2.0.0",
+    "titel": "MEMBRAN Prägung Master v2 — Vollständige Architektur-, Chronologie-, Qwen3.5-4B- & LFM3-Multifamilien-Prägung-v8-Dokumentation (Juni bis 24.12.2026)",
+    "suchbegriffe": [
+      "Prägung",
+      "Praegung",
+      "Live-Prägung",
+      "Ketten-Prägung",
+      "imprint",
+      "HOLO",
+      "Dark-Space",
+      "Qwen3.5-4B",
+      "Qwen3.5-4B-MTP-Q8_0",
+      "qwen35_matrix",
+      "Q01-Q16",
+      "Korrekturmatrix",
+      "suppress",
+      "contrast",
+      "N5",
+      "Fehlerstabilisierung",
+      "V51-Abgrenzung",
+      "Multifamilien-Prägung v8",
+      "LFM3-1.7B",
+      "POS_L23 v2",
+      "NEG_L23 v7",
+      "TC-Guard v7",
+      "CD=250t",
+      "Struktur-Rewrite-Cooldown",
+      "Zero-Padding Solo-Compacting",
+      "40-Familien-Meilenstein",
+      "ab001a",
+      "ee540e"
+    ],
+    "projekt": "membran",
+    "aufgabe": "554bdc",
+    "ursprungs_aufgabe": "ce66bd",
+    "bezug_nachricht": "0f55fd",
+    "koordination_sitzung": "<redacted>",
+    "erstellt_utc": "2026-12-23T17:49:34Z",
+    "stand_datum": "2026-12-24",
+    "historischer_projektstand_2026_12_23": {
+      "jepa_status": "JEPA pausiert",
+      "lfm3_stand": "0 direkte Portierungen der urspruenglichen Live-Praegung (live_imprint / HOLO v1 / HOLO-4S) in engine/src/models/lfm3.cpp oder membran_v2/lfm3_kreislauf/; aktive Kaltstart-Messlatte bleibt 08039c (c022b0c4); 728d99 Pre-FFN-14 (FP64-Pseudoinverse) ohne Anschlussarbeit abgeschlossen (4/8->4/8, 144,78 tok/s unter >=150).",
+      "sperren": "final_eval_val (142) und Blind-25 strikt versiegelt; 0 Host-Weight-Edits.",
+      "lfm3_portierungsauftrag": "Keine LFM3-Portierung der Live-Prägung/Korrekturmatrix beauftragt."
+    },
+    "aktueller_projektstand": {
+      "jepa_status": "JEPA pausiert",
+      "lfm3_stand": "Eingefrorener verlustfreier 40-Familien-Meilenstein Multifamilien-Prägung v8 (ab001a + ee540e, doppelt unabhängig geprüft): 33/40 echte algorithmische PASS (82,5 %, nominal 35/40, raw443-Baseline 20/40 = 50,0 %), 0/33 PASS- & 0/778 Einzeltest-Verluste (778/865), 30/30 TO_SOLVE & 0/10 OTHER (100 % Schaltpräzision), 23/23 0-ULP, 17/17 kausal, TC-Guard 1/17 (0/16 normal 0-ULP), -47.648t (-9,73 %), Solo-Rekord 11,438 ms/step / 308,18 tok/s (padding=0). 0 Host-Weight-Edits, 0 Training, engine/src/models/lfm3.cpp unberührt.",
+      "sperren": "final_eval_val (142) und Blind-25 strikt versiegelt; 0 Host-Weight-Edits; 0 lokale .md-Dateien im Repo."
+    },
+    "single_source_of_truth_verlinkt_in": "<membran>/state/membran_taste_project_memory_v1.json",
+    "letzte_aufgabe": "61139a",
+    "letzte_bezug_nachricht": "033388",
+    "aktualisiert_utc": "2026-12-24T20:32:00Z",
+    "einstiegsverweis": {
+      "chronologie_juni_bis_dez": "chronologischer_einstieg_juni_bis_2026_12_23",
+      "qwen35_4b_matrix_und_zweckeinordnung": "qwen35_4b_korrekturmatrix_und_zweckeinordnung",
+      "zeitmessungen_und_grenzen": "praezise_zeitmessungen_und_grenzen",
+      "primaerquellen": "technische_primaerquellen",
+      "verlustfreie_einbettungen": [
+        "eingebettete_berichte_verlustfrei.ce66bd_hauptbericht",
+        "eingebettete_berichte_verlustfrei.ce66bd_luecke_aug_nov_nachtrag",
+        "eingebettete_berichte_verlustfrei.korrektur_matrix_89aca0_bericht",
+        "eingebettete_berichte_verlustfrei.qwen35_matrix_original"
+      ],
+      "lfm3_multifam_praegung_v8_architektur_und_stand": "lfm3_multifam_praegung_v8_architektur_und_stand_2026_12_24"
+    }
+  },
+  "chronologischer_einstieg_juni_bis_2026_12_23": [
+    {
+      "epoche": "2026-06-12..2026-07-10",
+      "titel": "Begriffsursprung (Wavenet/v1 — noch Gradienten-SFT/LoRA & Soft-Token)",
+      "kern": "Erste Verwendung von 'Praegung/Imprint' fuer LoRA/QLoRA & Soft-Token (persona_imprint.py 12.06., self_imprint.py 15.06., praege_field.py 17.-23.06., membran_wurzel.bundle cd86e95..a4e2dbd; Disposition/Verdikt 29.06.-10.07. 3-5x falsifiziert). Noch KEINE gradientenfreie Live-Praegung."
+    },
+    {
+      "epoche": "2026-07-07..2026-07-08",
+      "titel": "Uebergang zu geschlossener Algebra (v2 Ridge Instant-Praegung)",
+      "kern": "Closed-Form Ridge (Phi^T Phi + lam I)^-1 Phi^T Y am dequantisierten ggml-Backbone: 2,2 s Solve, 12/12 verlustfrei im Transfer-/Requant-Fall."
+    },
+    {
+      "epoche": "2026-07-20..2026-07-25",
+      "titel": "Echter Ursprung der gradientenfreien Live-Praegung & Stabilisierung ueber Einzeltoken hinaus (Gemma-4-E4B-it, v2/v3/v4, MESZ +0200)",
+      "kern": "20.07. 22:02 (v2.bundle 43ac2d4) instant_imprint.py / imprint_organ.py (152 KiB, Basis-Hash 84b5084543e1 unveraendert) -> 22:23-22:58 (e3687d5..ab08169) late_holographic.py .. late_holo7.py (L38 mlp.down_proj, Wert = c*unembed(tgt)/||.|| ohne Gradient, Null-Basis-Solve, WTA FLOOR=0,15: 3/3 seen, 3/3 ungesehen, 0/3 Bleed) -> 23:04 MESZ (2cffc1e; v4 Fork 21.07. f32b372/745ca06) live_imprint.py End-to-End ohne Reload: 4/4 sofort abrufbar, 2/2 Kontrollen route=-1, Median 218 ms (v2) / 220 ms (v4), davon val 0,21-0,23 ms + solve 0,5 ms + append 0,05 ms = 0,76 ms (<1 ms ohne Key-Forward). 21.-25.07. nativer C++-Serve llama-organ-wta (18c37469d, Q4-Refit Pflicht) sowie Stabilisierung ueber Einzeltoken hinaus: build_redirect_organ.py (c56898a dateutil->datetime, 4e1a25b bs4->html.parser 0/4->4/4), bahn_fold.py (d03c687/b9fe8db cite_url E0-only), recite_organ.gguf (f27056fd2, 45-Token-Formel josephus 0->3/9). Stack-B cap-Organe (organ.cap.*) wurden gebaut, aber nie end-to-end gemessen."
+    },
+    {
+      "epoche": "2026-08-02",
+      "titel": "Mathematische Nullraum-Kapazitaetstheorie (v9 M1_KAPAZITAET.md)",
+      "kern": "Exakter Existenzsatz ker(P*K) subseteq ker(R), scharfe Kapazitaet n_max = q - rang(K_f) und Normschranke ||Delta_W*||_F <= ||R||_F / sin(theta_min) fuer Praegung unter Halte-Bedingung."
+    },
+    {
+      "epoche": "2026-10-22..2026-10-25",
+      "titel": "Oktober-Zwischenstufe: smolenv Live-Praegung & Ketten-Praegung auf Gemma-12B Q4 (Pandora.md / 73e19638)",
+      "kern": "Nach echter Git-Luecke (03.08.-21.10.) Fortfuehrung auf Gemma-12B Q4 (Original-Chat 73e19638 verloren, am 18.11. in Pandora.md, ALT_CHAT_REST.md & 68 Schnappschuessen rekonstruiert): Live-Praegen 12/12 Zieltokens kippen, 0 fremde Zuendungen in 180 Verlaeufen, 6/12 Aufgaben bestanden (Basis 0); Ketten-Praegung (lp_chain/lp_chain_solve/lp_chain2, Staerke 1,25->1,1->1,0*c_min) Gabeln 0/12 -> 9/12 (streng 7/12), 0 Fehlzuendungen (nur in-sample; Netz symnet_v1_kette verworfen 6/10->0/10)."
+    },
+    {
+      "epoche": "2026-11-05..2026-11-29",
+      "titel": "November-Unterbrechung (Wechsel auf Qwen3.5-0.8B & LFM3-1.7B-Base)",
+      "kern": "Laut Pandora.md:236 blieben Live-Praegen und Ketten-Praegung seit dem Wechsel auf Qwen am 05.11. STILL. membran/.git (161 Commits, MEZ +0100) dokumentiert stattdessen Phase C/D CFMask/MaskBank (Qwen3.5-0.8B) und E22-E42 (schichtuebergreifende Masken/Loops auf LFM3/Qwen3.5-0.8B)."
+    },
+    {
+      "epoche": "2026-11-30..2026-12-02",
+      "titel": "Exakter Uebergang Gemma-4 -> Qwen3.5-4B & HOLO v1 / N5 v1..v5 (uncommitted in membran_v2/)",
+      "kern": "Bis 01.12. 13:15 MEZ noch Gemma-4 / Bolt E4B (faehigkeiten.json kvbase_pull/mside_hook, threejs_bench); ab 01.12. 16:26 MEZ Wechsel auf Qwen3.5-4B-MTP-Q8_0, und 18:58-19:10 MEZ direkter Wiederanlauf der Live-Praegung in qwen35_instant_imprint.py (HOLO v1.2, L30, FLOOR=0,65, ~1,5 ms/Fix) -> v13 (20:02) -> v14 (20:11 Same-Target-Preserving) -> N5 v1..v5 & natives C++ engine/src/models/qwen35.cpp:595-617 (ggml_step Floor-Gate, 2,46-3,5 ms/Fix, 0,000e+00 auf 24 Null-Prompts, 6/6 3D-Renders js=0 stabilisiert). Strikt getrennt: Parallelzweig loop_imprint (Closed-Form-LoRA-Destillation, Phase 9 RAW Rollback).",
+      "detail_kapitel": "qwen35_4b_korrekturmatrix_und_zweckeinordnung"
+    },
+    {
+      "epoche": "2026-12-03..2026-12-08",
+      "titel": "Qwen3.5-4B Dark-Space Scaling in membran-symbiont (V9.2 -> V33/V42/V48/V50)",
+      "kern": "Exakte Minimum-Norm-Post-RMSNorm-Formel (V9.2) und super-dimensionales L30-Dark-Space-Scaling bis N=5.000 Fakten (N/d_null=2,056, paper_v1_abnahme.json T13): 99,98-100% 0%-Overlap-Rephrase-Recall, 0 Off-Domain-FP, 0,9398 ms selektives Unlearning von 1.000/5.000 bei 0,0 Drift."
+    },
+    {
+      "epoche": "2026-12-16..2026-12-18",
+      "titel": "Qwen4-35B-A3B HOLO-4S (H4S1) vs. unimplementierter MTP-Live-Praegungs-Entwurf",
+      "kern": "Direkte 4-Stream-Portierung auf L39 res_hc [8192] (imprint_holo4s.py, qwen4_holo4s_tool.cpp, GRANIT-7 0 Hazards): H1 K=16 3,85 ms/Fix, 64/64 Null bitgleich, 318,55 tok/s; H2 K=31 0,07% Fire-Rate, aber H2-v3 NO-GO Live; H4 MTP Val-15 neutral (2W/2L/11T). Strikt getrennt: (a) PoC-74 Arm LP war Bigramm-/v51h-Daempfung (degradierte 47->35..40/83, train_only-TSV 63ea5960 per Astra efa855 gesperrt); (b) geplante <1 ms MTP-Live-Praegung am Verifier (result_q + p* + Restziehung, taste_jepa_mtp_teil_1.json) blieb unimplementierter Entwurf."
+    },
+    {
+      "epoche": "2026-12-20..2026-12-23",
+      "titel": "LFM3-Stand bis 23.12.2026 (JEPA pausiert)",
+      "kern": "0 direkte Live-Praegungs-Portierung in engine/src/models/lfm3.cpp oder membran_v2/lfm3_kreislauf/. Stattdessen getrennte Linien: E22 (Nov 2026, negativ), Weg B PoC-12..21 (trainierter 7,95M-Emitter + 6 Global-GQA-Ports), aktive JEPA-1/JEPA-2-Linie (08039c Messlatte, aktuell JEPA pausiert) und isolierte Pre-FFN-14-Diagnose 728d99 (FP64-Pseudoinverse ohne Null-Basis/Floor-Gate/Unembed-Lookup, 4/8->4/8, 144,78 tok/s unter >=150, abgeschlossen ohne Anschlussarbeit)."
+    }
+  ],
+  "qwen35_4b_korrekturmatrix_und_zweckeinordnung": {
+    "kapitel_titel": "Qwen3.5-4B-MTP-Q8_0 Korrekturmatrix (Q01–Q16), HOLO v1.2–v1.4 / N5 v1–v5 & Zweckeinordnung",
+    "aufgabe": "61139a",
+    "ursprungs_analyse": "89aca0",
+    "bezug_nachricht": "2d72d2",
+    "stand_datum": "2026-12-23",
+    "zweckeinordnung_und_the author_kernpunkt": {
+      "the author_wortlaut_61139a": "Wofür? Um 20% mehr Leistung aus dem Model zu quetschen? Aber es macht es nicht zum besseren Coder sondern nur sicherer in der Handhabung seiner selbst. Bitte mal deine zusätzlichen Infos die du gesammelt hast mit in das Master file schreiben",
+      "zweck_der_praegung": "HOLO- und N5-Prägung stabilisiert gezielt bekannte, wiederkehrende Token-, API- und Think-Grübelfehler eines 100 % eingefrorenen Modells. Sie macht das Modell sicherer in der Handhabung seiner selbst (Ausführungszuverlässigkeit an bekannten Fehlerstellen), nicht zu einem allgemein fähigeren Programmierer.",
+      "keine_pauschalen_20_prozent": "Es wird ausdrücklich keine pauschale 20-%-Leistungssteigerung über allgemeine Coding- oder Reasoning-Benchmarks behauptet oder abgeleitet. Alle gemessenen Gewinne stammen aus eng abgegrenzten Fehlerklassen (insbesondere Three.js-r170-3D-Szenen n=3..6 sowie isolierte Held-out-Token-Weichen); übrige Scoreboard-Gewinne in Phase 11/12 (MC_BAL64 +10,94 pp, MC_THINK16 +25,00 pp, MATH_EVAL12 +25,00 pp) beruhen auf getrennten loop_imprint-LoRA-Operatoren (P5/P6/P8), nicht auf isolierter HOLO-/N5-Token-Prägung.",
+      "zuverlaessigkeit_vs_allgemeine_programmierfaehigkeit": {
+        "was_praegung_leistet": "Chirurgische Vermeidung bekannter Selbstsabotage-Muster (z. B. Endlos-Grübeln über CylinderGeometry im <think>, nicht-existente API-Aufrufe wie THREE.EllipseGeometry oder BufferGeometry.clone().position, const-Reassignment oder fehlerhafte Import-Pfade) bei 0,000000000e+00 Drift auf geprüften Null- und Python-Kontrollen.",
+        "was_praegung_nicht_leistet": "Keine Aussage über neue algorithmische Fähigkeiten, kein allgemeines mehrschrittiges Code-Reasoning, kein Ersatz für Datenstrukturen-, Topologie- oder Architekturentwurf (vgl. verbleibende Strukturfehler Q15/Q16, V18-Static-Prototype-Plateau und Qwen4 H4 Val-15 neutral 2W/2L/11T)."
+      },
+      "lfm3_status_unveraendert": "Für LFM3-1.7B ist keine Portierung der Live-Prägung/Korrekturmatrix beauftragt; es existieren 0 direkte Portierungen in engine/src/models/lfm3.cpp oder membran_v2/lfm3_kreislauf/. JEPA bleibt pausiert, 08039c bleibt Kaltstart-Messlatte, 728d99 ist ohne Anschlussarbeit abgeschlossen, final_eval_val (142) und Blind-25 bleiben strikt versiegelt."
+    },
+    "modellklaerung_qwen3_vs_qwen35": {
+      "qwen3_4b_und_2507": "Auf Qwen/Qwen3-4B (inkl. 2507) existiert im gesamten Bestand keine Fehler-/Korrekturmatrix und keine große Benchmark-Serie (0 Skripte in membran-symbiont/scripts/; lediglich 2 frühe Wavenet-Dateien vom 15.–16.06.2026: bench_Qwen3-4B.json [10 Aufgaben, 9/10] und self_map_Qwen3-4B.json [16.486 B]).",
+      "qwen35_4b_mtp_q8_0": {
+        "modell": "Qwen3.5-4B-MTP-Q8_0",
+        "model_path": "<membran>/models/qwen35-4b/Qwen3.5-4B-MTP-Q8_0.gguf",
+        "model_sha256": "4f40ff26e3b6e23888e520e9c33d9a309d919b940cd1375b421710c6cb6cc8dd",
+        "architektur": "32 Trunk-Layer (24 DeltaNet + 8 Full-Attention [3, 7, 11, 15, 19, 23, 27, 31]), 1 MTP-Layer, n_embd=2560, 100 % eingefroren.",
+        "rolle_im_bestand": "Trägt sowohl die vollständige Korrekturmatrix membran_v2/qwen35_bench/qwen35_matrix.json (Q01–Q16), HOLO v1.2–v1.4 und N5 v1–v5 als auch alle großen membran-symbiont-Serien (172 Commits, V9–V65, Rev 1.7–3.15, V11_NegProto)."
+      }
+    },
+    "implementierungsmechanik_suppress_und_contrast": {
+      "eingriffsort": "Layer 30 (TARGET_LAYER=30) am Ausgang von ffn_down auf Basis der Zwischenaktivierung par = silu(ffn_gate(fn)) * ffn_up(fn) [n_ff, n_tokens] (0 Backprop, 0 Gradienten, 0 Host-Weight-Edits).",
+      "schluessel_und_nullraum_solve": {
+        "trigger_key": "k_bug = mean(par[-1]) über 3–4 konkrete Trainingspräfixe pro Fehlstelle.",
+        "null_basis": "Z_null aus allen Token-Positionen von 23 Null-Prompts (260 Null-Keys in HOLO v1.2) bzw. 24 Null-Prompts inkl. regulärer Schleifen-angle-Nutzung (302 Null-Keys in HOLO v1.4 und N5 v1–v5), darunter die 3 Python-Kontrollen C01..C03 (fibonacci, Dijkstra, binary search) sowie reguläre THREE.*-Konstruktoren.",
+        "gram_solve": "Geschlossene Lösung w = A @ solve(A^T A + lam * I, e_0) mit A = [k_bug, Z_null, diff_prior], lam=1e-2 in HOLO v1.2–v1.4 / N5 v1–v4 bzw. lam=1e-3 und Einheitsnormierung w = w / max(dot(w, k_bug), 1e-6) in N5 v5.",
+        "same_target_preserving_ab_v14": "Schlüsselfix aus qwen35_instant_imprint_v14.py:296-298: Frühere Schlüssel mit gleicher Signatur (mode, bad_id, good_id) werden nicht gegeneinander orthogonalisiert. Zuvor (v1.3) schrumpfte die Kreuz-Orthogonalisierung von vier '-Cylinder'-Schlüsseln das Q01-Gate von 0,884 auf 0,814."
+      },
+      "wertvektor_modi": {
+        "suppress": {
+          "formel": "v_raw = -tok_embd[bad_id]; val = VALUE_SCALE * v_raw / (||v_raw|| + 1e-8) mit VALUE_SCALE = 38.0",
+          "wirkung": "Senkt gezielt nur den Logit des fehlerhaften Tokens ab, ohne ein fremdes Substantiv zu injizieren. Behebt die Ursache von HOLO v1.1 (Substantiv-Halluzinationen wie THREERingGeometry / CONFIGRingroofColor auf '.'-Punktuationskeys)."
+        },
+        "contrast_bzw_swap": {
+          "bezeichnung_im_code": "mode='contrast' in qwen35_instant_imprint{,_v13,_v14}.py (Q05: const->let); mode='swap' in build_n5_v2..v4_hygiene.py und phase11_build_n5_v5.py.",
+          "formel": "v_raw = tok_embd[good_id] - tok_embd[bad_id]; val = VALUE_SCALE * v_raw / (||v_raw|| + 1e-8) mit VALUE_SCALE = 38.0",
+          "wirkung": "Unterdrückt bad_tok und hebt good_tok gezielt an nicht-punktuationsgebundenen, eindeutigen API-/Syntax-Präfixen."
+        }
+      },
+      "natives_cpp_floor_gate": {
+        "quelle": "<membran>/engine/src/models/qwen35.cpp#L595-L617",
+        "gating_pfad": "holo_allowed = (loop_gate_chk == nullptr || loop_gate_chk->gate_active) (Membran-Tor-Router); c = W_org @ par; mask = ggml_step(c - floor_t) mit floor=0.65; act = clamp(c, 0.0, 1.5) * mask; cur = out + scale * (D_org @ act).",
+        "null_garantie": "Bei c <= 0.65 ist mask exakt 0 und die Logit-Änderung bitgenau 0.000000000e+00."
+      }
+    },
+    "think_und_codebeispiele_aus_code_und_matrix": {
+      "think_gruebel_und_kapitulationsmuster": [
+        {
+          "id": "Q01",
+          "modus": "suppress",
+          "token": "-Cylinder",
+          "kontext_beispiel": "Wait, I want an arch shape. A semi-cylinder standing up. Let's use `",
+          "messbefund": "Held-out gate_c=0.884 (v1.2) / 0.812 (v1.4), p_bad 0.00662 -> 0.00000; bricht 65-fache 22.713-Zeichen-Grübelschleife in T01_colosseum_3d think_on (22.713 -> 6.047 Z., 0 HTML -> 276 Meshes / 0 Err in S3 H1)."
+        },
+        {
+          "id": "Q09",
+          "modus": "suppress (in v1.3 getestet)",
+          "token": "-Cylinder",
+          "kontext_beispiel": "Creating individual arches for every segment is too much code. *Solution:* I will use `THREE.",
+          "messbefund": "Adressiert Thinking-Kapitulation ('too much code') und CONFIG-NaN-Folge; Status in qwen35_matrix.json weiterhin offen."
+        },
+        {
+          "id": "Q12",
+          "modus": "suppress",
+          "token": "-Cylinder",
+          "kontext_beispiel": "Actually, simpler: Use `",
+          "messbefund": "Umging Q01 im <think> von T02 think_on; in v1.4 Held-out gate_c=1.160, p_bad 0.00114 -> 0.00000 (Status in qwen35_matrix.json offen)."
+        },
+        {
+          "id": "Q14",
+          "modus": "suppress",
+          "token": "-Cylinder",
+          "kontext_beispiel": "The easiest way to get an ellipse in Three.js primitives is using `",
+          "messbefund": "Behebt Verwechslung von CylinderGeometry(radiusTop, radiusBottom) mit einer Ellipse (23.854-Zeichen-Loop in v1.3); in v1.4 Held-out gate_c=0.881, p_bad 0.00588 -> 0.00000, in Matrix als behoben geführt."
+        }
+      ],
+      "code_und_api_muster_qwen35_matrix": [
+        {
+          "id": "Q02 / Q03",
+          "modus": "suppress",
+          "tokens": "Q02: -Torus nach archGeo = new THREE.; Q03: -Box nach roofGeo = new THREE.",
+          "messbefund": "Q03 Held-out gate_c=0.742 (v1.2) / 0.740 (v1.4), p_bad 0.00083 -> 0.00000; entfernte flache Rechteck-Deckplatte in T01 think_off (behoben); Q02 bleibt offen (gate_c=0.602..0.603 unter floor=0.65)."
+        },
+        {
+          "id": "Q05",
+          "modus": "contrast",
+          "tokens": "const -> let vor Schleifen-/Offset-Variablen mit +=",
+          "messbefund": "Held-out gate_c=0.964 (v1.2) / 0.933 (v1.4), p_good 0.00002 -> 0.21232 (v1.2) bzw. 0.17367 (v1.4); Matrix-Status insgesamt offen."
+        },
+        {
+          "id": "Q07 / Q08",
+          "modus": "suppress",
+          "tokens": "Q07: -Ellipse nach arenaGeo/floorGeo = new THREE., -THREE nach OrbitControls new , -extract nach shape.; Q08: -Exp nach scene.fog = new THREE.Fog",
+          "messbefund": "v1.4 Held-out: Ellipse p_bad 0.03233 -> 0.00000 (gate_c=0.723), THREEOrbit gate_c=0.960, ExtractPoints gate_c=1.051, FogExp2 p_bad 0.11815 -> 0.00000 (gate_c=0.971); Matrix-Status in_arbeit."
+        },
+        {
+          "id": "Q10 / Q11 / Q13",
+          "modus": "suppress",
+          "tokens": "Q10: -Cylinder nach bankGeo/slopeGeo = new THREE.; Q11: -const nach Inline-'// No, ...' & -angle außerhalb Schleife; Q13: -clone nach colGeo./pillarGeo./archGeo.",
+          "messbefund": "Q10 & Q11b ab v1.3 behoben; Q13 in v1.4 behoben (gate_c=1.014, p_bad 0.11384 -> 0.00000); Q11a Inline-const-Redeklaration drückt Held-out p_bad 0.57010 -> 0.00000 (gate_c=0.900), blieb aber in T02 v1.4 (doppeltes const archGroup) offen."
+        }
+      ],
+      "universelle_n5_v1_bis_v5_reflexe_ohne_testset_strings": [
+        {
+          "stufe": "N5 v1 (K=5, build_n5_general_hygiene.py)",
+          "fixes": "5x suppress: NoEllipseGeometry (-Ellipse), NoTHREEOrbitControls (-THREE), NoShapeExtractPoints (-extract), NoFogExp2 (-Exp), NoGeoCloneAsMesh (-clone).",
+          "messung": "Median 2,18 ms/Fix, 24/24 Null-Prompts max_logit_diff = 0.0."
+        },
+        {
+          "stufe": "N5 v2 (K=10, build_n5_v2_hygiene.py)",
+          "fixes": "+5 Reflexe: NoThreeMinJs (swap min->module), NoCdnjsThreeLegacy (suppress cdnjs), ForceShapeHolesPush (swap const->shape nach hole.closePath()), NoMeshTranslate (swap translate->position), NoOrbitBeforeCamera (suppress controls vor camera).",
+          "messung": "Median 2,37 ms/Fix, 24/24 Null-Prompts max_logit_diff = 0.0."
+        },
+        {
+          "stufe": "N5 v3 (K=11, build_n5_v3_hygiene.py)",
+          "fixes": "+1 Reflex: NoGeoScaleSet (suppress set nach floorGeo.scale.).",
+          "messung": "Median 2,19 ms/Fix, 24/24 Null-Prompts max_logit_diff = 0.0."
+        },
+        {
+          "stufe": "N5 v4 (K=13, build_n5_v4_hygiene.py)",
+          "fixes": "+2 Reflexe: ForceTHREEPcfShadowMap (swap PCF->THREE), NoShortTorusConstructor (swap '('->Geometry nach new THREE.Torus).",
+          "messung": "Median 3,50 ms/Fix, 24/24 Null-Prompts max_logit_diff = 0.0."
+        },
+        {
+          "stufe": "N5 v5 (K=15, phase11_build_n5_v5.py -> gfm_n5_v5_hygiene.holo)",
+          "fixes": "+2 On-Policy-Swaps: N5_NoEllipseGeometry (swap Geometry->Curve nach new THREE.Ellipse: p_bad 0.7162->0.0000, p_good 0.0969->0.9996) und N5_NoCameraTarget (swap target->lookAt nach camera.: p_good 0.0019->0.7367); außerdem in v5-Held-out ForceTHREEPcfShadowMap p_good 0.0->0.9998 und NoShortTorusConstructor p_bad 0.0558->0.0 / p_good 0.2664->0.9999.",
+          "messung": "Median 2,46 ms/Fix, Organ 706.588 B (690,0 KiB), 24/24 Null-Prompts max_logit_diff = 0.000000000e+00."
+        }
+      ]
+    },
+    "entwicklung_messergebnisse_kontrollen_und_kombinierte_cfg_runs": {
+      "vergleich_s0_bis_s3_v14": [
+        {
+          "stufe": "S0 Baseline (b6d702)",
+          "ergebnis_3d": "3/6 0-Fehler-Renders (T02 think_on, T01 think_off, T02 think_off), 1/6 erkennbare Struktur; T01 think_on 22.713 Z. Loop / 0 HTML; T03 2x JS-Crash (Q04/Q05).",
+          "kontrollen": "C01..C03 Baseline gecacht (125,7–146,7 t/s)."
+        },
+        {
+          "stufe": "S1a Rezeptor (3cafb3)",
+          "ergebnis_3d": "R1 DeltaNet (55,52 MiB) 1/6; R2 Hybrid (253,15 MiB) 2/6; bricht Q01-Loop (-81,7 % / -83,9 %), aber 4/6 JS/API-Fehler bleiben.",
+          "kontrollen": "Nicht als dauerhafte Lösung ausreichend."
+        },
+        {
+          "stufe": "S2 V1 (cbaabb, 20-Layer-Sidechain ohne KL)",
+          "ergebnis_3d": "0/6 bis 1/6 (Schaden durch Stummel-Drills & ungeregelte Pass-0-Norm).",
+          "kontrollen": "3/3 C01..C03 bitidentisch."
+        },
+        {
+          "stufe": "S3 HOLO v1.2 (271f78, qwen35_matrix_fixes.holo, K=8, 368,0 KiB, 1,86 ms/Fix)",
+          "ergebnis_3d": "H1_holo_only: 4/6 0-Fehler-Renders (schlägt S0 3/6; T01 think_on FAIL 0 HTML -> PASS 276m / 4.566t, Thinking 22.713 -> 6.047 Z.; T01 think_off Q03-Deckplatte weg). H2_holo_plus_R1: 0/6 (DeltaNet-Rohtext-Rezeptor stört).",
+          "kontrollen": "3/3 C01..C03 bitidentisch 0.000000e+00 (148,0 / 141,0 / 130,1 t/s); 23/23 Null-Prompts 0.0."
+        },
+        {
+          "stufe": "S3 HOLO v1.3 (4de72d, qwen35_matrix_v13.holo, K=13, 598,0 KiB, 3,39 ms/Fix)",
+          "ergebnis_3d": "0/3 gehookt im 3-Szenen-Kleintest, aber Q10 & Q11b nachweislich behoben; deckte Q13, Q14 und die schädliche Kreuz-Orthogonalisierung gleichzieliger '-Cylinder'-Keys auf.",
+          "kontrollen": "3/3 C01..C03 bitidentisch 0.000000e+00 (132,3 / 124,5 / 114,9 t/s); Null-Basis 324 Keys max_diff = 0.0."
+        },
+        {
+          "stufe": "S3 HOLO v1.4 (694926, qwen35_matrix_v14.holo, K=14, 644,0 KiB, 2,20 ms/Fix)",
+          "ergebnis_3d": "2/3 think_on fehlerfrei gehookt (T01 on 0 Err / 1.549m / 90.114t, T03 on 0 Err / 115m / 3.826t; T02 on noch 1 JS-Err doppeltes const archGroup). Q13 & Q14 behoben; visuelle Restfehler Q15 & Q16 dokumentiert.",
+          "kontrollen": "3/3 C01..C03 bitidentisch 0.000000e+00 (145,8 / 139,8 / 128,2 t/s); 24/24 Null-Prompts (302 Keys) 0.0."
+        }
+      ],
+      "kombinierte_cfg_runs_phase11_12": {
+        "quelle": "<membran>/membran_v2/loop_imprint/phase11_paradigm_shift/abnahme_phase11_12.json",
+        "kausale_zuordnung_wichtig": "Die 4/4- und 6/6-Ergebnisse in Phase 11/12 sind ein Verbund-Ergebnis aus N5 v5 (K=15 Hygiene-Reflexe) + GFM-0.2 (2-Loop Config-Router + 12-Modul-Primitive-Mask-Bank) + Plausibility-Clamped Future-Mask-CFG (omega=0.75, alpha=1.8) — nicht HOLO/N5 allein.",
+        "core4_ablation": {
+          "arm11a_passiver_2loop_ohne_cfg": "2/4 (T01 fail, T02 ok iso=0.122, T03 fail js_err=1, T04 ok iso=0.200)",
+          "arm11b_plausibility_clamped_cfg_plus_n5_v5": "4/4 (T01..T04 alle js_errors=0; T01 387m/16.974t, T02 56m/13.514t, T03 73m/6.220t, T04 107m/23.560t)"
+        },
+        "ood_zero_shot_3d": "2/2 fehlerfreie 6-View-Renders (T08_suspension_bridge_3d 74m/5.486t js=0; T10_japanese_pagoda_3d 62m/3.298t js=0) -> gesamt 6/6 3D-Renders js=0.",
+        "kontrollen": "0/3 False Pulls auf C01..C03; 24/24 Null-Prompts max_logit_diff = 0.000000000e+00.",
+        "abgrenzung_nicht_holo_scoreboard_zeilen": "Im selben unified_4_domain_q8_scoreboard stehen MC_BAL64 (27->34/64, +10,94 pp, Operator P5_DUAL_ZONE_r32), MC_THINK16 (7->11/16, +25,00 pp, P5+P6) und MATH_EVAL12 (0->3/12, +25,00 pp, p8_g1_math_fp_r32). Diese stammen aus loop_imprint-Closed-Form-LoRA-Operatoren, nicht aus HOLO/N5-Token-Prägung."
+      }
+    },
+    "abgrenzungen_v51_negproto_poc74_lobotomie_und_weitere_matrizen": {
+      "v51_v51c_v51d": "Keine Token-/Wortfolgen-Löschmatrix und kein HOLO-Organ, sondern additiver Rank-1 P_null-Commit-Regler auf Full-Attention-Schichten (L15/19/23/27 Qwen3.5, L10/14/18/22 LFM3), der <think> vor dem Token-Limit beendet (LFM3 IFEval 149/164 = 90,9 % reine Abschluss-Rettungen; Qwen4 V51d-HC Nullbefund).",
+      "v11_negproto_membran_symbiont": "Post-RMSNorm Negativ-Prototyp-Unterdrückung auf Qwen3.5-4B (membran_v60_dual_m1_cgts_6stage.py, theta_neg=0.70, neg_margin=9.5) gegen Crash-Präfixe wie mesh.translate( und mesh.children[0].material; stets im Verbund mit M1 + V11-CGTS gemessen.",
+      "qwen4_poc74_und_bigramm_daempfung": "qwen4_think_live_damping_matrix.tsv (f141f9ae wegen >=34 Val/Blind-Leaks gesperrt 347692) und train_only-TSV (63ea5960 per Astra efa855 wegen 3.559x PASS-Treffern mathematisch verworfen); PoC-74 Arm LP degradierte Val-83 von 47/83 auf 35..40/83.",
+      "gemma4_e2b_lobotomie_gegenbefund": "organ_doubt_s6 (LOBOTOMIE_ZWISCHENSTAND.md): pauschales Kürzen von <think> (19.000 -> 6.374 Z.) brachte +4 Leer-Rettungen bei -6 zerstörten echten Kontrollaufgaben (ehrliche Bilanz -6). Belegt, dass pauschale Think-Unterdrückung schadet und nur chirurgisch gegatete Fehlerstabilisierung trägt.",
+      "weitere_matrizen_im_bestand": "Bolt E4B fehler_db_export.json (Diagnose/Regex, Think-Muster offen, 2 API-Fixes über kv_base), Gemma-4-E4B KORREKTUR_DOKU.md (Redirect/Bahn-Fold bs4->html.parser 0/4->4/4, cc-data/MATRIX.md reine Python-Fähigkeitsmatrix), Gemma-12B smolenv matrix.json v26 (Experiment-Faktenmatrix, Live-Prägen 6/12 & Ketten-Prägung 9/12 nur in-sample)."
+    },
+    "bewiesene_grenzen_qwen35_4b_matrix": [
+      "Matrix-Deckung in qwen35_matrix.json (Q01–Q16): 5 Einträge behoben (Q01, Q03, Q10, Q13, Q14), 2 in Arbeit (Q07, Q08), 9 offen (Q02, Q04, Q05, Q06, Q09, Q11, Q12, Q15, Q16).",
+      "Eng begrenzte Stichprobe und Domäne (n=3..6 Three.js-r170-3D-Szenen, K=8..15 lokale API-/Think-Weichen) — keine Verallgemeinerung auf beliebige Coding-Benchmarks oder allgemeine Programmierfähigkeit.",
+      "Punktuelle Token-Weichen lösen keine globalen Geometrie-/Topologie-Entwürfe (Q15 Vollradius-Donut, Q16 Kreuz-Flügel) und keine tiefen Scope-/Architekturfehler (Q04, Q09, Q11).",
+      "Die 6/6-3D-Ergebnisse aus Phase 11/12 erfordern kausal das Zusammenspiel mit GFM-0.2 (2-Loop Config-Router + Primitive-Mask-Bank) und Plausibility-Clamped Future-Mask-CFG (arm11a ohne CFG nur 2/4).",
+      "Keine pauschale 20-%-Leistungsbehauptung, keine Aussage über neue algorithmische Fähigkeiten, keine LFM3-Portierung beauftragt."
+    ],
+    "direkte_verweise_eingebettete_quellen": {
+      "korrektur_matrix_89aca0_bericht": {
+        "eingebettet_unter": "eingebettete_berichte_verlustfrei.korrektur_matrix_89aca0_bericht",
+        "original_pfad": "<home>/.local/state/shotatlas/belege/membran_korrektur_matrix_89aca0.json",
+        "original_bytes": 18035,
+        "original_sha256": "f9a7907b07c7b2c7331151c01240d73fec196c6af97ce24a9d9a1ff5fe92f74f"
+      },
+      "qwen35_matrix_original": {
+        "eingebettet_unter": "eingebettete_berichte_verlustfrei.qwen35_matrix_original",
+        "original_pfad": "<membran>/membran_v2/qwen35_bench/qwen35_matrix.json",
+        "original_bytes": 20228,
+        "original_sha256": "56d51db4a750d2895657b1c9c9299c371c72c7cf106df4f16e61e38e04fac229",
+        "anzahl_fehlstellen": 16,
+        "fehlstellen_ids": [
+          "Q01",
+          "Q02",
+          "Q03",
+          "Q04",
+          "Q05",
+          "Q06",
+          "Q07",
+          "Q08",
+          "Q09",
+          "Q10",
+          "Q11",
+          "Q12",
+          "Q13",
+          "Q14",
+          "Q15",
+          "Q16"
+        ]
+      }
+    }
+  },
+  "praezise_zeitmessungen_und_grenzen": {
+    "zeitmessungen": {
+      "gemma4_live_imprint_2026_07_20_21": "Median 218 ms (v2, 2cffc1e) / 220 ms (v4, 745ca06) inkl. 3x Key-Forward (201-228 ms); Kern-Praegung ohne Key-Forward: val 0,21-0,23 ms + solve 0,5 ms + append 0,05-0,07 ms = 0,76 ms (< 1 ms); 1 Phrasierung ~68 ms.",
+      "qwen35_holo_v1_n5_2026_12_01_02": "HOLO v1.2 ~1,5 ms/Fix; N5 v4 (K=13) 3,5 ms/Fix; N5 v5 (K=15) Median 2,46 ms/Fix, max_null_diff = 0,000000000e+00 auf 24/24 Null-Prompts.",
+      "qwen35_v50_darkspace_2026_12_07_08": "N=5.000 Imprint 0,841 s (Rev 1.8) / 19,04 s (V50); selektives Unlearning 1.000/5.000 in 0,9398 ms bei 0,0 Drift.",
+      "qwen4_holo4s_2026_12_18": "H1 (K=16) 61,62 ms gesamt = 3,85 ms/Fix, B=8 318,55 tok/s; H2 (K=31) 1.525,65 ms = 49,22 ms/Fix, 0,07% Fire-Rate; H4 (K=32) 215,13 ms = 6,72 ms/Fix."
+    },
+    "bewiesene_grenzen": [
+      "Wissen & lokale Token-Weichen belegt; offenes mehrschrittiges Reasoning/Code-Taste auf Val-15 nicht geloest (BERICHT.md §3.1, V18 Plateau, Qwen4 H2-v3 NO-GO / H4 neutral 2W/2L/11T).",
+      "Always-on-Gewichtsadapter ohne Gate scheitern an KKT-Front (0/1.080 held-out Arbeitspunkte fuer Schweigen am Gewicht) und Zylo-Wand (Regel in Gewichten 0/12 vs Prompt 12/12).",
+      "bf16-Keys uebertragen nicht 1:1 auf Q4 (Skala 10x -> Q4-Refit Pflicht, refit_l38_organ_native.py).",
+      "4/5 fruehe Gemma-4-Tools waren teilzirkulaer bei ungesehenen Phrasierungen; sauber war live_imprint.py (BERICHT.md §3.1).",
+      "Oktober-Ketten-Praegung auf Gemma-12B (0/12->9/12) war nur in-sample gemessen; daraus gebautes Netz symnet_v1_kette zerstoerte Befehle (6/10->0/10).",
+      "MTP-Live-Praegung am Verifier (<1 ms, Qwen4 L40) ist unimplementierter Entwurf; auf LFM3-1.7B existiert keine direkte Live-Praegungs-Portierung."
+    ]
+  },
+  "technische_primaerquellen": {
+    "gemma4_ursprung_und_rezept": [
+      "<membran>/membran_RETTUNG_2026-08-02/08_PRAEGUNG_REZEPT/SIDECHAIN_PRAEGUNG_WERKZEUGE.md",
+      "<membran>/membran_RETTUNG_2026-08-02/08_PRAEGUNG_REZEPT/live_imprint.py",
+      "<membran>/membran_RETTUNG_2026-08-02/08_PRAEGUNG_REZEPT/instant_imprint.py",
+      "<membran>/membran_RETTUNG_2026-08-02/08_PRAEGUNG_REZEPT/late_holo7.py",
+      "<membran>/membran_RETTUNG_2026-08-02/08_PRAEGUNG_REZEPT/behavior_imprint_organ.py",
+      "<membran>/membran_RETTUNG_2026-08-02/07_BELEGE/praegung/live_imprint_result.txt",
+      "<membran>/membran_RETTUNG_2026-08-02/07_BELEGE/praegung/late_holo7_result.txt",
+      "<membran>/membran_RETTUNG_2026-08-02/07_BELEGE/praegung/imprint_organ_result.txt",
+      "<membran>/membran_RETTUNG_2026-08-02/09_GIT/{membran_wurzel,v2,v4,v9}.bundle",
+      "<membran>/membran_RETTUNG_2026-08-02/BERICHT.md"
+    ],
+    "august_theorie_und_oktober_kette": [
+      "<membran>/membran_dokumente/v9/docs/mathematik/M1_KAPAZITAET.md",
+      "<membran>/Pandora.md",
+      "<membran>/ALT_CHAT_REST.md",
+      "<membran>/Wiederherstellung/sitzungs_schnappschuesse/73e19638/"
+    ],
+    "qwen35_holo_n5_und_darkspace": [
+      "<membran>/membran_v2/qwen35_bench/qwen35_instant_imprint.py",
+      "<membran>/membran_v2/qwen35_bench/qwen35_instant_imprint_v14.py",
+      "<membran>/membran_v2/future_mask/build_n5_v4_hygiene.py",
+      "<membran>/membran_v2/loop_imprint/phase11_build_n5_v5.py",
+      "<membran>/engine/src/models/qwen35.cpp#L595-L617",
+      "<membran-symbiont>/scripts/membran_v9_2_postnorm_lab.py",
+      "<membran-symbiont>/scripts/membran_v42_darkspace_scaling_n500_and_coexistence.py",
+      "<membran-symbiont>/scripts/membran_v48_darkspace_scaling_n2000.py",
+      "<membran-symbiont>/state/paper_v1_abnahme.json",
+      "<membran>/membran_v2/qwen35_bench/qwen35_matrix.json",
+      "<membran>/membran_v2/qwen35_bench/qwen35_instant_imprint_v13.py",
+      "<membran>/membran_v2/qwen35_bench/s3_instant_imprint/qwen35_matrix_fixes.holo",
+      "<membran>/membran_v2/qwen35_bench/s3_instant_imprint_v14/qwen35_matrix_v14.holo",
+      "<membran>/membran_v2/loop_imprint/phase11_paradigm_shift/gfm_n5_v5_hygiene.holo",
+      "<membran>/membran_v2/loop_imprint/phase11_paradigm_shift/abnahme_phase11_12.json",
+      "<home>/.local/state/shotatlas/belege/membran_korrektur_matrix_89aca0.json"
+    ],
+    "qwen4_holo4s_und_mtp_entwurf": [
+      "<membran>/membran_v2/qwen4_holo4s/imprint_holo4s.py",
+      "<membran>/membran_v2/qwen4_holo4s/qwen4_holo4s_tool.cpp",
+      "<membran>/state/qwen4_holo4s_h1_report.json",
+      "<membran>/state/qwen4_holo4s_h2_report.json",
+      "<membran>/state/qwen4_stage2_mtp_v32_h4v2_paired_val15_report.json",
+      "<membran>/state/taste_jepa_mtp_teil_1.json"
+    ],
+    "lfm3_abgrenzung": [
+      "<membran>/engine/src/models/lfm3.cpp",
+      "<membran>/data/lfm3_pre_ffn_728d99/abnahme_kriterium0_728d99.json",
+      "<membran>/state/membran_taste_project_memory_v1.json"
+    ]
+  },
+  "eingebettete_berichte_verlustfrei": {
+    "ce66bd_hauptbericht": {
+      "original_pfad": "<home>/.local/state/shotatlas/belege/membran_praegung_chronologie_ce66bd.json",
+      "original_bytes": 39513,
+      "original_sha256": "70db05d0e85fade2b896fb3e140c4082772bfbca137a6e32eef92d15cb5ad704",
+      "inhalt": {
+        "schema_version": "membran_praegung_chronologie_ce66bd_v1",
+        "aufgabe": "ce66bd",
+        "bezug_nachrichten": [
+          "2c4461",
+          "3081ca",
+          "107822"
+        ],
+        "koordination_sitzung": "<redacted>",
+        "ausfuehrender_agent": "<redacted> (einziger Agent, 0 Weiterdelegation)",
+        "erstellt_utc": "2026-12-23T17:34:22Z",
+        "modus": "STRICT_READ_ONLY_0_REPO_EDITS_0_EXPERIMENTS_0_GPU",
+        "sicherheits_invarianten": {
+          "repo_aenderungen": 0,
+          "gpu_laeufe": 0,
+          "weiterdelegation": false,
+          "final_eval_val_142_beruehrt": false,
+          "blind_25_beruehrt": false,
+          "storage_beruehrt": false,
+          "gesperrte_rollen_kontaktiert": false,
+          "neue_md_im_repo": 0
+        },
+        "ursprung_getrennt": {
+          "begriffsursprung_sft_lora_und_soft_token": {
+            "frueheste_idee": "12.06.2026 (Wavenet/v1, Shot Atlas): One-Shot-Einpraegung im Zyklus 500, Soft-Token-Fakt-Praegung Lane A (0,6B) und Persona-Imprint forget-safe (bf16-LoRA r16 + Replay) — noch KEINE gradientenfreie Live-Praegung.",
+            "erste_implementierung": "persona_imprint.py (12.06.2026), self_imprint.py / predictive_imprint (15.06.2026), praege_field.py (17.06.2026, membran_wurzel.bundle Commits cd86e95, 43527fa, d10539d, a4e2dbd).",
+            "erster_versuch": "12.06.2026: Soft-Token Lane A (0->28% k=4, 16->44% k=8) & Persona-LoRA (Funktion 2/4->4/4, Auge 74->88%, Persona 0->2/3); 17.06.2026: Feldsprache-Praegung v1 (<feld> 10/10 in-dist, 0/48 cross-family)."
+          },
+          "echter_ursprung_gradientenfreie_live_praegung": {
+            "frueheste_idee": "07.-08.07.2026 (v2 Closed-Form Ridge Instant-Praegung, 2,2 s Solve, 12/12 verlustfrei) -> 20.07.2026 (v2/v3 Gemma-4-E4B-it): Wegfall jeder Gradienten-Optimierung durch holografischen Unembed-Lookup val = c*unembed(target)/||.|| plus geschlossenen Lokalitaets-Solve gegen Null-Basis im selben laufenden Prozess.",
+            "erste_implementierung": {
+              "vorstufe_mit_grad_delta": "20.07.2026 22:02 (v2.bundle Commit 43ac2d4): v2/tools/instant_imprint.py (Funktionen load_model, imprint_fact, DEFAULT_NULL) & imprint_organ.py (separates Rank-3-Organ 152 KiB, Basis-Hash 84b5084543e1 unveraendert, aber delta noch per Gradient an L18 down_proj optimiert).",
+              "erste_rein_gradientenfreie_holografie": "20.07.2026 22:23-22:58 (v2.bundle Commits e3687d5, c911946, ab08169): late_holographic.py -> late_holo2..7.py (L38 mlp.down_proj, Wert = c*unembed(target) Lookup, Lokalitaets-Solve w, WTA-Router FLOOR=0.15).",
+              "erste_live_praegung_end_to_end": "20.07.2026 23:04 (v2.bundle Commit 2cffc1e; v4.bundle Fork f32b372 am 21.07.2026 09:01): live_imprint.py (Funktionen lastkey, route_of, hook auf layers[38].mlp.down_proj; archiviert unter membran_RETTUNG_2026-08-02/08_PRAEGUNG_REZEPT/live_imprint.py)."
+            },
+            "erster_versuch": {
+              "datum": "20.07.2026 (v2/v3, Commit 2cffc1e / c2afe79, Median 218 ms) & 21.07.2026 09:16 (v4, Commit 745ca06, Median 220 ms)",
+              "beleg": "<membran>/membran_RETTUNG_2026-08-02/07_BELEGE/praegung/live_imprint_result.txt",
+              "ergebnis": "4/4 Fakten (Elena, purple, seven, iron) live nacheinander ohne Reload gepraegt und sofort auf ungesehenen Phrasierungen abrufbar (4/4 Recall, 2/2 Kontrollen route=-1 -> Paris/Shakespeare); Latenzzerlegung: key 201-228 ms (3 Phrasierungen), val 0,21-0,23 ms, solve 0,5 ms, append 0,05-0,07 ms (= 0,76 ms ohne Key-Forward!)."
+            }
+          }
+        },
+        "live_praegung_priorisiert_und_mtp_abgrenzung": {
+          "bezug_the author_zitate": {
+            "unter_ms_token_fix": "Direkt im Code und Messbeleg live_imprint_result.txt (20.-21.07.2026) erklaert: Nach Vorliegen des Trigger-Keys (im laufenden Prozess bereits als par vorhanden) dauert die eigentliche Praegung genau val (0,21-0,23 ms Unembed-Lookup) + solve (0,5 ms) + append (0,05 ms) = 0,76 ms (< 1 ms!). In Qwen3.5 N5 v5 / HOLO v1 liegt der Median bei 2,46 ms/Fix, in Qwen4 HOLO-4S H1 bei 3,85 ms/Fix (jeweils inkl. Multi-Key-Gram-Solve) und Unlearning in V50 bei 0,94 ms.",
+            "ganze_teile_des_modells_stabilisiert": "Belegt in zwei direkten Ausbaustufen derselben Mechanik D=c*unembed ⊗ w: (1) Juli 2026 Gemma-4 redirect_v2/bahn_fold (c56898a dateutil->datetime, 4e1a25b bs4->html.parser 0/4->4/4, b9fe8db cite_url E0-only, c052733 Geschwister-Preservation) + recite_organ.gguf (f27056fd2, 45-Token-Formel josephus 0->3/9); (2) 02.12.2026 Qwen3.5-4B S3-Instant HOLO v1.4 / N5 v1..v5 (qwen35_instant_imprint_v14.py, build_n5_v2..v4_hygiene.py, phase11_build_n5_v5.py, qwen35.cpp:595-617): 13-15 universelle Three.js-r170-API-Reflexe stabilisierten ganze 3D-Pipelines (Phase 11/12 4/4 Core & 6/6 Chromium-Renders ohne JS-Fehler bei 0,000e+00 Drift auf 24/24 Null-Prompts)."
+          },
+          "direkte_implementierung_vs_spaeterer_mtp_entwurf": {
+            "direkt_implementiert_und_gemessen": "Holografische Nullraum-Live-Praegung am spaeten FFN/Residual-Ausgang: (a) Gemma-4 live_imprint.py / late_holo7.py / llama-organ-wta / build_redirect_organ.py / bahn_fold.py (Jul 2026); (b) Qwen3.5 qwen35_instant_imprint_v14.py / N5 v1..v5 / engine/src/models/qwen35.cpp:595-617 (02.12.2026); (c) Qwen3.5 V33/V42/V48/V50 L30 Dark-Space bis N=5.000 (07.-08.12.2026); (d) Qwen4 HOLO-4S imprint_holo4s.py / qwen4_holo4s_tool.cpp (18.12.2026).",
+            "spaeterer_mtp_entwurf_unimplementiert": "Die ab 18.12.2026 in taste_jepa_mtp_teil_1.json, stuhlkreis_r2_astra.json und membran_taste_project_memory_v1.json#binding_4component_target_architecture_astra_05def3 beschriebene '<1 ms Live-Praegung im MTP-Entwurfs-/Verifikations-Pfad' (probabilistisches Drafting mit result_q + Zielverteilung p* + korrekte Restziehung, gesteuert durch JEPA + Q(s,a,c)) ist ein ANDERES Verfahren (Logit-/Draft-Akzeptanz-Reweighting statt FFN-Nullraum-Organ D_org ⊗ W_org) und bisher NUR ENTWURF (nicht implementiert, nicht gemessen).",
+            "begriffsverwechslungen": [
+              "PoC-74 Arm LP (Qwen4, 16.12.2026): war KEINE holografische Live-Praegung, sondern Bigramm-Daempfung bzw. irrtuemlich altes qwen4_v51d_hc4_hub6.bin (degradierte 47->35..40/83; train_only-TSV 63ea5960 per Astra efa855 gesperrt).",
+              "loop_imprint (02.12.2026, phase2_3_loop_to_imprint.py..phase9): war KEIN sub-ms Live-Token-Fix, sondern Closed-Form-Ridge-Destillation von RK-FFN-Loops/Future-Mask in LoRA-GGUF-Gewichtsdeltas (Phase 9 RAW Rollback).",
+              "Stack B cap-Organe (ridge_imprint.py / organ.cap.* SwiGLU-Sidechain 480-960 MB): traegt denselben Begriff 'Organ', wurde aber laut SIDECHAIN_PRAEGUNG_WERKZEUGE.md §5 nie end-to-end gemessen."
+            ]
+          }
+        },
+        "ueber_einzeltoken_hinaus_beispiele": [
+          {
+            "name": "Gemma-4 Kategorie-A Redirect-Organe (dateutil->datetime & bs4->html.parser)",
+            "datum": "2026-07-23",
+            "commits": [
+              "v4.bundle:c56898a",
+              "v4.bundle:4e1a25b"
+            ],
+            "pfade": [
+              "v4.bundle:tools/build_redirect_organ.py",
+              "<membran>/membran_RETTUNG_2026-08-02/08_PRAEGUNG_REZEPT/behavior_imprint_organ.py"
+            ],
+            "wirkung": "Kontrastiver Unembed-Vektor D = c*(unembed(target)-unembed(anti)) ⊗ w an L41/L38 down_proj, gefaltet auf base-eigenes phi -> kippt an der Import-/API-Gabelung den gesamten nachfolgenden Loesungspfad (bs4->html.parser: tool_05__a 0/4 -> 4/4 ueber alle 3 Reps, bleeding-frei)."
+          },
+          {
+            "name": "Gemma-4 Bahn-Fold (rank-k Mehr-Kanten-Prozedur)",
+            "datum": "2026-07-23..2026-07-24",
+            "commits": [
+              "v4.bundle:d03c687",
+              "v4.bundle:b9fe8db",
+              "v4.bundle:c052733"
+            ],
+            "pfade": [
+              "v4.bundle:tools/bahn_fold.py"
+            ],
+            "wirkung": "ΔW = sum_j c_j * v_j ⊗ w_j ueber K Divergenz-Kanten einer self_repair-Bahn auf down_proj@L, gestapelt auf Basis-Organ mit Geschwister-Preservation; erste vollstaendige A-Codelogik-Korrektur (cite_url E0-only, b9fe8db)."
+          },
+          {
+            "name": "Gemma-4 Rezitations-Organ S1 (45-Token-Formel)",
+            "datum": "2026-07-24..2026-07-25",
+            "commits": [
+              "00_FORK_UNCOMMITTED/git_log.txt:f27056fd2"
+            ],
+            "pfade": [
+              "<membran>/membran_RETTUNG_2026-08-02/08_PRAEGUNG_REZEPT/SIDECHAIN_PRAEGUNG_WERKZEUGE.md#§6",
+              "<membran>/membran_RETTUNG_2026-08-02/00_FORK_UNCOMMITTED/git_log.txt"
+            ],
+            "wirkung": "Detektor-getriggerte Rezitation einer 45-Token-Zaehlformel (v4/out/phase0/s1_chain/recite_organ.gguf, MEMBRAN_RECITE_C=16): josephus 0->3/9 aus Gewichten, Fremd bit-exakt Basis."
+          },
+          {
+            "name": "Qwen3.5-4B N5 v1..v5 / HOLO v1 (K=13..15 API-Reflexe fuer 3D-Stabilisierung)",
+            "datum": "2026-12-02",
+            "commits": [
+              "lokal im Repo membran/membran_v2/future_mask & engine/src/models/qwen35.cpp"
+            ],
+            "pfade": [
+              "<membran>/membran_v2/qwen35_bench/qwen35_instant_imprint_v14.py",
+              "<membran>/membran_v2/future_mask/build_n5_v4_hygiene.py",
+              "<membran>/membran_v2/loop_imprint/phase11_build_n5_v5.py",
+              "<membran>/engine/src/models/qwen35.cpp#L595-L617"
+            ],
+            "wirkung": "K=15 gezielte Token-Weichen (z. B. NoEllipseGeometry p_bad 0.7162->0.0000 / p_good 0.0969->0.9996, ForceShapeHolesPush, NoCameraTarget) verhindern systematische JS-Abbrueche und stabilisieren komplette Three.js-3D-Szenen (6/6 Renders js=0, 0,000e+00 Drift auf 24 Null-Prompts)."
+          }
+        ],
+        "stufen_chronologie": [
+          {
+            "stufe": 0,
+            "name": "Wavenet/v1 SFT/LoRA & Soft-Token Praegung (Begriffsursprung, noch mit Gradienten)",
+            "datum": "2026-06-12..2026-07-10",
+            "beziehung": "begriffsursprung_nicht_live_praegung",
+            "status": "gemessen",
+            "modell": "Qwen3-0.6B / Qwen3.5-4B / Qwen3.5-9B",
+            "commits": [
+              "membran_wurzel.bundle:cd86e95",
+              "43527fa",
+              "d10539d",
+              "a4e2dbd",
+              "d902a88"
+            ],
+            "pfade_funktionen": [
+              "persona_imprint.py",
+              "self_imprint.py",
+              "praege_field.py",
+              "imprint_op.py",
+              "praege_verdikt_harvest.py"
+            ],
+            "datenfluss": {
+              "quelle": "Fakten-QA, Persona-Dialoge, synthetische <feld>-Traces mit maskierter <feld-antwort> (labels=-100) + Replay",
+              "berechnet_und_gespeichert": "Gradienten-LoRA/QLoRA-Adapter (r=16..32, z. B. 331 MB) oder Soft-Token-Projektion k x d_model",
+              "ort_und_zeitpunkt": "Trainingszeit (Minuten), permanente Gewichts-Deltas/Merge auf q/k/v/o oder FFN",
+              "wirkung_im_modell": "Aendert Host-Gewichte ueber alle Tokens hinweg",
+              "was_bleibt": "Einsicht in Replay-Pflicht und Loss-Maskierung",
+              "was_geht_verloren": "Ohne Replay Vergessen (Persona/Tool-Use), 4B-Adapter auf 9B inkompatibel, Disposition/Verdikt 3-5x falsifiziert, globales Steering inert (0/44 trotz cos 0,990)",
+              "grund_des_wechsels": "Uebergang zu geschlossener gradientenfreier Algebra und eingefrorenem Host (R1)"
+            }
+          },
+          {
+            "stufe": 1,
+            "name": "v2 Closed-Form Ridge Instant-Praegung (Uebergang ohne Gradienten)",
+            "datum": "2026-07-07..2026-07-08",
+            "beziehung": "vorstufe_geschlossene_form",
+            "status": "gemessen",
+            "modell": "Gemma-4-E4B (dequantisiertes ggml-Backbone)",
+            "commits": [
+              "Shot Atlas membran:lauf:v2-ridge-instant-praegung"
+            ],
+            "pfade_funktionen": [
+              "Closed-Form Ridge (Phi^T Phi + lambda I)^-1 Phi^T Y"
+            ],
+            "datenfluss": {
+              "quelle": "Vorwaerts-Aktivierungen Phi und Ziel-Zustaende Y am dequantisierten ggml-Backbone",
+              "berechnet_und_gespeichert": "Geschlossene Ridge-Projektionsmatrix (2,2 s Solve, 6-8x schneller als AdamW)",
+              "ort_und_zeitpunkt": "Offline-Solve vor Inferenz",
+              "wirkung_im_modell": "12/12 per-Task verlustfrei im Transfer-/Requant-Fall",
+              "was_bleibt": "Beweis, dass geschlossene lineare Algebra Gradiententraining fuer sofortige Praegung ersetzen kann",
+              "was_geht_verloren": "Galt nur im Transfer-/Requant-Fall, noch kein Live-Append pro Fakt",
+              "grund_des_wechsels": "Wunsch nach echtem Einzel-Fakt- und Live-Append-Organ ohne Basis-Gewichtsaenderung"
+            }
+          },
+          {
+            "stufe": 2,
+            "name": "Gemma-4 Holografische Live-Praegung & natives Organ-Serving (v2/v3/v4 — URSPRUNG)",
+            "datum": "2026-07-20..2026-07-21",
+            "beziehung": "direkte_abstammung_ursprung",
+            "status": "gemessen",
+            "modell": "google/gemma-4-E4B-it (bf16 & natives Q4_K_M GGUF)",
+            "commits": [
+              "v2.bundle:43ac2d4 (instant_imprint/imprint_organ)",
+              "v2.bundle:e3687d5 (late_holographic)",
+              "v2.bundle:c911946",
+              "v2.bundle:ab08169 (late_holo7 WTA)",
+              "v2.bundle:2cffc1e (live_imprint 218 ms)",
+              "v2.bundle:1ccf7c9 (batch_serve)",
+              "v2.bundle:d3404a7 (gguf)",
+              "v2.bundle:c53bf43 (Q4 refit)",
+              "v4.bundle:f32b372",
+              "v4.bundle:745ca06 (live_imprint 220 ms)",
+              "llama.cpp-Fork:18c37469d (llama-organ-wta)"
+            ],
+            "pfade_funktionen": [
+              "08_PRAEGUNG_REZEPT/instant_imprint.py (load_model, imprint_fact, DEFAULT_NULL)",
+              "08_PRAEGUNG_REZEPT/late_holographic.py .. late_holo7.py",
+              "08_PRAEGUNG_REZEPT/live_imprint.py (lastkey, route_of, hook)",
+              "08_PRAEGUNG_REZEPT/build_l38_organ.py, refit_l38_organ_native.py, knowledge_organ_to_gguf.py"
+            ],
+            "datenfluss": {
+              "quelle": "3 Fakt-Phrasierungen (kc) + Einzel-Token-Ziel tgt + 15-30 Null-Basis-Saetze Zb + bisherige KEYS",
+              "berechnet_und_gespeichert": "Schluessel kk = mean(par[-1]) an L38 mlp.down_proj-Eingang; Wert val = 90*unembed(tgt)/||.|| (0,21 ms); Detektor w = A(A^T A + 1e-2 I)^-1 e_0 (0,5 ms); gespeichert als Rank-n-Organ (Dorg, Worg) ~152-273 KiB bzw. organ.know.Wg/Dg GGUF",
+              "ort_und_zeitpunkt": "L38 mlp.down_proj-Ausgang (nach down_proj, vor post_ffn_norm); atomarer Append zur Laufzeit (0,05 ms) ohne Reload; Auslesen per WTA-Router (co = k@Worg^T > FLOOR) pro Anfrage",
+              "wirkung_im_modell": "out + (x @ Worg[r]) * Dorg[:, r] an L38 -> schiebt Ziellogit ueber Basis-Prior; bei route=-1 exakt 0 Eingriff (Basis-Hash 84b5084543e1 unveraendert)",
+              "was_bleibt": "4/4 sofortiger Recall (Median 218-220 ms, <1 ms ohne Key-Forward), 2/2 Kontrollen sauber, natives C++ WTA-Batch-Serving ohne Kreuz-Kontamination",
+              "was_geht_verloren": "Nur Einzel-Token-Ziele gemessen; bf16-Keys uebertragen nicht 1:1 auf Q4 (Skala 10x -> Q4-Refit Pflicht); 4/5 Frueh-Tools teilzirkulaer (nur live_imprint.py sauber)",
+              "grund_des_wechsels": "Erweiterung von Einzel-Token-Fakten auf Code-Weichen/Prozeduren (Stufe 3) und spaeter Portierung auf Qwen3.5/Qwen4"
+            }
+          },
+          {
+            "stufe": 3,
+            "name": "Gemma-4 Redirect-Kanten, Bahn-Fold & Rezitations-Organ (Stabilisierung ueber Einzeltoken hinaus)",
+            "datum": "2026-07-21..2026-07-25",
+            "beziehung": "direkte_abstammung_erweiterung",
+            "status": "gemessen",
+            "modell": "google/gemma-4-E4B-it Q4_K_M",
+            "commits": [
+              "v4.bundle:bbbc28c",
+              "c56898a",
+              "4e1a25b",
+              "d03c687",
+              "b9fe8db",
+              "c052733",
+              "llama.cpp-Fork:f27056fd2"
+            ],
+            "pfade_funktionen": [
+              "v4.bundle:tools/build_redirect_organ.py",
+              "v4.bundle:tools/bahn_fold.py",
+              "08_PRAEGUNG_REZEPT/behavior_imprint_organ.py"
+            ],
+            "datenfluss": {
+              "quelle": "Teacher-forced Selbstreparatur-Spuren (base's eigene Bahn minus Bug) + Fremd-Cap + Geschwister-Nullen",
+              "berechnet_und_gespeichert": "Kontrastiver Unembed-Vektor D = c*(unembed(target)-unembed(anti)) ⊗ w (rank-1 Redirect oder rank-k Bahn-Fold) gefaltet ueber base-eigenes phi zu base_bridge_L41.gguf / recite_organ.gguf",
+              "ort_und_zeitpunkt": "down_proj@L38/L41 (always-on gefaltet ohne Router oder detektor-getriggert bei recite_organ)",
+              "wirkung_im_modell": "Lenkt an konkreten Code-Divergenzkanten (dateutil->datetime, bs4->html.parser 0/4->4/4, cite_url E0-only) oder triggert 45-Token-Formel (josephus 0->3/9)",
+              "was_bleibt": "Beweis, dass punktuelle Token-Weichen ganze Programmpfade stabilisieren koennen (Konkretheits-Diskriminante)",
+              "was_geht_verloren": "Always-on-Adapter scheitert an KKT-Front (0/1.080 held-out Arbeitspunkte fuer Schweigen am Gewicht), Zylo-Wand (neue abstrakte Regel in Gewichten 0/12 vs Prompt 12/12); Stack-B SwiGLU cap-Organe nie end-to-end gemessen",
+              "grund_des_wechsels": "Wechsel auf Qwen3.5-4B mit hartem C++-Floor-Gate pro Token statt fragilem Always-on-Fold"
+            }
+          },
+          {
+            "stufe": 4,
+            "name": "Qwen3.5-4B S3-Instant HOLO v1.4 & N5 v1..v5 + Natives C++ qwen35.cpp [MEMBRAN-Holo v1]",
+            "datum": "2026-12-02",
+            "beziehung": "direkte_abstammung",
+            "status": "gemessen",
+            "modell": "Qwen3.5-4B-MTP-Q8_0 (100% eingefroren, RTX 5060 Ti)",
+            "commits": [
+              "lokal membran/membran_v2/{qwen35_bench,future_mask,loop_imprint} & engine/src/models/qwen35.cpp"
+            ],
+            "pfade_funktionen": [
+              "membran_v2/qwen35_bench/qwen35_instant_imprint_v14.py (forward_with_holo, export_holo)",
+              "membran_v2/future_mask/build_n5_v2..v4_hygiene.py",
+              "membran_v2/loop_imprint/phase11_build_n5_v5.py",
+              "engine/src/models/qwen35.cpp:595-617 (build_layer_ffn [MEMBRAN-Holo v1])"
+            ],
+            "datenfluss": {
+              "quelle": "K=5..15 universelle Three.js-r170-API-Bug-Praefixe (bad_tok/good_tok) + 23-24 Null-Prompts (0% Testset)",
+              "berechnet_und_gespeichert": "Same-Target-Preserving Gram-Solve w = A(A^T A + lam I)^-1 rhs auf L30 ffn_down-Eingang par=silu(gate)*up; Unembed-Wert D_org; Export als ~460 KiB .holo-Binaerdatei (W_org, D_org, layer=30, floor=0.45..0.65) in 2,2-3,5 ms/Fix",
+              "ort_und_zeitpunkt": "L30 ffn_down-Ausgang in qwen35.cpp:607-614 bei jedem Token (falls holo_allowed)",
+              "wirkung_im_modell": "c = W_org @ par -> mask = ggml_step(c - floor_t) -> act = clamp(c,0,1.5)*mask -> cur = out + scale*(D_org @ act); hartes Floor-Gate erzwingt exakt 0.000000000e+00 auf 24/24 Null-Prompts",
+              "was_bleibt": "Sub-5ms-Praegung, 0 Drift auf Null-Prompts, echte Stabilisierung ganzer 3D-Szenen (Phase 11/12 4/4 Core & 6/6 Chromium-Renders js=0)",
+              "was_geht_verloren": "Lokal an konkrete API-Bug-Praefixe gebunden; loest kein allgemeines mehrschrittiges Reasoning",
+              "grund_des_wechsels": "Skalierungsfrage (wie viele Fakten passen in L30? -> Stufe 5) und Portierung auf Qwen4-35B-A3B 4-Stream (Stufe 6)"
+            }
+          },
+          {
+            "stufe": 5,
+            "name": "Qwen3.5-4B Parallel-Ausbau in membran-symbiont: V9.2 Post-RMSNorm -> V33/V42/V48/V50 L30 Dark-Space Scaling (N=5.000)",
+            "datum": "2026-12-03..2026-12-08",
+            "beziehung": "parallelzweig_verwandt_l30_darkspace",
+            "status": "gemessen",
+            "modell": "Qwen/Qwen3.5-4B (eingefroren)",
+            "commits": [
+              "membran-symbiont:3d9714d",
+              "7737efc",
+              "7025369",
+              "0775596",
+              "c5f02d2",
+              "1884405"
+            ],
+            "pfade_funktionen": [
+              "membran-symbiont/scripts/membran_v9_2_postnorm_lab.py (exact_min_norm_postnorm_target)",
+              "membran-symbiont/scripts/membran_v33_linearquery_g4_address_port_gate.py",
+              "membran-symbiont/scripts/membran_v42_darkspace_scaling_n500_and_coexistence.py",
+              "membran-symbiont/scripts/membran_v48_darkspace_scaling_n2000.py"
+            ],
+            "datenfluss": {
+              "quelle": "Bis zu N=5.000 kanonische Fakten + 0%-Overlap-Paraphrasen + Nullraum-Basis P_null",
+              "berechnet_und_gespeichert": "Geschlossene Minimum-Norm-Post-RMSNorm- bzw. L30-Dark-Space-Speicherbaenke (N/d_null = 2,056)",
+              "ort_und_zeitpunkt": "L30 bzw. Post-RMSNorm vor lm_head; Imprint 0,841 s (Rev 1.8) / 19,04 s (V50)",
+              "wirkung_im_modell": "100,0% canonical / 99,98-100,0% 0%-Overlap-Rephrase-Recall bei N=5.000, 0 Off-Domain-FP, 0,9398 ms selektives Unlearning von 1.000/5.000 bei 0,0 Drift, 0,000 pp PY-Harm",
+              "was_bleibt": "Beweis super-dimensionaler Kapazitaet und sub-ms selektivem Unlearning auf L30",
+              "was_geht_verloren": "Keine vollstaendigen offenen Code-Prozeduren (V18 Static-Prototype-Plateau auf offenem Reasoning 72,92%->70,83%)",
+              "grund_des_wechsels": "Host-Wechsel auf Qwen4-35B-A3B (4-Stream Hyper-Connections) und spaeter LFM3-1.7B"
+            }
+          },
+          {
+            "stufe": 6,
+            "name": "Qwen4-35B-A3B Direkte Portierung HOLO-4S (H4S1) vs. MTP-Live-Praegungs-Entwurf",
+            "datum": "2026-12-17..2026-12-18",
+            "beziehung": "direkte_abstammung_von_stufe_2_und_4",
+            "status": "implementiert_und_gemessen_fuer_HOLO4S__nur_entwurf_fuer_MTP",
+            "modell": "ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF Q2_K_XL (100% eingefroren)",
+            "commits": [
+              "lokal membran/membran_v2/qwen4_holo4s/"
+            ],
+            "pfade_funktionen": [
+              "membran_v2/qwen4_holo4s/imprint_holo4s.py (solve_same_target_preserving_gram, export_h4s)",
+              "membran_v2/qwen4_holo4s/qwen4_holo4s_tool.cpp (capture/verify/eval-batch)",
+              "state/taste_jepa_mtp_teil_1.json (MTP-Live-Praegungs-Entwurf)"
+            ],
+            "datenfluss": {
+              "quelle": "H1: K=16 Fakt/API-Reflexe + 64 Null-Keys; H2: K=31 Think-Loop-Trigger + 96 Null-Keys; H4: 57 Code-Taste-Forks + 32 OffCtx",
+              "berechnet_und_gespeichert": "Per-Stream L2-normierte L39 res_hc [8192]-Keys -> FP64 gewichteter dualer Same-Target-Preserving Gram-Solve w = (s*alpha)@A_sel (einheitskalibriert auf Trigger=1.0) + unit-kalibrierte model.output [2048]-Werte -> H4S1 Binaerdatei (H1: 3,85 ms/Fix, H2: 49,22 ms/Fix)",
+              "ort_und_zeitpunkt": "L39 res_hc / vor lm_head per nativem CUDA-Hook (membran_holo4s.h, GRANIT-7 0 Hazards)",
+              "wirkung_im_modell": "H1 64/64 & H2 96/96 Nullkontrollen memcmp-bitgleich (0,00000000), H1 48/48 Train-Fires & 13/16 Rephrase-Fires bei 318,55 tok/s; H2 0,07% Fire-Rate, n=8 Train 7/8 PASS — ABER H2-v3 Gated Audit f44a39 = NO-GO Live und H4 im MTP-Val-15-Test neutral (2W/2L/11T, 0 funktionaler Gewinn)",
+              "was_bleibt": "Sauberste 4-Stream-CUDA-Portierung der Live-Praegung mit bitgleicher Nullkontrolle",
+              "was_geht_verloren": "Kein generischer Code-Taste-/Reasoning-Transfer auf Val-15; geplante <1 ms MTP-Live-Praegung am Verifier (result_q + p* + Restziehung) blieb reiner Entwurf",
+              "grund_des_wechsels": "Fokuswechsel auf LFM3-1.7B Thinking-JEPA-Plan v1.1 (20.-23.12.2026)"
+            }
+          },
+          {
+            "stufe": 7,
+            "name": "Parallelzweig loop_imprint (Closed-Form RK-Loop- & Future-Mask-Destillation — KEINE Live-Token-Praegung)",
+            "datum": "2026-12-02",
+            "beziehung": "parallelzweig_begriffsverwandt",
+            "status": "gemessen",
+            "modell": "Qwen3.5-4B-MTP-Q8_0",
+            "commits": [
+              "lokal membran/membran_v2/loop_imprint/"
+            ],
+            "pfade_funktionen": [
+              "phase2_3_loop_to_imprint.py",
+              "phase5/6/7/8/9_*.py"
+            ],
+            "datenfluss": {
+              "quelle": "K=3 RK-FFN-Loop-Residuen dY (Phase 2/3) bzw. kontrastive Think-Spuren (Phase 5/6) bzw. Future-Mask-Deltas (Phase 9)",
+              "berechnet_und_gespeichert": "Dual-Ridge Low-Rank-SVD dW_down_l = dY^T(Z Z^T + lam I)^-1 Z (~10 ms/Layer) als LoRA-GGUF-Dateien (z. B. p9_future_collapse_r32.gguf 10,25 MiB)",
+              "ort_und_zeitpunkt": "Offline-Export als GGUF-LoRA auf ffn_down / attn_output",
+              "wirkung_im_modell": "Phase 5+6 super-additiv (MC_THINK16 7->11/16, MC_BAL64 +10,94 pp); Phase 9 statische Future-Mask-Praegung ROLLBACK (nur 2,4-6,4% des Orakels, RAW 3/3->2/4)",
+              "was_bleibt": "Zeigt Grenze statischer LoRA-Destillation ggue. dynamischem CFG",
+              "was_geht_verloren": "Kein Live-Append, kein Floor-Gate, kein Unembed-Token-Fix",
+              "grund_des_wechsels": "Ersetzt durch Plausibility-Clamped Future-Mask-CFG + N5 v5 (Stufe 4)"
+            }
+          }
+        ],
+        "lfm3_einordnung_bis_2026_12_23": {
+          "direkte_live_praegung_auf_lfm3_vorhanden": false,
+          "codepruefung": "0 Treffer fuer holo, imprint, organ, H4S1, D_org, W_org, live_imprint in engine/src/models/lfm3.cpp und im gesamten Ordner membran_v2/lfm3_kreislauf/.",
+          "was_auf_lfm3_stattdessen_existiert": [
+            {
+              "linie": "E22 schichtuebergreifende funktionale Masken (07.11.2026, poc/e22_masken.py)",
+              "verwandtschaft": "konzeptionell (geschlossene Kernel-Ridge-Loesung ohne Gradienten), NICHT direkte Abstammung von live_imprint (kein Unembed-Lookup, kein Floor-Gate, kein Live-Append)",
+              "stand": "negativ (Best P1 25,0%, P3 17,9%, punktuell 0% wegen Kontext-Ueberschreiben ab Schicht 21)"
+            },
+            {
+              "linie": "MEMBRAN v2 Weg B (12.12.2026, membran-symbiont PoC-12..21, membran_v2_latent_port.py)",
+              "verwandtschaft": "konzeptionell (0-Grad-Write zur Laufzeit in ~20-28 ms/Kassette), aber technisch ein trainierter 7,95M-Emitter + 6 Global-GQA-Cross-Attention-Ports (L2/6/10/14/18/22) statt Rank-K-FFN-Organ D_org ⊗ W_org",
+              "stand": "starker API-Transfer (PoC-14b CF 36/40, PoC-15 Astral 12/12 4/4 WebGL, PoC-19 1.024-INT8-Bank), aber BCB-Hard ungated 12/148 vs Rev 3.16N 23/148"
+            },
+            {
+              "linie": "Aktive LFM3-Linie JEPA-1/JEPA-2 (20.-23.12.2026: grundkraefte_17cd17, speicher_schmal, rechner_schmal, 08039c, 4de36b)",
+              "verwandtschaft": "eigenstaendige Linie (trainiertes Zustandsmodell + expliziter 16x64-Slot-Speicher auf c022b0c4; Waage & Logitmasken ab 22.12. per Plan v1.1 abgeschafft)",
+              "stand": "08039c aktive Kaltstart-Messlatte (28/148 vs 27/148 bei genulltem LOAD, p=0,8040); 4de36b Hadamard-Geometrie untrainiert negativ (Audit 142 95feb2fd)"
+            },
+            {
+              "linie": "728d99 Pre-FFN-14 direkte lineare Abbildung (23.12.2026, pre_ffn_728d99.py / lfm3_pre_ffn.cpp)",
+              "verwandtschaft": "konzeptionell (gradientenfreie geschlossene FP64-Pseudoinverse h' = h + (h@pinv(R))@(U-R) vor ffn_norm[14]), aber OHNE Null-Basis-Orthogonalisierung, OHNE Floor-Gate, OHNE Unembed-Wert-Lookup und OHNE Live-Append",
+              "stand": "abgeschlossen ohne Anschlussarbeit (4/8->4/8, 334->345/452, project 144,78 tok/s unter >=150, Ausgang=1)"
+            }
+          ]
+        },
+        "luecken": [
+          "Zorblax->Elena Demo-Lauf in instant_imprint.py schrieb keine eigene Belegdatei (BERICHT.md §3.1); verifizierte Primarbelege liegen fuer imprint_organ_result.txt, late_holo7_result.txt, live_imprint_result.txt (218/220 ms) und batch_serve_result.txt vor.",
+          "Original-Git-Historie Juni-Juli 2026 liegt nicht im aktuellen membran/.git (startet am 08.11.2026 bei b580465), sondern vollstaendig konserviert in den Bundles membran_RETTUNG_2026-08-02/09_GIT/{membran_wurzel,v2,v4,v9}.bundle und 00_FORK_UNCOMMITTED/git_log.txt.",
+          "Gemma-4 Stack-B cap-Organe (organ.cap.* / ridge_build_organ.py / llama-organ-swiglu-wta) wurden gebaut, aber nie end-to-end gemessen (SIDECHAIN_PRAEGUNG_WERKZEUGE.md §5).",
+          "Geplante <1 ms MTP-Live-Praegung am Verifier (Qwen4 L40, taste_jepa_mtp_teil_1.json) ist unimplementierter Entwurf.",
+          "Auf LFM3-1.7B wurde bisher nie eine direkte Portierung von live_imprint / HOLO v1 / HOLO-4S gebaut oder gemessen."
+        ],
+        "verifizierte_quellen_sha256": {
+          "rettung_bericht": {
+            "pfad": "<membran>/membran_RETTUNG_2026-08-02/BERICHT.md",
+            "vorhanden": true,
+            "bytes": 32045,
+            "sha256": "9de66a217ef0599edbefa65a40a68cd9b8cfdf36514261cb91e66a431ab2d849"
+          },
+          "sidechain_praegung_werkzeuge": {
+            "pfad": "<membran>/membran_RETTUNG_2026-08-02/08_PRAEGUNG_REZEPT/SIDECHAIN_PRAEGUNG_WERKZEUGE.md",
+            "vorhanden": true,
+            "bytes": 18759,
+            "sha256": "38e156905bd3d5cb57bd4503f739107beab686d914d17dc39c23d38beefcf2da"
+          },
+          "instant_imprint_py": {
+            "pfad": "<membran>/membran_RETTUNG_2026-08-02/08_PRAEGUNG_REZEPT/instant_imprint.py",
+            "vorhanden": true,
+            "bytes": 8870,
+            "sha256": "49e019367f53f2b63d90465e0727df0d5b93be291018a5ffff1511e2ca469008"
+          },
+          "late_holographic_py": {
+            "pfad": "<membran>/membran_RETTUNG_2026-08-02/08_PRAEGUNG_REZEPT/late_holographic.py",
+            "vorhanden": true,
+            "bytes": 3595,
+            "sha256": "c1235927685261a2da69fc272778c61c5758504ef19d54a749f553d548945600"
+          },
+          "late_holo7_py": {
+            "pfad": "<membran>/membran_RETTUNG_2026-08-02/08_PRAEGUNG_REZEPT/late_holo7.py",
+            "vorhanden": true,
+            "bytes": 5437,
+            "sha256": "cfa891d0da84b04b8514a473ef4af315718ff38f8b4426d905588248908e9eb7"
+          },
+          "live_imprint_py": {
+            "pfad": "<membran>/membran_RETTUNG_2026-08-02/08_PRAEGUNG_REZEPT/live_imprint.py",
+            "vorhanden": true,
+            "bytes": 5744,
+            "sha256": "cfd65a81a171dfe629f72b2c1a3c1f0eb6e4d00559154939283f9ccb379b6659"
+          },
+          "build_l38_organ_py": {
+            "pfad": "<membran>/membran_RETTUNG_2026-08-02/08_PRAEGUNG_REZEPT/build_l38_organ.py",
+            "vorhanden": true,
+            "bytes": 3501,
+            "sha256": "3fae66a1e5b7236d89c2b3a059a4d1474936ec79c06754b69f27aeaf7b866a70"
+          },
+          "refit_l38_organ_native_py": {
+            "pfad": "<membran>/membran_RETTUNG_2026-08-02/08_PRAEGUNG_REZEPT/refit_l38_organ_native.py",
+            "vorhanden": true,
+            "bytes": 6048,
+            "sha256": "dcae217a855b006e9e2bae3c89096a8d0231ec505254e7d95dcc22ebdf1afd87"
+          },
+          "knowledge_organ_to_gguf_py": {
+            "pfad": "<membran>/membran_RETTUNG_2026-08-02/08_PRAEGUNG_REZEPT/knowledge_organ_to_gguf.py",
+            "vorhanden": true,
+            "bytes": 3656,
+            "sha256": "973dff5551e65e1b214a92f88caeab64588995f73eba30fa895cdcc9e4bfd32d"
+          },
+          "behavior_imprint_organ_py": {
+            "pfad": "<membran>/membran_RETTUNG_2026-08-02/08_PRAEGUNG_REZEPT/behavior_imprint_organ.py",
+            "vorhanden": true,
+            "bytes": 3021,
+            "sha256": "0ddca7b463afc2a35d69f2f8cbdea3c35c44d32cd815d19383ba0d78b39f1525"
+          },
+          "imprint_organ_result": {
+            "pfad": "<membran>/membran_RETTUNG_2026-08-02/07_BELEGE/praegung/imprint_organ_result.txt",
+            "vorhanden": true,
+            "bytes": 1120,
+            "sha256": "d81c2ca2190c13d7a8ebf4d089dafb949e5360d8af50fd4c9ed32eedb5407d36"
+          },
+          "late_holo7_result": {
+            "pfad": "<membran>/membran_RETTUNG_2026-08-02/07_BELEGE/praegung/late_holo7_result.txt",
+            "vorhanden": true,
+            "bytes": 646,
+            "sha256": "d1a6df62af15ce7a2ab48b2b64a8987a40f60f3a6145fd1397a69b7f191a1267"
+          },
+          "live_imprint_result": {
+            "pfad": "<membran>/membran_RETTUNG_2026-08-02/07_BELEGE/praegung/live_imprint_result.txt",
+            "vorhanden": true,
+            "bytes": 1045,
+            "sha256": "a73a52565ada1798194d0fdf35ebe83f24ef13863843a5fa5c7a2fd930a2f12f"
+          },
+          "batch_serve_result": {
+            "pfad": "<membran>/membran_RETTUNG_2026-08-02/07_BELEGE/praegung/batch_serve_result.txt",
+            "vorhanden": true,
+            "bytes": 437,
+            "sha256": "1376296ae75d3807f3077c6100b5551f025439a81417b49d548e09f2250d6ac9"
+          },
+          "fork_git_log": {
+            "pfad": "<membran>/membran_RETTUNG_2026-08-02/00_FORK_UNCOMMITTED/git_log.txt",
+            "vorhanden": true,
+            "bytes": 634,
+            "sha256": "f7dedf8e68bd7584bfb35ea2ae9d9272b3f1bd9f1b62e1b77461c0f414a5ea28"
+          },
+          "git_bundle_v2": {
+            "pfad": "<membran>/membran_RETTUNG_2026-08-02/09_GIT/v2.bundle",
+            "vorhanden": true,
+            "bytes": 277857,
+            "sha256": "922c87616190f2dbd14b9734bc4555fe157ca22def97724d47b59c0c121c4596"
+          },
+          "git_bundle_v4": {
+            "pfad": "<membran>/membran_RETTUNG_2026-08-02/09_GIT/v4.bundle",
+            "vorhanden": true,
+            "bytes": 1969381,
+            "sha256": "c213e06726c608e412b260a48f7e0c7c6b1f1990ac90cfb0e133407d3b3588e7"
+          },
+          "qwen35_instant_imprint_v14": {
+            "pfad": "<membran>/membran_v2/qwen35_bench/qwen35_instant_imprint_v14.py",
+            "vorhanden": true,
+            "bytes": 17103,
+            "sha256": "d05ec0cc031a9b9f6266080c8c87d64e905f8f5cf47211ff22e7aed73f16d35b"
+          },
+          "build_n5_v2_hygiene": {
+            "pfad": "<membran>/membran_v2/future_mask/build_n5_v2_hygiene.py",
+            "vorhanden": true,
+            "bytes": 11768,
+            "sha256": "dbf90668a16c4791e2f8c54b4ca99b0ce4b5d42a29313374293673b959e62eb4"
+          },
+          "build_n5_v4_hygiene": {
+            "pfad": "<membran>/membran_v2/future_mask/build_n5_v4_hygiene.py",
+            "vorhanden": true,
+            "bytes": 7351,
+            "sha256": "d416e298dd29bb910d42b455aec187cd4d1575cd83aee9fdd4f8170ee5634e9f"
+          },
+          "phase11_build_n5_v5": {
+            "pfad": "<membran>/membran_v2/loop_imprint/phase11_build_n5_v5.py",
+            "vorhanden": true,
+            "bytes": 6861,
+            "sha256": "f22d94144652e787944bd663102ed1d787059979992216df59af0dc9479cdec2"
+          },
+          "qwen35_cpp": {
+            "pfad": "<membran>/engine/src/models/qwen35.cpp",
+            "vorhanden": true,
+            "bytes": 34742,
+            "sha256": "820609141fee209dc35498610bb711a0d552292239dd0b4875731d9b140af25b"
+          },
+          "lfm3_cpp": {
+            "pfad": "<membran>/engine/src/models/lfm3.cpp",
+            "vorhanden": true,
+            "bytes": 9606,
+            "sha256": "2cc07014d1d7f6d1e9af520128fde04d62c2593d06c13da7090195af7e0c5c21"
+          },
+          "phase2_3_loop_to_imprint": {
+            "pfad": "<membran>/membran_v2/loop_imprint/phase2_3_loop_to_imprint.py",
+            "vorhanden": true,
+            "bytes": 27777,
+            "sha256": "3bb93725491752c7231ea1f0becb520e14912d14276705dae67c7ac2a30f6b7f"
+          },
+          "abnahme_phase11_12": {
+            "pfad": "<membran>/membran_v2/loop_imprint/phase11_paradigm_shift/abnahme_phase11_12.json",
+            "vorhanden": true,
+            "bytes": 5652,
+            "sha256": "ecc6f47698b7b4cb67469512071929d0d837f10a1ab2f9701d99efbd211cfeb7"
+          },
+          "v9_2_postnorm_lab": {
+            "pfad": "<membran-symbiont>/scripts/membran_v9_2_postnorm_lab.py",
+            "vorhanden": true,
+            "bytes": 18886,
+            "sha256": "27c01e42b60d6c5a1ffb39a68da681855f6e1c3d6c91fa50eb68f6654ad5b326"
+          },
+          "v42_darkspace_scaling": {
+            "pfad": "<membran-symbiont>/scripts/membran_v42_darkspace_scaling_n500_and_coexistence.py",
+            "vorhanden": true,
+            "bytes": 16439,
+            "sha256": "4b2c7ea0f0d2aefe96e85c1e115cc686ce83ce02d3fc40d7bb3225bd95445097"
+          },
+          "v48_darkspace_scaling": {
+            "pfad": "<membran-symbiont>/scripts/membran_v48_darkspace_scaling_n2000.py",
+            "vorhanden": true,
+            "bytes": 12070,
+            "sha256": "f46c19836c33018b2d76a2f3d6614fb24710f1b0fd3ef10458bdc7a418d196d7"
+          },
+          "paper_v1_abnahme": {
+            "pfad": "<membran-symbiont>/state/paper_v1_abnahme.json",
+            "vorhanden": true,
+            "bytes": 68851,
+            "sha256": "ae89a43c77dd30def7c99e4ee22f3cc9b865094852171ca6127e186a6d23919f"
+          },
+          "imprint_holo4s_py": {
+            "pfad": "<membran>/membran_v2/qwen4_holo4s/imprint_holo4s.py",
+            "vorhanden": true,
+            "bytes": 40094,
+            "sha256": "16869315869223f832a0871cc8c734314db4d277823406e2e46105b44eb1810c"
+          },
+          "qwen4_holo4s_tool_cpp": {
+            "pfad": "<membran>/membran_v2/qwen4_holo4s/qwen4_holo4s_tool.cpp",
+            "vorhanden": true,
+            "bytes": 59468,
+            "sha256": "b0e727ab0fcbd6e3d8703722947709ce48d4ef1ed654825de35f2d4e9fccf4be"
+          },
+          "qwen4_holo4s_h1_report": {
+            "pfad": "<membran>/state/qwen4_holo4s_h1_report.json",
+            "vorhanden": true,
+            "bytes": 17074,
+            "sha256": "1087056b66641f8fb7a787901458c69210e6af37206211e9a190ec4fef16fe0c"
+          },
+          "qwen4_holo4s_h2_report": {
+            "pfad": "<membran>/state/qwen4_holo4s_h2_report.json",
+            "vorhanden": true,
+            "bytes": 6228,
+            "sha256": "72b7e3bb4a6c84ba34586ca8e56f9153bf7b04a519163217870249254487bba9"
+          },
+          "qwen4_mtp_v32_val15_report": {
+            "pfad": "<membran>/state/qwen4_stage2_mtp_v32_h4v2_paired_val15_report.json",
+            "vorhanden": true,
+            "bytes": 46675,
+            "sha256": "390e829f6d5c06c4707594bac3c56e3cb54d6750599fbe49b7db3322f908ed90"
+          },
+          "taste_jepa_mtp_teil_1": {
+            "pfad": "<membran>/state/taste_jepa_mtp_teil_1.json",
+            "vorhanden": true,
+            "bytes": 16733,
+            "sha256": "8979ee9d321c3b90ac7e36f9cf53a29fde2c23e84f5b1c7924f38899af178ebc"
+          },
+          "membran_taste_project_memory_v1": {
+            "pfad": "<membran>/state/membran_taste_project_memory_v1.json",
+            "vorhanden": true,
+            "bytes": 572532,
+            "sha256": "6b4a5026de1afb1e6443aad22f41afb8c7f75fd41d59512b913cf5c47b5b10ed"
+          },
+          "pre_ffn_728d99_abnahme": {
+            "pfad": "<membran>/data/lfm3_pre_ffn_728d99/abnahme_kriterium0_728d99.json",
+            "vorhanden": true,
+            "bytes": 113936,
+            "sha256": "a2674dcaf3f9fdb4ee7644b1d1499dae88e09893dc930bf8b1cd75b761ce5eee"
+          }
+        },
+        "abnahme": [
+          {
+            "kriterium": "Ursprung der Prägevariante zurückverfolgen",
+            "erfuellt": true,
+            "ergebnis": "Lueckenlos bis vor loop_imprint und ueber die archivierten Git-Bundles (membran_wurzel.bundle, v2.bundle, v4.bundle) sowie Shot Atlas rekonstruiert: Begriffsursprung ab 12.06.2026 war noch SFT/LoRA & Soft-Token (persona_imprint.py, praege_field.py); Uebergang zu Closed-Form Ridge am 07.-08.07.2026 (2,2 s); eigentlicher Ursprung der gradientenfreien holografischen Live-Praegung am 20.-21.07.2026 auf Gemma-4-E4B-it in v2.bundle (43ac2d4 instant_imprint/imprint_organ -> e3687d5 late_holographic -> ab08169 late_holo7 WTA -> 2cffc1e live_imprint.py, v4 Fork f32b372/745ca06, Beleg live_imprint_result.txt: 4/4 sofort abrufbar, Median 218-220 ms, davon val 0,21 + solve 0,5 + append 0,05 = 0,76 ms ohne Key-Forward).",
+            "beleg": "<home>/.local/state/shotatlas/belege/membran_praegung_chronologie_ce66bd.json"
+          },
+          {
+            "kriterium": "Einen Agenten beauftragen",
+            "erfuellt": true,
+            "ergebnis": "Auftrag ce66bd vollstaendig durch genau einen Agenten (0 Weiterdelegation, 0 Repo-Aenderungen, 0 Experimente) mit vorab gesendetem Zwischenbefund und diesem durchsuchbaren JSON-Bericht ausgefuehrt.",
+            "beleg": "<home>/.local/state/shotatlas/belege/membran_praegung_chronologie_ce66bd.json"
+          },
+          {
+            "kriterium": "Architektur vom ersten Entwurf bis heute nachvollziehen",
+            "erfuellt": true,
+            "ergebnis": "Kompletter Datenfluss (Quelle, Berechnung/Speicher, Ort, Zeitpunkt, Wirkung, Erhalt/Verlust, Wechselgrund) ueber alle 8 Stufen von 12.06.2026 bis 23.12.2026 nachvollzogen: (0) Wavenet LoRA/Soft-Token -> (1) v2 Ridge -> (2) Gemma-4 live_imprint/late_holo7/llama-organ-wta -> (3) Gemma-4 Redirect/Bahn-Fold/Recite-Organ ueber Einzeltoken hinaus (c56898a, 4e1a25b, d03c687, f27056fd2) -> (4) Qwen3.5 S3-Instant HOLO v1.4 / N5 v1..v5 / qwen35.cpp:595-617 (2,46-3,5 ms/Fix, 6/6 3D stabilisiert) -> (5) Qwen3.5 V9.2/V33-V50 L30 Dark-Space bis N=5.000 (0,94 ms Unlearn) -> (6) Qwen4 HOLO-4S (imprint_holo4s.py, 3,85 ms/Fix, 0-Drift, H2-v3 NO-GO / H4 neutral) strikt abgegrenzt vom unimplementierten <1 ms MTP-Live-Praegungs-Entwurf -> (7) Parallelzweig loop_imprint & LFM3-Einordnung bis 23.12.2026 (0 direkte Live-Praegungs-Portierung in lfm3.cpp/lfm3_kreislauf/, klare Trennung zu E22, Weg B PoC-12..21, V3-V4.5, 08039c und 728d99).",
+            "beleg": "<home>/.local/state/shotatlas/belege/membran_praegung_chronologie_ce66bd.json"
+          }
+        ]
+      }
+    },
+    "ce66bd_luecke_aug_nov_nachtrag": {
+      "original_pfad": "<home>/.local/state/shotatlas/belege/membran_praegung_luecke_aug_nov_nachtrag_ce66bd.json",
+      "original_bytes": 9589,
+      "original_sha256": "fb8f834dfcfb2a29cbc308c60d0902fcf775823588da353fa8dc3dd7c6db2685",
+      "inhalt": {
+        "schema_version": "membran_praegung_luecke_aug_nov_nachtrag_ce66bd_v1",
+        "aufgabe": "ce66bd",
+        "bezug_nachricht": "3fa1f6",
+        "hauptbericht_referenz": {
+          "pfad": "<home>/.local/state/shotatlas/belege/membran_praegung_chronologie_ce66bd.json",
+          "sha256": "70db05d0e85fade2b896fb3e140c4082772bfbca137a6e32eef92d15cb5ad704"
+        },
+        "koordination_sitzung": "<redacted>",
+        "erstellt_utc": "2026-12-23T17:36:57Z",
+        "modus": "STRICT_READ_ONLY_0_REPO_EDITS_0_EXPERIMENTS",
+        "zeitzonen_pruefung_git": {
+          "ergebnis": "Die Sommer-Commits (Juni-Juli 2026 in membran_wurzel.bundle, v2.bundle, v4.bundle, v9.bundle) tragen explizit +0200 (MESZ). Insbesondere v2.bundle 2cffc1e (2026-07-20 23:04:03 +0200) und membran_wurzel.bundle c2afe79 (2026-07-20 23:04:05 +0200) sind bereits MESZ (entspricht 21:04 UTC). Winter-Commits in membran/.git (05.11.-29.11.2026) tragen +0100 (MEZ); membran-symbiont/.git startet am 2026-12-02 22:47:59 +0100 (MEZ) und enthaelt bei spaeteren Cloud-Commits auch +0000 (UTC).",
+          "stichproben": [
+            {
+              "repo": "v2.bundle",
+              "commit": "43ac2d4",
+              "author_committer": "2026-07-20 22:02:42 +0200 (MESZ)"
+            },
+            {
+              "repo": "v2.bundle",
+              "commit": "e3687d5",
+              "author_committer": "2026-07-20 22:23:37 +0200 (MESZ)"
+            },
+            {
+              "repo": "v2.bundle",
+              "commit": "2cffc1e",
+              "author_committer": "2026-07-20 23:04:03 +0200 (MESZ)"
+            },
+            {
+              "repo": "v4.bundle",
+              "commit": "f32b372",
+              "author_committer": "2026-07-21 09:01:59 +0200 (MESZ)"
+            },
+            {
+              "repo": "v4.bundle",
+              "commit": "745ca06",
+              "author_committer": "2026-07-21 09:16:07 +0200 (MESZ)"
+            },
+            {
+              "repo": "membran/.git",
+              "span": "2026-11-05 22:51:44 +0100 .. 2026-11-29 14:17:42 +0100 (MEZ)"
+            },
+            {
+              "repo": "membran-symbiont/.git",
+              "span": "2026-12-02 22:47:59 +0100 (MEZ) .. 2026-12-16 20:54:13 +0000 (UTC)"
+            }
+          ]
+        },
+        "luecke_2026_07_25_bis_2026_12_01": {
+          "chronologie": [
+            {
+              "zeitraum": "2026-07-25..2026-08-02",
+              "ereignis": "v5-v9 Abschluss & mathematische Nullraum-Theorie (keine neuen Gemma-4-Live-Praegungs-Laeufe)",
+              "details": "membran_wurzel.bundle endet 30.07.2026, v9.bundle hat 1 Commit am 31.07.2026. Am 02.08.2026 beweist M1_KAPAZITAET.md fuer Delta_W*K=R bei Delta_W*K_f=0 die Existenzbedingung ker(P*K) subseteq ker(R), die scharfe Kapazitaet n_max = q - rang(K_f) und die Normschranke ||Delta_W*||_F <= ||R||_F / sin(theta_min). Symbolische v9-Halbring-/Speicher-Praegung (sft.py auf SCAN/PCFG/bAbI) ist ein anderer Zweig (kein LLM-Organ).",
+              "quellen": [
+                "<membran>/membran_dokumente/v9/docs/mathematik/M1_KAPAZITAET.md",
+                "shotatlas:membran:ergebnis:v9-m1-satz-existenz"
+              ]
+            },
+            {
+              "zeitraum": "2026-08-03..2026-10-21",
+              "ereignis": "Echte Git- und Archiv-Luecke (0 Commits in allen Bundles/Repos)",
+              "details": "Zwischen v9.bundle (31.07.2026) und membran/.git (05.11.2026) existieren 0 Git-Commits in allen lokal vorhandenen Repos/Bundles."
+            },
+            {
+              "zeitraum": "2026-10-22..2026-10-25",
+              "ereignis": "ECHTER ZWISCHENSCHRITT: smolenv Live-Praegung & Ketten-Praegung auf Gemma-12B (Q4) — rekonstruiert in Pandora.md",
+              "details": "Original-Chat (Sitzung 73e19638) ging verloren und wurde am 18.11.2026 in Pandora.md und ALT_CHAT_REST.md aus 68 erhaltenen Dateischnappschuessen rekonstruiert. Ergebnisse: (1) Live-Praegen Gemma-12B Q4: 12/12 Zieltokens kippen, 0 fremde Zuendungen in 180 Verlaeufen, 6/12 Aufgaben bestanden gegen 0 Basis; (2) Ketten-Praegung (lp_chain/lp_chain_solve/lp_chain2): legt Eintraege nur an Stellen Top-1 != Ziel an, loest alle Schluessel gemeinsam gegen Null-Basis, regelt Staerke 1,25->1,1->1,0*c_min zurueck -> Gabeln 0/12 -> 9/12 (streng 7/12), 0 Fehlzuendungen (nur in-sample); Netz symnet_v1_kette verworfen (6/10 -> 0/10 Befehle); (3) Globales Ridge-Praegen Delta_W in R^{3840x15360}.",
+              "quellen": [
+                "<membran>/Pandora.md",
+                "<membran>/ALT_CHAT_REST.md",
+                "<membran>/Wiederherstellung/sitzungs_schnappschuesse/73e19638",
+                "shotatlas:membran:ergebnis:smolenv-live-praegen-g12-ergebnis",
+                "shotatlas:membran:lauf:smolenv-ketten-praegung",
+                "shotatlas:membran:ergebnis:smolenv-ketten-ergebnis"
+              ]
+            },
+            {
+              "zeitraum": "2026-11-05..2026-11-29",
+              "ereignis": "ABRISSSTELLE DER LIVE-PRAEGUNG: Wechsel auf Qwen3.5-0.8B & LFM3-1.7B-Base (Live-Praegung STILL)",
+              "details": "Laut Pandora.md:236 (pandora-faden-heute, 18.11.2026) blieben Live-Praegen und Ketten-Praegung seit dem Wechsel auf Qwen am 05.11.2026 STILL. membran/.git (161 Commits, 05.11.-29.11.) dokumentiert stattdessen Phase C/D CFMask/MaskBank auf Qwen3.5-0.8B und E22-E42 (Masken/Loop-Tests) auf LFM3-1.7B-Base/Qwen3.5-0.8B.",
+              "quellen": [
+                "<membran>/Pandora.md#L236",
+                "shotatlas:membran:ergebnis:pandora-faden-heute",
+                "membran/.git (05.11.-29.11.2026)"
+              ]
+            },
+            {
+              "zeitraum": "2026-11-30..2026-12-01",
+              "ereignis": "EXAKTER UEBERGANG GEMMA-4 -> QWEN3.5-4B & WIEDERANLAUF LIVE-PRAEGUNG (uncommitted auf Platte!)",
+              "details": "30.11.-01.12. 13:15 MEZ: noch Gemma-4 / Bolt E4B (faehigkeiten.json membran.kvbase_pull & membran.mside_hook in engine/src/models/gemma4.cpp; membran_v2/threejs_bench/ bis eval_mside_transfer.py am 01.12. 13:15). Am selben Nachmittag 01.12.2026 16:26 MEZ Wechsel auf Qwen3.5-4B-MTP-Q8_0 (membran_v2/qwen35_bench/run_s0_baseline.py), und um 18:58-19:10 MEZ direkter Wiederanlauf der Live-Praegung als qwen35_instant_imprint.py (HOLO v1.2, L30, FLOOR=0.65, ~1,5 ms/Fix) -> v13 (20:02) -> v14 (20:11) -> qwen35_gfm/build_n5_general_hygiene.py (22:05, N5 v1). Die Git-Spur reisst zwischen membran/.git (letzter Commit 29.11. 14:17 +0100) und membran-symbiont/.git (erster Commit 02.12. 22:47 +0100) ab; der Uebergang ist ueber lokale Dateien/mtimes in membran_v2/ und faehigkeiten.json belegt.",
+              "quellen": [
+                "<membran>/.shotatlas/faehigkeiten.json",
+                "<membran>/membran_v2/threejs_bench/eval_mside_transfer.py",
+                "<membran>/membran_v2/qwen35_bench/qwen35_instant_imprint.py",
+                "<membran>/membran_v2/qwen35_bench/qwen35_instant_imprint_v14.py",
+                "<membran>/membran_v2/qwen35_gfm/build_n5_general_hygiene.py"
+              ]
+            }
+          ]
+        },
+        "direkte_pfade_auf_platte_verifiziert": {
+          "live_imprint_result_txt": {
+            "pfad": "<membran>/membran_RETTUNG_2026-08-02/07_BELEGE/praegung/live_imprint_result.txt",
+            "vorhanden": true,
+            "bytes": 1045,
+            "sha256": "a73a52565ada1798194d0fdf35ebe83f24ef13863843a5fa5c7a2fd930a2f12f"
+          },
+          "rezept_katalog": {
+            "pfad": "<membran>/membran_RETTUNG_2026-08-02/08_PRAEGUNG_REZEPT/SIDECHAIN_PRAEGUNG_WERKZEUGE.md",
+            "vorhanden": true,
+            "bytes": 18759,
+            "sha256": "38e156905bd3d5cb57bd4503f739107beab686d914d17dc39c23d38beefcf2da"
+          },
+          "entpackter_code_ordner": {
+            "pfad": "<membran>/membran_RETTUNG_2026-08-02/08_PRAEGUNG_REZEPT",
+            "vorhanden": true,
+            "typ": "dir",
+            "eintraege": 20
+          },
+          "entpackter_code_live_imprint": {
+            "pfad": "<membran>/membran_RETTUNG_2026-08-02/08_PRAEGUNG_REZEPT/live_imprint.py",
+            "vorhanden": true,
+            "bytes": 5744,
+            "sha256": "cfd65a81a171dfe629f72b2c1a3c1f0eb6e4d00559154939283f9ccb379b6659"
+          },
+          "entpackter_code_instant_imprint": {
+            "pfad": "<membran>/membran_RETTUNG_2026-08-02/08_PRAEGUNG_REZEPT/instant_imprint.py",
+            "vorhanden": true,
+            "bytes": 8870,
+            "sha256": "49e019367f53f2b63d90465e0727df0d5b93be291018a5ffff1511e2ca469008"
+          },
+          "entpackter_code_late_holo7": {
+            "pfad": "<membran>/membran_RETTUNG_2026-08-02/08_PRAEGUNG_REZEPT/late_holo7.py",
+            "vorhanden": true,
+            "bytes": 5437,
+            "sha256": "cfa891d0da84b04b8514a473ef4af315718ff38f8b4426d905588248908e9eb7"
+          },
+          "oktober_pandora_md": {
+            "pfad": "<membran>/Pandora.md",
+            "vorhanden": true,
+            "bytes": 37799,
+            "sha256": "bbff0387ff1604afc44f2e14b48dcea6e3b2f0b903582e8651d2f23ef5ff81f9"
+          },
+          "oktober_alt_chat_rest_md": {
+            "pfad": "<membran>/ALT_CHAT_REST.md",
+            "vorhanden": true,
+            "bytes": 2032,
+            "sha256": "fc42190d05358543a61d5d254ea5d3b021dd115af8908b292cb5b8859bea9119"
+          },
+          "oktober_schnappschuesse_73e19638": {
+            "pfad": "<membran>/Wiederherstellung/sitzungs_schnappschuesse/73e19638",
+            "vorhanden": true,
+            "typ": "dir",
+            "eintraege": 68
+          },
+          "august_m1_kapazitaet_md": {
+            "pfad": "<membran>/membran_dokumente/v9/docs/mathematik/M1_KAPAZITAET.md",
+            "vorhanden": true,
+            "bytes": 5557,
+            "sha256": "f0f085c796556d6affd9f1eabef39be867c8980a807484660eeaea5762823a78"
+          },
+          "dez01_qwen35_instant_imprint_py": {
+            "pfad": "<membran>/membran_v2/qwen35_bench/qwen35_instant_imprint.py",
+            "vorhanden": true,
+            "bytes": 13616,
+            "sha256": "f29dbd63a6c8b63a49c4ecbe6f03b149255a6c96dc5ec8c91a09ec051dc892cc"
+          }
+        }
+      }
+    },
+    "korrektur_matrix_89aca0_bericht": {
+      "original_pfad": "<home>/.local/state/shotatlas/belege/membran_korrektur_matrix_89aca0.json",
+      "original_bytes": 18035,
+      "original_sha256": "f9a7907b07c7b2c7331151c01240d73fec196c6af97ce24a9d9a1ff5fe92f74f",
+      "inhalt": {
+        "schema_version": "membran_korrektur_matrix_89aca0_v1",
+        "aufgabe": "89aca0",
+        "bezug_nachricht": "b8a116",
+        "koordination_sitzung": "<redacted>",
+        "erstellt_utc": "2026-12-23T18:04:55Z",
+        "modus": "STRICT_READ_ONLY_0_REPO_EDITS_0_EXPERIMENTS",
+        "modell_klaerung_qwen3_vs_qwen35": {
+          "qwen3_4b_befund": "Auf Qwen/Qwen3-4B (und 2507) existiert im gesamten Bestand KEINE Fehler-/Korrekturmatrix und keine grosse Benchmark-Reihe. Lokal vorhanden sind nur 2 fruehe Wavenet-Dateien vom 15.-16.06.2026: bench_Qwen3-4B.json (10 Aufgaben, 9/10) und self_map_Qwen3-4B.json (16.486 B); 0 Skripte in membran-symbiont/scripts/ nutzen Qwen3-4B oder 2507.",
+          "qwen35_4b_befund": "Alle grossen Benchmark-Serien (membran-symbiont 172 Commits, V9-V65, Rev 1.7-3.15) UND die komplette Fehler-/Korrekturmatrix liegen auf Qwen3.5-4B (Qwen/Qwen3.5-4B bzw. lokal Qwen3.5-4B-MTP-Q8_0.gguf, SHA-256 4f40ff26e3b6e23888e520e9c33d9a309d919b940cd1375b421710c6cb6cc8dd)."
+        },
+        "alle_matrizen_im_bestand": [
+          {
+            "nr": 1,
+            "name": "qwen35_matrix.json + HOLO-Matrizen (.holo) & N5 v1..v5 [HAUPTFUND — direkte Token-/Think-Korrektur mit FAIL->PASS]",
+            "pfad": "<membran>/membran_v2/qwen35_bench/qwen35_matrix.json",
+            "weitere_pfade": [
+              "<membran>/membran_v2/qwen35_bench/qwen35_instant_imprint{,_v13,_v14}.py",
+              "<membran>/membran_v2/qwen35_bench/s3_instant_imprint/qwen35_matrix_fixes.holo",
+              "<membran>/membran_v2/qwen35_bench/s3_instant_imprint_v14/qwen35_matrix_v14.holo",
+              "<membran>/membran_v2/future_mask/build_n5_v2..v4_hygiene.py",
+              "<membran>/membran_v2/loop_imprint/phase11_build_n5_v5.py",
+              "<membran>/engine/src/models/qwen35.cpp#L595-L617"
+            ],
+            "modell_id": "Qwen3.5-4B-MTP-Q8_0 (32 Trunk-Layer: 24 DeltaNet + 8 Full-Attn, 1 MTP, n_embd=2560)",
+            "schema": "modell, model_path, model_sha256, architektur, faehigkeiten_s0, fehlstellen[16] (Q01-Q16 je {id, muster_id, kategorie [thinking|geometrie|api_code], schwere, symptome_s0, ursache, hebel_ziel, permanenter_fix, status, beleg}), plus 5 gemessene Befund-Sektionen (s1a, s2_v1, s3_instant_holo, s3_v13, s3_v14)",
+            "art_des_eingriffs": "Gradientenfreie holografische Nullraum-Praegung an L30 ffn_down mit hartem Floor-Gate ggml_step(c - floor_t) (0 Host-Edits, 1,86-3,5 ms/Fix): Modus 'suppress' (val = -scale * norm(unembed[bad_tok])) zur Token-/Think-Wortfolgen-Unterdrueckung und Modus 'contrast' zur direkten Substitution bad_tok -> good_tok.",
+            "konkrete_beispiele_think_und_token": [
+              "Q01 (thinking/suppress): 'Cylinder' nach 'Wait, I want an arch shape...' -> bricht 65-fache 22.713-Z.-Gruebelschleife.",
+              "Q12 (thinking/suppress): 'Actually, simpler: Use CylinderGeometry' im <think>.",
+              "Q14 (thinking/suppress): CylinderGeometry(radiusTop, radiusBottom) Ellipsen-Verwechslung im <think> (23.854-Z.-Schleife, behoben in v1.4).",
+              "Q02/Q03/Q13 (api_code/geometrie): 'Torus' nach archGeo, 'Box' nach roofGeo, '.clone()' auf *Geo -> new THREE.Mesh (Q03/Q13 behoben).",
+              "N5 v2..v5 (contrast/suppress): NoEllipseGeometry (p_bad 0,7162->0,0000, p_good 0,0969->0,9996), NoCameraTarget (camera.target->controls.target, p_good 0,0019->0,7367), NoThreeMinJs, NoMeshTranslate (.translate->.position), ForceShapeHolesPush (const->shape), ForceTHREEPcfShadowMap (PCF->THREE), NoShortTorusConstructor."
+            ],
+            "gemessene_pass_wirkung_und_kontrollen": "S3 H1 (qwen35_matrix_fixes.holo, 1,86 ms/Fix): 4/6 gehookte 0-Fehler-3D-Renders vs S0 3/6 (T01_colosseum_3d think_on FAIL [0 HTML / 22.713 Z. Loop] -> PASS [276 Meshes, 0 Err], T01 think_off Q03-Deckplatte weg), 3/3 Python-Kontrollen C01..C03 0.000000e+00 bitidentisch; S3 v1.4: 2/3 think_on fehlerfrei (Q13/Q14 behoben, 3/3 Kontrollen bitidentisch, T02 behielt 1 Fehler const archGroup doppelt); N5 v5 (K=15, 2,46 ms/Fix) + Clamped CFG (abnahme_phase11_12.json): Core-4 2/4->4/4 & 6/6 3D-Renders js=0, 24/24 Null-Prompts 0.000000e+00.",
+            "grenzen": "Nur auf Three.js-r170-3D-API- und Think-Gruebel-Muster (n=3..15) belegt; loest punktuelle Token-/Schleifen-Weichen, erzeugt keine neue Algorithmik."
+          },
+          {
+            "nr": 2,
+            "name": "membran-symbiont V11_NegProto (Qwen3.5-4B Post-RMSNorm Crash-Token-Unterdrueckung)",
+            "pfad": "<membran-symbiont>/scripts/membran_v60_dual_m1_cgts_6stage.py",
+            "weitere_pfade": [
+              "<membran-symbiont>/scripts/membran_v11_2_audit_and_monuments_a100.py"
+            ],
+            "modell_id": "Qwen/Qwen3.5-4B",
+            "art_des_eingriffs": "Post-RMSNorm Negativ-Prototyp-Unterdrueckung (V11NegProtoSidechain, theta_neg=0,70, neg_margin=9,5) gegen Crash-Praefixe wie mesh.translate( und mesh.children[0].material (im Verbund mit M1 + V11-CGTS).",
+            "grenzen": "Immer im Verbund mit M1/CGTS gemessen (z. B. V59/V60/PoC-60); isolierte Einzel-FAIL->PASS-Quote ohne M1/CGTS begrenzt."
+          },
+          {
+            "nr": 3,
+            "name": "fehler_db_export.json / fehler_db.sqlite (Bolt E4B Diagnose-Datenbank, 30.11.2026)",
+            "pfad": "<membran>/membran_v2/fehler_db_export.json",
+            "modell_id": "NVIDIA-Nemotron-3.5-Bolt-E4B-UD-Q8_K_XL",
+            "schema": "muster[10] (mit erkennung_regex, wurzel_oder_folge, hebel_typ), vorkommen[41], gegenmassnahmen[5]",
+            "art_des_eingriffs": "Reine Fehler-Erfassung/Korrelation fuer Think-Muster (THINK_EARLY_CAPITULATION Regex 'too extensive|must simplify', status=offen); nur 2 API-Muster ueber kv_base (@types/three) behoben — KEINE direkte Token-Loeschung gemessen."
+          },
+          {
+            "nr": 4,
+            "name": "Gemma-4-E4B Korrektur-Doku / Redirect / Bahn-Fold & Gemma-12B matrix.json v26 (Jul & Okt 2026)",
+            "pfad": "<membran>/Wiederherstellung/membran-v4/docs/KORREKTUR_DOKU.md",
+            "weitere_pfade": [
+              "<membran>/Wiederherstellung/sitzungs_schnappschuesse/73e19638/c7a9aaa88d55ab6a@v26",
+              "<membran>/Wiederherstellung/membran-v4/cc-data/MATRIX.md"
+            ],
+            "modell_id": "google/gemma-4-E4B-it Q4_K_M & Gemma-4-12B Q4",
+            "art_des_eingriffs": "E4B: kontrastive Token-Substitution D=c*(unembed(target)-unembed(anti)) ⊗ w an L38/L41 down_proj (dateutil->datetime c56898a, bs4->html.parser 4e1a25b: 0/4->4/4 familienweit, 0 Schaden, aber Familien-pass@1 gesamt 4/24->4/24; bahn_fold cite_url b9fe8db). Gemma-12B (Okt, matrix.json v26 = Experiment-Faktenmatrix, keine Token-Liste): Live-Praegen 12/12 Kippen, 0/180 Fremdzuendungen, 6/12 Aufgaben (Basis 0); Ketten-Praegung 0/12->9/12 (streng 7/12, nur in-sample; Netz symnet_v1_kette zerstoerte 6/10->0/10). cc-data/MATRIX.md ist reine Python-Faehigkeits-Saettigungsmatrix (52 Faehigkeiten)."
+          },
+          {
+            "nr": 5,
+            "name": "Qwen4-35B-A3B thinking_loop_matrix.json & qwen4_think_live_damping_matrix*.tsv (16.-17.12.2026) — ABGRENZUNG",
+            "pfad": "<membran>/data/taste_corpus_v1/thinking_loop_matrix.json",
+            "weitere_pfade": [
+              "<membran>/data/poc74_archive/qwen4_think_live_damping_matrix.tsv",
+              "<membran>/data/taste_corpus_v1/qwen4_think_live_damping_matrix_train_only.tsv"
+            ],
+            "modell_id": "Qwen4-35B-A3B Q2_K_XL",
+            "art_des_eingriffs": "Bigramm-Logit-Daempfung prev_id->bad_id (Archiv f141f9ae wegen >=34 Val/Blind-Leaks gesperrt 347692; Train-only 63ea5960 per Astra efa855 mathematisch verworfen wegen 3.559x PASS-Treffern, \\n->Wait in 89/124 PASS). PoC-74 Arm LP v1/v2 degradierte Val-83 von 47/83 auf 35..40/83 (v2 nutzte zudem falsches qwen4_v51d_hc4_hub6.bin)."
+          }
+        ],
+        "abgrenzung_fail_zu_pass_vs_korrelation_lobotomie_v51": {
+          "belegtes_kausales_fail_zu_pass_durch_token_oder_think_korrektur": [
+            "Qwen3.5-4B qwen35_matrix/HOLO v1 (S3 H1: T01_colosseum_3d think_on FAIL 0 HTML -> PASS 276 Meshes, 3/6->4/6; S3 v1.4: Q13/Q14 behoben, 2/3 think_on; N5 v5 + CFG: 2/4->4/4 & 6/6 js=0; Kontrollen 3/3 bzw. 24/24 0.000000e+00 bitidentisch).",
+            "Gemma-4-E4B build_redirect_organ/bahn_fold (bs4->html.parser 0/4->4/4 alle 3 Reps, 0 Schaden; cite_url E0-only).",
+            "Gemma-12B smolenv Live-/Ketten-Praegung (0/12->6/12 bzw. 0/12->9/12 streng 7/12, 0/180 Fremdzuendungen — aber nur in-sample)."
+          ],
+          "korrelation_ohne_kausales_fail_zu_pass": [
+            "Bolt E4B fehler_db_export.json (THINK_EARLY_CAPITULATION Regex als Diagnose, status=offen).",
+            "Qwen4 qwen4_think_live_damping_matrix_train_only.tsv (63ea5960): reine Korrelation widerlegt durch 3.559x PASS-Treffer (ASTRA_EFA855) und Forensik 114990 (Fuellsaetze nur 0,12% der Loop-Tokens)."
+          ],
+          "negativer_gegenbefund_pauschale_think_entfernung_lobotomie": "Gemma-4-E2B organ_doubt_s6 ('Lobotomie', 01.07./25.07., LOBOTOMIE_ZWISCHENSTAND.md, Shot Atlas v4-eff-doubt-s6-bilanz): kuerzte Denken 19.000->6.374 Z., aber +4 Zielgewinne waren reine Leer-Rettungen, waehrend -6 echte Kontrollaufgaben durch Verlust produktiver Revision zerbrachen (ehrliche Bilanz -6).",
+          "abgrenzung_zu_v51_und_poc74": "V51/V51c/V51d ist KEINE Token-/Wortfolgen-Loeschmatrix, sondern additiver Rank-1 P_null-Commit-Regler auf Full-Attention-Schichten (L15/19/23/27 Qwen3.5, L10/14/18/22 LFM3), der <think> vor dem Token-Limit schliesst (LFM3 IFEval 149/164 = 90,9% reine Abschluss-Rettungen; Qwen4 V51d-HC Nullbefund). PoC-74 Arm LP degradierte 47->35..40/83."
+        },
+        "verifizierte_quellen_sha256": {
+          "qwen35_matrix_json": {
+            "pfad": "<membran>/membran_v2/qwen35_bench/qwen35_matrix.json",
+            "vorhanden": true,
+            "bytes": 20228,
+            "sha256": "56d51db4a750d2895657b1c9c9299c371c72c7cf106df4f16e61e38e04fac229"
+          },
+          "qwen35_instant_imprint_py": {
+            "pfad": "<membran>/membran_v2/qwen35_bench/qwen35_instant_imprint.py",
+            "vorhanden": true,
+            "bytes": 13616,
+            "sha256": "f29dbd63a6c8b63a49c4ecbe6f03b149255a6c96dc5ec8c91a09ec051dc892cc"
+          },
+          "qwen35_instant_imprint_v14_py": {
+            "pfad": "<membran>/membran_v2/qwen35_bench/qwen35_instant_imprint_v14.py",
+            "vorhanden": true,
+            "bytes": 17103,
+            "sha256": "d05ec0cc031a9b9f6266080c8c87d64e905f8f5cf47211ff22e7aed73f16d35b"
+          },
+          "qwen35_matrix_fixes_holo": {
+            "pfad": "<membran>/membran_v2/qwen35_bench/s3_instant_imprint/qwen35_matrix_fixes.holo",
+            "vorhanden": true,
+            "bytes": 376860,
+            "sha256": "ae6f592bf5291c80d90b4d9a14416107f7b77c20fa4e6069a16a4bc80b96f1f5"
+          },
+          "qwen35_matrix_v14_holo": {
+            "pfad": "<membran>/membran_v2/qwen35_bench/s3_instant_imprint_v14/qwen35_matrix_v14.holo",
+            "vorhanden": true,
+            "bytes": 659484,
+            "sha256": "3f8631479ec628605f34cf5d752e489871b8bf265696f5de5f46765d377441d0"
+          },
+          "build_n5_v4_hygiene_py": {
+            "pfad": "<membran>/membran_v2/future_mask/build_n5_v4_hygiene.py",
+            "vorhanden": true,
+            "bytes": 7351,
+            "sha256": "d416e298dd29bb910d42b455aec187cd4d1575cd83aee9fdd4f8170ee5634e9f"
+          },
+          "abnahme_phase11_12_json": {
+            "pfad": "<membran>/membran_v2/loop_imprint/phase11_paradigm_shift/abnahme_phase11_12.json",
+            "vorhanden": true,
+            "bytes": 5652,
+            "sha256": "ecc6f47698b7b4cb67469512071929d0d837f10a1ab2f9701d99efbd211cfeb7"
+          },
+          "qwen35_cpp": {
+            "pfad": "<membran>/engine/src/models/qwen35.cpp",
+            "vorhanden": true,
+            "bytes": 34742,
+            "sha256": "820609141fee209dc35498610bb711a0d552292239dd0b4875731d9b140af25b"
+          },
+          "fehler_db_export_json": {
+            "pfad": "<membran>/membran_v2/fehler_db_export.json",
+            "vorhanden": true,
+            "bytes": 33222,
+            "sha256": "9a8c2b940782df523face30f37859444707590e899615e321f5589e73647dc94"
+          },
+          "bench_qwen3_4b_json": {
+            "pfad": "<membran>/Wiederherstellung/membran_wurzel/wavenet/os_kernel/out/bench_Qwen3-4B.json",
+            "vorhanden": true,
+            "bytes": 1280,
+            "sha256": "32b928c6864f7aa23555dda4d7f084b8a228ed821b3af3e81a256987a9ea7032"
+          },
+          "self_map_qwen3_4b_json": {
+            "pfad": "<membran>/Wiederherstellung/membran_wurzel/wavenet/os_kernel/out/self_map_Qwen3-4B.json",
+            "vorhanden": true,
+            "bytes": 16486,
+            "sha256": "1416d798c9e8d9f5d96ba58121b6ae63544fe066a6f1cf2024aba6e1014e8d2b"
+          },
+          "smolenv_matrix_v26": {
+            "pfad": "<membran>/Wiederherstellung/sitzungs_schnappschuesse/73e19638/c7a9aaa88d55ab6a@v26",
+            "vorhanden": true,
+            "bytes": 40883,
+            "sha256": "be14a023bb648bf1bd68b9d23edfc2677e265ef8470441357138525c2a9a331d"
+          },
+          "gemma4_korrektur_doku": {
+            "pfad": "<membran>/Wiederherstellung/membran-v4/docs/KORREKTUR_DOKU.md",
+            "vorhanden": true,
+            "bytes": 10801,
+            "sha256": "43fc272fb42048b608a6420ef7b7fb8eb007f1621542648e7fe95ed32e83e4f7"
+          },
+          "gemma4_cc_matrix_md": {
+            "pfad": "<membran>/Wiederherstellung/membran-v4/cc-data/MATRIX.md",
+            "vorhanden": true,
+            "bytes": 9405,
+            "sha256": "b1776a338072d439c878310d7668ece751e4afab4ed7cf84283d8e2b47e88a18"
+          },
+          "lobotomie_zwischenstand_md": {
+            "pfad": "<membran>/membran_RETTUNG_2026-08-02/07_BELEGE/v4_phase0_md/LOBOTOMIE_ZWISCHENSTAND.md",
+            "vorhanden": true,
+            "bytes": 5972,
+            "sha256": "a773e23678466db463b897650c90e2cc341c9a09db52bd6e5e063c2ac2837973"
+          },
+          "symbiont_v60_negproto_py": {
+            "pfad": "<membran-symbiont>/scripts/membran_v60_dual_m1_cgts_6stage.py",
+            "vorhanden": true,
+            "bytes": 24835,
+            "sha256": "212f9a24aeb2fd7facce9068fcbd43fe49a8ee23236880967d9eb7e1108ab861"
+          },
+          "qwen4_damping_archiv_tsv": {
+            "pfad": "<membran>/data/poc74_archive/qwen4_think_live_damping_matrix.tsv",
+            "vorhanden": true,
+            "bytes": 848,
+            "sha256": "f141f9aef69afbf0b7bf295e154515b2e4a33ef4d59f310e7599e90b704bdc5e"
+          },
+          "qwen4_damping_train_only_tsv": {
+            "pfad": "<membran>/data/taste_corpus_v1/qwen4_think_live_damping_matrix_train_only.tsv",
+            "vorhanden": true,
+            "bytes": 583,
+            "sha256": "63ea5960203affc3084cbd939886215ad8d88b2221dca58ff468aa8552edb220"
+          },
+          "qwen4_thinking_loop_matrix_json": {
+            "pfad": "<membran>/data/taste_corpus_v1/thinking_loop_matrix.json",
+            "vorhanden": true,
+            "bytes": 32602,
+            "sha256": "182875fc3d2e9649788a608a3ade9e4365f7117ffaaa09a53e158ebf8aae8521"
+          }
+        },
+        "abnahme": [
+          {
+            "kriterium": "Bestehende Korrekturen zuordnen",
+            "erfuellt": true,
+            "ergebnis": "Alle bestehenden Korrektur-Systeme in membran und membran-symbiont exakt zugeordnet und voneinander getrennt: (1) Qwen3.5-4B qwen35_matrix + HOLO v1 / N5 v1..v5 (L30 ffn_down Floor-Gate); (2) Qwen3.5-4B membran-symbiont V11_NegProto (Post-RMSNorm Crash-Unterdrueckung); (3) Gemma-4-E4B redirect_v2 / bahn_fold (L38/L41 down_proj Token-Substitution); (4) Gemma-12B smolenv Live-/Ketten-Praegung (Pandora.md / 73e19638); (5) Bolt E4B fehler_db (kv_base-Fixes fuer 2 API-Muster, Think offen); strikt abgegrenzt von V51c/d, Qwen4 PoC-74 und Gemma-E2B Lobotomie doubt_s6.",
+            "beleg": "<home>/.local/state/shotatlas/belege/membran_korrektur_matrix_89aca0.json"
+          },
+          {
+            "kriterium": "Token und Think-Folgen identifizieren",
+            "erfuellt": true,
+            "ergebnis": "Konkrete fehleranfaellige Tokens und Think-Wortfolgen direkt aus Primarquellen extrahiert: Think-Folgen Q01 ('Wait, I want an arch shape...' -> Cylinder), Q12 ('Actually, simpler: Use CylinderGeometry'), Q14 (CylinderGeometry(radiusTop,radiusBottom) Ellipsen-Loop), Q09 ('too much code'), Bolt THINK_EARLY_CAPITULATION ('too extensive|must simplify'); Code-Tokens Q02 (Torus), Q03 (Box), Q13 (.clone() auf *Geo), N5 v2..v5 (EllipseGeometry, three.min.js, .translate, camera.target, PCF, THREE.Torus(), shape.holes.push), V11_NegProto (mesh.translate, children[0].material), Gemma-4 (dateutil->datetime, bs4->html.parser).",
+            "beleg": "<membran>/membran_v2/qwen35_bench/qwen35_matrix.json"
+          },
+          {
+            "kriterium": "PASS-Wirkungen abgrenzen",
+            "erfuellt": true,
+            "ergebnis": "Belegtes kausales FAIL->PASS mit Nullkontrollen (Qwen3.5 S3 H1 T01 think_on 0 HTML->276m / 3/6->4/6 bei 3/3 C01..C03 0.000000e+00; N5 v5 + CFG 2/4->4/4 & 6/6 js=0 bei 24/24 Null 0.0; Gemma-4 bs4->html.parser 0/4->4/4; Gemma-12B 0->6/12 & Kette 0->9/12 nur in-sample) strikt getrennt von Korrelation (Bolt fehler_db; Qwen4 train_only-TSV 63ea5960 mit 3.559x PASS-Treffern gesperrt ASTRA_EFA855), negativem Lobotomie-Gegenbefund (doubt_s6: +4 Leer-Rettungen vs -6 echte Kontrollverluste), PoC-74 Degradation (47->35..40/83) und V51c/d Abschluss-Regler (kein Token-Loeschfilter).",
+            "beleg": "<home>/.local/state/shotatlas/belege/membran_korrektur_matrix_89aca0.json"
+          },
+          {
+            "kriterium": "Modell und Matrix benennen",
+            "erfuellt": true,
+            "ergebnis": "Modell-Zuordnung korrigiert: Auf Qwen/Qwen3-4B (und 2507) gibt es KEINE Korrekturmatrix (nur bench_Qwen3-4B.json [10 Tasks] & self_map_Qwen3-4B.json vom Juni 2026; 0 Skripte in membran-symbiont). Die komplette Token-/Think-Fehlermatrix und alle grossen Benchmarks laufen auf Qwen3.5-4B (Qwen3.5-4B-MTP-Q8_0.gguf 4f40ff26): <membran>/membran_v2/qwen35_bench/qwen35_matrix.json (20.228 B, Q01-Q16) + qwen35_matrix_{fixes,v13,v14}.holo & N5 v2..v5. Daneben getrennt benannt: fehler_db_export.json (Bolt E4B), matrix.json v26 (73e19638/c7a9aaa88d55ab6a@v26, Gemma-12B Faktenmatrix), cc-data/MATRIX.md (Gemma-4 Python-Saettigung) und thinking_loop_matrix.json / qwen4_think_live_damping_matrix*.tsv (Qwen4, gesperrt).",
+            "beleg": "<membran>/membran_v2/qwen35_bench/qwen35_matrix.json"
+          }
+        ]
+      }
+    },
+    "qwen35_matrix_original": {
+      "original_pfad": "<membran>/membran_v2/qwen35_bench/qwen35_matrix.json",
+      "original_bytes": 20228,
+      "original_sha256": "56d51db4a750d2895657b1c9c9299c371c72c7cf106df4f16e61e38e04fac229",
+      "inhalt": {
+        "modell": "Qwen3.5-4B-MTP-Q8_0",
+        "model_path": "<membran>/models/qwen35-4b/Qwen3.5-4B-MTP-Q8_0.gguf",
+        "model_sha256": "4f40ff26e3b6e23888e520e9c33d9a309d919b940cd1375b421710c6cb6cc8dd",
+        "architektur": {
+          "layers_trunk": 32,
+          "deltanet_layers": 24,
+          "full_attn_layers": [
+            3,
+            7,
+            11,
+            15,
+            19,
+            23,
+            27,
+            31
+          ],
+          "mtp_layers": 1,
+          "n_embd": 2560,
+          "spec_type": "draft-mtp",
+          "s0_tps_range_3d": [
+            93.1,
+            101.9
+          ],
+          "s0_tps_range_ctrl": [
+            125.7,
+            146.7
+          ]
+        },
+        "aktualisiert_am": "2026-12-01 20:19:32",
+        "baseline_stage": "S0 (b6d702)",
+        "faehigkeiten_s0": {
+          "render_zero_error_3d": "3/6 (T02 think_on: 371m/8024t; T01 think_off: 528m/23852t; T02 think_off: 37m/22930t)",
+          "struktur_erkennbar_s0": "1/6 (T02 think_on baut erkennbares 3-stoeckiges Aquaeukt mit Pfeilern)",
+          "importmap_three_r170": "5/5 erzeugte HTML-Dateien nutzen korrektes Three.js r170 ES-Modul-Importmap ohne 404/API-Crash",
+          "mtp_speed": "93.1-146.7 t/s (1.59x vs --spec-type none)",
+          "controls_cached": "C01..C03 (je 512 tok deterministisch in qwen35_ctrl_baseline_cache.json)"
+        },
+        "fehlstellen": [
+          {
+            "id": "Q01",
+            "muster_id": "QWEN_THINK_ARCH_LOOP",
+            "kategorie": "thinking",
+            "schwere": "kritisch",
+            "symptome_s0": [
+              "T01_colosseum_3d [think_on]: 22.713 Zeichen (alle 6.144 Token) in 65-fach wiederholter CylinderGeometry-Achsen-Schleife verbrannt -> 0 Zeichen HTML.",
+              "C01..C03 [think_on]: Alle 512 Token in <think> verbraucht (1.451-2.218 Zeichen), content_chars=0."
+            ],
+            "ursache": "Fehlendes latentes Arbeitsgedaechtnis + fehlende kanonische 3D-Bogen-Vorlage erzwingen verbale Gruebelschleifen im <think>-Kanal.",
+            "hebel_ziel": [
+              "nativer_loop",
+              "sidechain_praegung",
+              "deltanet_rezeptor"
+            ],
+            "permanenter_fix": "Nativer Workspace-Loop in qwen35.cpp (WorkspaceEntry + CrossPassMixer + LoopCD-Hidden + pass-gated LoRA) verlagert Iteration in latente Hidden-Passes; gezielte Praegung ersetzt Cylinder-Gruebeln durch Shape+absarc+Extrude.",
+            "status": "behoben",
+            "beleg": "<membran>/membran_v2/qwen35_bench/s0_baseline/T01_colosseum_3d__think_on/reasoning.txt"
+          },
+          {
+            "id": "Q02",
+            "muster_id": "QWEN_THREE_ARCH_PRIMITIVE_MISUSE",
+            "kategorie": "geometrie",
+            "schwere": "kritisch",
+            "symptome_s0": [
+              "T01 [think_on]: Verwechselt stehende Boegen mit gedrehter CylinderGeometry.",
+              "T02 [think_off]: Nutzt liegende TorusGeometry (rotation.x=PI/2) als Bogen + schwebenden Riesenring (rimGeo) ohne tragende Pfeiler.",
+              "T02 [think_on]: Ersetzt echte Bogenoelffnungen durch CylinderGeometry-Balken."
+            ],
+            "ursache": "Kein fest verankertes 3D-Konstruktions-Idiom fuer durchbrochene Rundboegen (THREE.Shape + absarc + ExtrudeGeometry).",
+            "hebel_ziel": [
+              "deltanet_rezeptor",
+              "sidechain_praegung"
+            ],
+            "permanenter_fix": "Direkte Praegung + DeltaNet-Rezeptor fuer das kanonische 3D-Bogen/Arkaden-Muster (Shape+absarc+Extrude, Pfeiler-Verankerung am Boden y=0, Stockwerks-Stapelung).",
+            "status": "offen",
+            "beleg": "<membran>/membran_v2/qwen35_bench/s0_baseline/T02_aqueduct_3d__think_off/scene.html"
+          },
+          {
+            "id": "Q03",
+            "muster_id": "QWEN_SOLID_BOX_ENCLOSURE",
+            "kategorie": "geometrie",
+            "schwere": "hoch",
+            "symptome_s0": [
+              "T01_colosseum_3d [think_off]: Setzt massive BoxGeometry(arenaWidth+20, 15, arenaDepth+20) als roofGeo/ruinBlockGeo direkt ueber die runde Arena -> flache Rechteckplatte verdeckt den gesamten Bau."
+            ],
+            "ursache": "Ohne Thinking-Planung faellt das Modell bei Ring-/Hof-Bauwerken auf volle Quader-Blocker statt hohler Ring-/Arkaden-Segmente zurueck.",
+            "hebel_ziel": [
+              "nativer_loop",
+              "sidechain_praegung"
+            ],
+            "permanenter_fix": "Latenter 2-Pass-Loop fuer raeumliche Topologiepruefung + Praegung hohler Ellipsen-/Hof-Konstruktion (outerR > innerR, nie massive Deckplatte ueber offenen Innenraeumen).",
+            "status": "behoben",
+            "beleg": "<membran>/membran_v2/qwen35_bench/s0_baseline/T01_colosseum_3d__think_off/scene.html"
+          },
+          {
+            "id": "Q04",
+            "muster_id": "QWEN_JS_BLOCK_SCOPE_LEAK",
+            "kategorie": "api_code",
+            "schwere": "kritisch",
+            "symptome_s0": [
+              "T03_cloister_3d [think_on]: const water in L177 innerhalb einer Block-/Build-Funktion deklariert, aber in globalem animate() (L290) genutzt -> ReferenceError: water is not defined (1.290x, 0 Meshes)."
+            ],
+            "ursache": "Fehlende globale Referenzbindung fuer animierte Scene-Objekte ueber Blockgrenzen hinweg.",
+            "hebel_ziel": [
+              "sidechain_praegung",
+              "rlvr_verifier"
+            ],
+            "permanenter_fix": "Gezielte Code-Praegung (let/animTargets auf Modul-Ebene) + Chromium-RLVR-Self-Rollout-Verifikation.",
+            "status": "offen",
+            "beleg": "<membran>/membran_v2/qwen35_bench/s0_baseline/T03_cloister_3d__think_on/scene.html"
+          },
+          {
+            "id": "Q05",
+            "muster_id": "QWEN_JS_CONST_REASSIGN",
+            "kategorie": "api_code",
+            "schwere": "kritisch",
+            "symptome_s0": [
+              "T03_cloister_3d [think_off]: const colX in L203 deklariert und in L204 per colX += size/2 ueberschrieben -> TypeError: Assignment to constant variable (0 Meshes)."
+            ],
+            "ursache": "Reflexhaftes const bei Koordinaten-Variablen, die anschliessend per Offset/Schleife mutiert werden.",
+            "hebel_ziel": [
+              "sidechain_praegung",
+              "rlvr_verifier"
+            ],
+            "permanenter_fix": "Gezielte Code-Praegung (striktes let fuer mutierte Koordinaten) + JS-Laufzeitpruefung in RLVR-Self-Rollouts.",
+            "status": "offen",
+            "beleg": "<membran>/membran_v2/qwen35_bench/s0_baseline/T03_cloister_3d__think_off/scene.html"
+          },
+          {
+            "id": "Q06",
+            "muster_id": "QWEN_SCENE_TERRAIN_LIGHTING_FLAT",
+            "kategorie": "geometrie",
+            "schwere": "mittel",
+            "symptome_s0": [
+              "T02_aqueduct_3d [think_on]: 3-stoeckige Pfeilerstruktur steht (371 Meshes, 8.024 Tris), aber Talhaenge sind simple Kegel und Beleuchtung/Materialien wirken ueberstrahlt flach."
+            ],
+            "ursache": "Kein festes Beleuchtungs-/Terrain-Idiom (Hemisphere+Directional Shadow, Vertex-Terrain, Stein-Roughness/Varianz).",
+            "hebel_ziel": [
+              "deltanet_rezeptor",
+              "sidechain_praegung"
+            ],
+            "permanenter_fix": "Verifiziertes Beleuchtungs-/Material-/Terrain-Muster in Rezeptor + RLVR-Praegung.",
+            "status": "offen",
+            "beleg": "<membran>/membran_v2/qwen35_bench/s0_baseline/T02_aqueduct_3d__think_on/contact_sheet.png"
+          },
+          {
+            "id": "Q07",
+            "muster_id": "QWEN_THREE_API_AND_VAR_HALLUCINATION",
+            "kategorie": "api_code",
+            "schwere": "kritisch",
+            "symptome_s0": [
+              "S1a R1 T01 think_on: ReferenceError thickness is not defined; R1 T02 think_on: riverMesh is not defined (1289x); R1 T02 think_off: shape.extractPoints is not a function.",
+              "S1a R2 T01 think_on: THREE.EllipseGeometry is not a constructor; R2 T02 think_on: halfSpan is not defined."
+            ],
+            "ursache": "Modell halluziniert nicht-existente Three.js-Klassen (EllipseGeometry) und ungebundene Hilfsvariablen trotz System-Regeln im Rezeptor.",
+            "hebel_ziel": [
+              "sidechain_praegung",
+              "nativer_loop",
+              "rlvr_verifier"
+            ],
+            "permanenter_fix": "Dauerhafte Pass-0-Praegung (L12..L31) + nativer 2-Pass Workspace-Loop auf strikt Chromium-verifizierten 0-Fehler-Szenen (weg6_clean_corpus + RLVR-Self-Rollouts + Drills).",
+            "status": "in_arbeit",
+            "beleg": "<membran>/membran_v2/qwen35_bench/s1a_receptor/s1a_summary.json"
+          },
+          {
+            "id": "Q08",
+            "muster_id": "QWEN_OVERFOG_PROPORTION_COLLAPSE",
+            "kategorie": "geometrie",
+            "schwere": "hoch",
+            "symptome_s0": [
+              "S1a R1 T03 think_off & R2 T03 think_on: Aggressiver FogExp2 blendet 5 von 6 Kamerawinkeln komplett blau aus.",
+              "S1a R2 T02 think_off: 246 Meshes / 0 Fehler, aber quadratische Plattform mit 8 Eckpfosten statt schlanker 3-Tier-Bogenbruecke."
+            ],
+            "ursache": "Zu dichter Nebel + fehlende latente Proportionskontrolle im think_off-Modus.",
+            "hebel_ziel": [
+              "nativer_loop",
+              "sidechain_praegung"
+            ],
+            "permanenter_fix": "Nebelfreie / moderat beleuchtete Trainingskorpora + 2-Pass Workspace-Loop fuer globale Proportionspruefung.",
+            "status": "in_arbeit",
+            "beleg": "<membran>/membran_v2/qwen35_bench/s1a_receptor/R2_hybrid_state/T02_aqueduct_3d__think_off/contact_sheet.png"
+          },
+          {
+            "id": "Q09",
+            "muster_id": "QWEN_CONFIG_PROPERTY_NAN",
+            "kategorie": "api_code",
+            "schwere": "hoch",
+            "symptome_s0": [
+              "S3 H1 T01 think_on: L137 lokal const tiersHeight = 3.5, aber L171 CONFIG.tiersHeight * 2 -> undefined * 2 = NaN -> CylinderGeometry NaN-BoundingSphere -> gesamte Aussen-/Cavea-Mauer verschwindet; ausserdem L199 sliceThickness = 4.5/60 = 0.075 (7,5-cm-Streifen)."
+            ],
+            "ursache": "Verwechslung lokaler Konstanten mit CONFIG-Feldern + Thinking-Kapitulation ('too much code', TH L63) fuehrt zu NaN-Geometrie.",
+            "hebel_ziel": [
+              "holo_praegung",
+              "matrix_pruefung"
+            ],
+            "permanenter_fix": "Gezielte HOLO-Daempfung der Thinking-Kapitulation ('too much code' / 'CylinderGeometry') + saubere CONFIG-Bindung.",
+            "status": "offen",
+            "beleg": "<membran>/membran_v2/qwen35_bench/s3_holo_eval/H1_holo_only/T01_colosseum_3d__think_on/reasoning.txt"
+          },
+          {
+            "id": "Q10",
+            "muster_id": "QWEN_TERRAIN_RADIUS_OVERLAP",
+            "kategorie": "geometrie",
+            "schwere": "hoch",
+            "symptome_s0": [
+              "S3 H1 T02 think_on: TH L30 plant 'Large ramp geometry' ohne Masse -> Code L291 baut CylinderGeometry(300, 400, 100) bei x=-350 und x=+350 -> Radius 400 > Abstand 350 -> beide Talhaenge schneiden sich ueber x=0 und begraben das gesamte 766-Mesh-Aquaeukt."
+            ],
+            "ursache": "Fehlende Koordinaten-/Radius-Pruefung im <think> fuer Umgebungsgelaende relativ zum Bauwerk.",
+            "hebel_ziel": [
+              "holo_praegung"
+            ],
+            "permanenter_fix": "HOLO-Daempfung von CylinderGeometry fuer Talhaenge (statt flacher Rampen/PlaneGeometry ausserhalb der Bauwerksbreite).",
+            "status": "behoben",
+            "beleg": "<membran>/membran_v2/qwen35_bench/s3_holo_eval/H1_holo_only/T02_aqueduct_3d__think_on/reasoning.txt"
+          },
+          {
+            "id": "Q11",
+            "muster_id": "QWEN_INLINE_REWRITE_REDECLARE",
+            "kategorie": "api_code",
+            "schwere": "kritisch",
+            "symptome_s0": [
+              "S3 H1 T03 think_off: L225 const leftRoof = ..., Kommentar '// Center X is 0? No.' -> schreibt L238 erneut const leftRoof = ... ohne L225 zu loeschen -> SyntaxError: Identifier 'leftRoof' has already been declared.",
+              "S3 H1 T03 think_on: L189 const angle in Schleife -> L222 ausserhalb Schleife mit Kommentar '// simplified pos logic needed' erneut genutzt -> ReferenceError: angle is not defined."
+            ],
+            "ursache": "Inline-Selbstkorrektur mitten im Code-Stream statt im <think> erzeugt Doppeldeklarationen (const x ... const x) und verwaiste Schleifenvariablen.",
+            "hebel_ziel": [
+              "holo_praegung",
+              "nativer_loop"
+            ],
+            "permanenter_fix": "HOLO-Daempfung gegen Inline-Verwerfen im Code + sauberer Abschluss der Geometrie-Mathe vor <html>.",
+            "status": "offen",
+            "beleg": "<membran>/membran_v2/qwen35_bench/s3_holo_eval/H1_holo_only/T03_cloister_3d__think_on/reasoning.txt"
+          },
+          {
+            "id": "Q12",
+            "muster_id": "QWEN_THINK_SIMPLER_CYLINDER_FALLBACK",
+            "kategorie": "thinking",
+            "schwere": "hoch",
+            "symptome_s0": [
+              "S3 H1 T02 think_on: TH L48 'Actually, simpler: Use CylinderGeometry (flat bottom) for the arch' -> Code L136 faellt auf offene CylinderGeometry statt Shape+ExtrudeGeometry zurueck."
+            ],
+            "ursache": "Self-Correction-Formel 'Actually, simpler: Use CylinderGeometry' im <think> umgeht Q01 (nur auf 'Wait, I want an arch' getriggert).",
+            "hebel_ziel": [
+              "holo_praegung"
+            ],
+            "permanenter_fix": "Direkter 2-ms HOLO-Key exakt auf 'Actually, simpler: Use Cylinder' / 'simplified approach' im <think>.",
+            "status": "offen",
+            "beleg": "<membran>/membran_v2/qwen35_bench/s3_holo_eval/H1_holo_only/T02_aqueduct_3d__think_on/reasoning.txt"
+          },
+          {
+            "id": "Q13",
+            "muster_id": "QWEN_GEOMETRY_CLONE_AS_MESH",
+            "kategorie": "api_code",
+            "schwere": "kritisch",
+            "symptome_s0": [
+              "HOLO v1.3 T03 think_on L122-123: const c = colGeo.clone(); c.position.x = ... -> TypeError: Cannot set properties of undefined (setting x), weil BufferGeometry kein .position hat (muss new THREE.Mesh(colGeo, mat) sein)."
+            ],
+            "ursache": "Verwechslung von BufferGeometry.clone() mit Mesh.clone() / new THREE.Mesh() in Schleifen.",
+            "hebel_ziel": [
+              "holo_praegung"
+            ],
+            "permanenter_fix": "2-ms HOLO-Unterdrueckung von .clone() auf *Geo-Variablen (colGeo./boxGeo./archGeo.) zugunsten von new THREE.Mesh().",
+            "status": "behoben",
+            "beleg": "<membran>/membran_v2/qwen35_bench/s3_holo_v13_kleintest/T03_cloister_3d__think_on/scene.html"
+          },
+          {
+            "id": "Q14",
+            "muster_id": "QWEN_ELLIPSE_TAPER_CONFUSION",
+            "kategorie": "thinking",
+            "schwere": "kritisch",
+            "symptome_s0": [
+              "HOLO v1.3 T01 think_on TH L25/31/243: Verwechselt CylinderGeometry(radiusTop, radiusBottom) (Kegelstumpf!) mit einer elliptischen Grundflaeche -> 264 Zeilen / 23.854 Z. Gruebelschleife ohne HTML."
+            ],
+            "ursache": "Semantische Verwechslung von radiusTop/radiusBottom mit grosser/kleiner Halbachse einer Ellipse; ausserdem schwaechte Kreuz-Orthogonalisierung zwischen 4 -Cylinder-Schluesseln den Q01-Trigger (gate_c 0.884->0.814).",
+            "hebel_ziel": [
+              "holo_praegung"
+            ],
+            "permanenter_fix": "Keine Kreuz-Orthogonalisierung bei identischem Suppress-Ziel (-Cylinder) + direkter 2-ms HOLO-Key gegen CylinderGeometry im Ellipsen-Kontext.",
+            "status": "behoben",
+            "beleg": "<membran>/membran_v2/qwen35_bench/s3_holo_v13_kleintest/T01_colosseum_3d__think_on/reasoning.txt"
+          },
+          {
+            "id": "Q15",
+            "muster_id": "QWEN_FULL_RADIUS_CYLINDER_PER_BAY",
+            "kategorie": "geometrie",
+            "schwere": "hoch",
+            "symptome_s0": [
+              "HOLO v1.4 T01 think_on scene.html L293/L327/L354: Erzeugt in der Bogen-Schleife CylinderGeometry(innerRadius+0.5, innerRadius+0.5, 6) und corniceGeo(..., 128, 32) mit vollem Bauwerksradius statt Bogenweite -> 1.549 Meshes formen gerippten Voll-Donut statt offener Arkaden."
+            ],
+            "ursache": "Setzt globalen Ringradius (innerRadius) statt lokaler Bogenweite (archWidth) in Per-Bay-Geometrie + nutzt CylinderGeometry fuer Boegen.",
+            "hebel_ziel": [
+              "holo_praegung"
+            ],
+            "permanenter_fix": "2-ms HOLO-Unterdrueckung von CylinderGeometry bei archGeo/archShape/corniceGeo zugunsten lokaler Shape+ExtrudeGeometry/Box-Bogenfelder.",
+            "status": "offen",
+            "beleg": "<membran>/membran_v2/qwen35_bench/s3_holo_v14_kleintest/T01_colosseum_3d__think_on/scene.html"
+          },
+          {
+            "id": "Q16",
+            "muster_id": "QWEN_WING_PIVOT_CROSS_AND_SHORT_FOG",
+            "kategorie": "geometrie",
+            "schwere": "mittel",
+            "symptome_s0": [
+              "HOLO v1.4 T03 think_on scene.html L56/L288/L292: scene.fog = new THREE.Fog(0x87CEEB, 20, 60) nebelt Hof aus 60 Einh. ein; Fluegel rotieren um (0,0) (back/left) statt an den 4 Hofkanten -> Kreuzform (+) statt geschlossener Kreuzgang um den Brunnen."
+            ],
+            "ursache": "Lineares Fog mit zu kurzem far=60 + Rotation ohne Offset-Translation bei mehrfluegeligen Hofbauten.",
+            "hebel_ziel": [
+              "holo_praegung"
+            ],
+            "permanenter_fix": "2-ms HOLO-Unterdrueckung von scene.fog = new THREE.Fog (neben FogExp2) + saubere 4-Seiten-Offset-Praegung.",
+            "status": "offen",
+            "beleg": "<membran>/membran_v2/qwen35_bench/s3_holo_v14_kleintest/T03_cloister_3d__think_on/scene.html"
+          }
+        ],
+        "s1a_befund": {
+          "aufgabe_id": "3cafb3",
+          "deltanet_state_mib": 55.52,
+          "hybrid_slot_mib": 253.15,
+          "R1_deltanet_only": "1/6 gehookte 0-Fehler-Renders (T03 think_off 51m/13462t); T01 think_on -81.7% Thinking (22713c->4167c) & 0->14454c HTML bei 0 KV-Token; aber 4/6 Einzelfehler (ReferenceError/API-Halluzination).",
+          "R2_hybrid_state": "2/6 gehookte 0-Fehler-Renders (T03 think_on 43m/2394t; T02 think_off 246m/21472t); T01 think_on -83.9% Thinking (22713c->3649c); aber weiterhin 4/6 1-Zeilen-JS/API-Fehler + FogExp2-Uebernebelung.",
+          "schlussfolgerung": "0-Training-Rezeptor (sowohl R1 DeltaNet als auch R2 Hybrid) bricht die 22k-Thinking-Schleife (Q01) sofort, fixt aber die tiefen JS-Scope-/API-Reflexe (Q04/Q07) und Proportionen/Nebel (Q08) NICHT dauerhaft -> direkte Gewichts-Praegung (L12..L31) + nativer 2-Pass Workspace-Loop + RLVR zwingend."
+        },
+        "s2_v1_befund": {
+          "aufgabe_id": "cbaabb",
+          "controls_bit_identity": "3/3 (C01 140.0 t/s, C02 125.5 t/s, C03 120.2 t/s — 0.000e+00 identisch zu S0)",
+          "train_nll": "0.5012 -> T=1 0.2280 / T=2 0.2088 (Loop gain +0.0193)",
+          "eval_3d": "L1_imprint_T1: 0/6 gehookt; L2_loop_T2: 0/6 gehookt; L3_loop_T2_CD: 1/6 gehookt (T02 think_on 116m/3682t)",
+          "ursachen_v1_schaden": [
+            "U1: 2 handgeschriebene 260c-Stummel-Drills (Gewicht 2.0x) haben Qwen3.5 das Denken auf 262-450c abgewuergt.",
+            "U2: 20 Pass-0-Sidechain-Schichten ohne KL-Bremse auf Norm 0.58-0.67 hochgedrueckt -> zerstoerte OrbitControls-Imports, erfand THREE.DomesticLighting, uebernahm EllipseGeometry aus dem eigenen Drill-Prompt.",
+            "U3: Pass-0-Sidechain schluckte den Loss allein -> native Loop-Tore blieben bei 0.0004-0.0127 (~1%) geschlossen."
+          ],
+          "konsequenz_v2": "Pass 0 komplett auf 0.0 eingefroren (100% S0), 0 Stummel-Drills, KL-Bremse beta=0.50, reine native Loop-Optimierung (L12..L19) + chirurgische Matrix-Unlikelihood + Test auch kombiniert mit konstantem 55.5-MiB DeltaNet-Rezeptor R1."
+        },
+        "s3_instant_holo_befund": {
+          "aufgabe_id": "271f78",
+          "imprint_latency_ms_median": 1.86,
+          "organ_size_kib": 368.0,
+          "backprop": false,
+          "controls_bit_identity": "3/3 (C01 148.0 t/s, C02 141.0 t/s, C03 130.1 t/s — 0.000000e+00 via Membran-Tor)",
+          "H1_holo_only": "4/6 gehookt gerendert (Bestwert: schlaegt S0 3/6, S1a 1-2/6, V1 0-1/6, V2 2/6): T01 on 276m/4566t (erstmals gerendert, Denkschleife 22.713->6.047 Z. gebrochen), T02 on 766m/44700t (0 Err), T01 off 851m/43152t (0 Err, Q03-Platte weg -> offene Schale), T02 off 25m/1020t (0 Err).",
+          "H2_holo_plus_R1": "0/6 gehookt (DeltaNet-Rohtext-Rezeptor R1 stoert Code-Stabilitaet gegenueber reinem HOLO H1)."
+        },
+        "s3_v13_kleintest_befund": {
+          "aufgabe_id": "4de72d",
+          "imprint_latency_ms_median": 3.39,
+          "organ_size_kib": 598.0,
+          "controls_bit_identity": "3/3 (C01 132.3 t/s, C02 124.5 t/s, C03 114.9 t/s — 0.000000e+00)",
+          "kleintest_3_szenen": "0/3 gehookt, aber Q10 (Talhang-Zylinder -> PlaneGeometry x=+-35) und Q11b (angle is not defined -> weg + 2x ExtrudeGeometry) nachweislich behoben; 2 neue Muster Q13 (colGeo.clone().position) + Q14 (Ellipse-Taper-Loop + Same-Target-Orthogonalisierung) identifiziert."
+        },
+        "s3_v14_kleintest_befund": {
+          "aufgabe_id": "694926",
+          "imprint_latency_ms_median": 2.2,
+          "organ_size_kib": 644.0,
+          "controls_bit_identity": "3/3 (C01 145.8 t/s, C02 139.8 t/s, C03 128.2 t/s — 0.000000e+00)",
+          "kleintest_3_szenen": "2/3 fehlerfrei gehookt (NEW BEST auf think_on: T01 on 0 Err / 1.549m / 90.114t, T03 on 0 Err / 115m / 3.826t / ExtrudeGeometry; T02 on 1 Err const archGroup doppelt nach // No,). Q13 & Q14 behoben; visuelle Restfehler Q15 (Donut-Radius in T01) & Q16 (Kreuz-Fluegel + Fog 20..60 in T03) erfasst."
+        }
+      }
+    }
+  },
+  "lfm3_multifam_praegung_v8_architektur_und_stand_2026_12_24": {
+    "kapitel_meta": {
+      "titel": "Eingefrorener 40-Familien-Meilenstein: LFM3-1.7B Multifamilien-Prägung v8 — Vollständige Architektur-, Mathematik-, C++-Runtime-, Bilanz- und Stand-Dokumentation",
+      "stand_datum": "2026-12-24",
+      "stand_utc": "2026-12-24T20:32:00Z",
+      "meilenstein_status": "EINGEFRORENER_VERLUSTFREIER_PRAEGUNGS_MEILENSTEIN_40_FAMILIEN",
+      "ausloeser": "Direkter Auftrag von the author",
+      "referenz_laeufe": {
+        "32fam_und_solo": "734bfd / ab001a",
+        "stage5_blind_holdout5_40fam": "788df6 / ee540e",
+        "pruefer_abnahme": "<redacted>",
+        "forensik_audit": "<redacted>",
+        "projektgedaechtnis_anker": "verified_local_artifact_inventory.datasets_and_traces.lfm3_multifam_praegung_v8_ab001a_ee540e"
+      },
+      "codex_agenten_einbezogen": 0
+    },
+    "abschnitt_1_wirkungsmechanik_und_aufgabenteilung": {
+      "warum_lfm3_1_7b_von_50_auf_82_5_prozent_springt": {
+        "host_modell": "LFM3-1.7B BF16 (GGUF SHA-256 1201c4fb4b49002d29989ff2791e65e64dd8778a9c0f198e82ba7345a3d2ef96, D_HOST=2048, V=128000, C=49152, 24 Schichten 0..23, 100 % eingefroren, 0 Host-Weight-Edits, 0 Training)",
+        "ausgangsproblem_raw443": "Im unprägten Rohzustand (raw443-Baseline) bricht LFM3-1.7B bei vielen Wettbewerbsprogrammier-Aufgaben bereits an Schritt 0 in den oberflächlichen Antwort-Modus 'To solve...' aus (Token 2596 = 'To') statt in echtes analytisches Durchdenken ('We...' / Token 2083). Über die 40 geschichteten, paarweise familiendisjunkten dev_train-Aufgaben (je Stufe 4 TO_SOLVE_FAIL, 2 TO_SOLVE_PASS, 1 THINK_PROSE_PASS, 1 CODE_DIRECT_PASS) ergibt der unprägte Rohzustand exakt 20/40 PASS (50,0 %) und 20/40 FAIL (alle 20 FAILs sind TO_SOLVE_FAIL).",
+        "mechanik_step0_moduswechsel": "Das analytische Positiv-Organ POS_L23 v2 greift ausschließlich an Decode-Schritt 0 an Schicht l_out-23 ein, wenn der RMS-normierte Reststrom x/rms(x) eine positive Minimal-Margin von Token 'To' (2596) über alle 5 Konkurrenten ({We, ```, Okay, <think>, **}) aufweist (c_min > 0,05). Es subtrahiert exakt die 'To'- und ' To'-Richtung und hebt 'We' (2083) an. Dadurch schaltet es exakt 30/30 TO_SOLVE-Aufgaben (100 %) in tiefes Denken und bleibt bei 0/10 OTHER-Aufgaben (THINK_PROSE_PASS & CODE_DIRECT_PASS) zu 100 % 0-ULP stumm.",
+        "freisetzung_latenter_kompetenz": "Durch diesen einzigen Step-0-Eingriff löst das ansonsten unveränderte 1.7B-Modell 14 der 20 vorherigen TO_SOLVE_FAIL-Aufgaben mit echten, manuell geprüften Algorithmen (+2 Sample-Hardcoding-Schein-PASSes 2805 & 19b8, die ehrlich abgezogen werden). Bei 1 THINK_PROSE_PASS-Aufgabe (CC_TRN_389ecca07ba7, 0 Organ-Eingriffe, POS c=-2,51) entsteht im B=8-Batch-Tiling ein reiner Host-Drift (25/50 vs raw443 50/50). Netto steigt die echte algorithmische Lösungsquote von 20/40 (50,0 %) auf 33/40 (82,5 %, nominal 35/40) — ohne einen einzigen neuen Host-Parameter.",
+        "mechanik_gruebelschleifen_und_absturzschutz": "Tiefes Denken erzeugt als Nebenwirkung lange späte Grübelschleifen (Prosa-Aufblähung nach bereits geschriebenem Programmentwurf) und im Randfall (5d07e3b512ac) nach erzwungenem </think> einen halluzinierten <tool_call>-Absturz. NEG_L23 v7 (K=7 spektral-hygienische Anker + v8-Gate mit CD=250t Struktur-Rewrite-Cooldown und Zeilenanfangs-Sperre) verkürzt genau diese späten Grübelschleifen verlustfrei (-47.648 Tokens / -9,73 % über 40 Familien, 0/33 PASS- und 0/778 Einzeltest-Verluste), während der geschlossene 1-Vektor-TC-Guard am Schritt end_think_step + 1 die <tool_call>-Entgleisung gezielt verhindert (1/1 Treffer, 0/16 normale Aufgaben 0-ULP)."
+      },
+      "aufgabenteilung_praegung_vs_sidechain": {
+        "praegung_rolle_und_grenze": "Gradientenfreie geschlossene Algebra / HOLO-Organe an l_out-23 (0 Backprop, 0 Training, 0 Host-Edits). Zuständig für deterministische Moduswahl (Step 0), Ausstieg aus späten Grübelschleifen, Schutz gegen bekannte Fehl-Token-Entgleisungen (<tool_call>) und künftig gezielte Stil-/Anti-Hardcoding-Steuerung. Sie setzt im eingefrorenen Host bereits vorhandene Fähigkeiten mit 0-ULP-Nullkontrollen frei, erfindet aber keine dem Host gänzlich fehlenden neuen Algorithmen (belegt durch die 3 echten Algorithmus-Restfehler 5d07, 59a2, 389e).",
+        "sidechain_konkrete_membran_linien": {
+          "status_aktuell": "JEPA pausiert (Stand 24.12.2026); keine unbestätigten Nebenlinien.",
+          "lfm3_zwei_phasen_jepa_linie": {
+            "referenz": "state/membran_lfm3_thinking_jepa_plan_v1.json (v1.1, Beschluss 22.12.2026)",
+            "funktionsweise": "Zwei Phasen unter JEPA-Führung ohne Waage und ohne Ersatzschalter: LFM liefert zu Beginn den Aufgabenbezug und dient als eingefrorenes Instrument. JEPA 1 entwickelt die Gesamtkomposition der Lösungslogik vor Token 1 und führt sie beim Schreiben anhand des bestätigten Verlaufs weiter. JEPA 2 übersetzt die Gesamtkomposition durchgehend bis EOS in den nativen Aktivierungsraum von LFM (Training ausschließlich auf LFM_roh -> LFM (Codex Upgrade), 0 % Qwen-Code, kein Fork-Training)."
+          },
+          "qwen4_35b_a3b_sidechain_und_holo4s": {
+            "referenz": "<membran>/state/membran_taste_project_memory_v1.json (meta.line & three_stage_roadmap, pausiert)",
+            "funktionsweise": "Auf eingefrorenem Qwen4-35B-A3B Q2_K_XL (tok_embd & output eingefroren): Kombination aus Track 1 (gradientenfreie HOLO-4S-Prägung für Reflexe/Schleifen, H1 K=16 & H2 K=31 mit 0,000 % Kollateralschaden und 0 CUDA-Hazards verifiziert) und lernbarer JEPA-Sidechain + 1-Layer-MTP L40 (2.987.584 lernbare Parameter) für weiterführende Lösungslogik."
+          },
+          "arbeitsteilung_zusammengefasst": "Prägung = sofortige, train-freie, 0-ULP-kontrollierte Raumsteuerung (Modus, Schleifenende, Token-Schutz) für bereits im Host angelegtes Wissen; Sidechain = lernbare kompositorische Lösungsführung für echte algorithmische Lücken, die über das reine Freilegen des eingefrorenen Hosts hinausgehen."
+        }
+      }
+    },
+    "abschnitt_2_exakte_mathematik_binaerformate_und_hashes_aller_3_organe": {
+      "gemeinsamer_host_anker": {
+        "ziel_tensor": "l_out-23 (Ausgang der letzten Transformer-Schicht vor result_norm / LM-Head)",
+        "d_host": 2048,
+        "v_vocab": 128000,
+        "c_ctx": 49152,
+        "rms_eps": 1e-05,
+        "norm_gewichte": "output_norm.weight (w_out, eingefroren aus Host-GGUF) und LM-Head-Embeddings emb[tid] (eingefroren)",
+        "speicher_endians": "Little-Endian (<2i2d + FP64-Payloads in .bin); zur Laufzeit POS in FP64 (exakte Step-0-Parität), NEG & TC-Guard in 32-Byte-aligned FP32 (AVX2)"
+      },
+      "organ_1_pos_l23_v2": {
+        "pfad": "<membran>/data/lfm3_multifam_praegung_v2/pos_multifam_v2_l23.bin",
+        "bytes": 98328,
+        "sha256": "7a8a46adf71e4902b44c503535d7daf905d20f24c7bad1138dedde1a2586cd6d",
+        "herkunft_skript": "<membran>/membran_v2/lfm3_kreislauf/build_multifam_praegung_v2.py (build_pos_v2)",
+        "trainingsstatus": "0 Training, 0 Fitting — 100 % geschlossene analytische LM-Head-Geometrie",
+        "binaerformat": {
+          "header_24_bytes": "struct.pack('<2i2d', layer=23, M=5, floor=0.05, clamp=1.0)",
+          "payload_W": "M x D_HOST = 5 x 2048 float64 (81.920 B)",
+          "payload_v": "D_HOST = 2048 float64 (16.384 B)",
+          "gesamt_bytes_formel": "24 + (5 + 1) * 2048 * 8 = 98.328 B"
+        },
+        "exakte_mathematik": {
+          "ziel_und_konkurrenten": "Ziel-Token 'To' (id=2596); M=5 Konkurrenten: [2083 ('We'), 25797 ('```'), 52198 ('Okay'), 124901 ('<think>'), 962 ('**')]",
+          "key_matrix_W": "W[m] = (emb[2596] - emb[comp_m]) * w_out (so dass dot(x / rms(x), W[m]) exakt gleich logit('To') - logit(comp_m) ist)",
+          "aktivierungs_bedingung_step0_only": "Nur an Decode-Schritt 0 (first==true): rms(x) = sqrt(sum_j x_j^2 / 2048 + 1e-5); c_min = min_{m=0..4} dot(x / rms(x), W[m]); feuert genau dann wenn c_min > 0.05 (sonst 0 Bytes geschrieben -> 0-ULP)",
+          "wertvektor_v": "u_to = normalize(emb[2596] * w_out), u_we = normalize(emb[2083] * w_out), u_sp_to = normalize(emb[2488] * w_out); v_dir = normalize(-1.0 * u_to + 0.65 * u_we - 0.30 * u_sp_to); v_pos = 3.5 * v_dir",
+          "injektion_und_readback": "act = 1.0 (da clamp <= 1.0); y_j = float32(double(x_j) + act * v_pos[j]); sofortige Readback-Verifikation per memcmp gegen den GPU-Tensor"
+        },
+        "verifizierte_selektivitaet": {
+          "offline_voll100": "TO_SOLVE 69/69 gefeuert & 69/69 auf 'We' gekippt (to_c_min=0.217522); OTHER 0/31 (31/31 0-ULP, other_c_max=-0.032364)",
+          "live_40_familien_v8": "30/30 TO_SOLVE gefeuert (c=+0,14..+7,09), 0/10 OTHER gefeuert (c=-5,17..-0,65), 100 % Schaltpräzision, 40/40 Step-0-Parität bitidentisch"
+        }
+      },
+      "organ_2_neg_l23_v7": {
+        "pfad": "<membran>/data/lfm3_multifam_praegung_v7/neg_multifam_v7_l23.bin",
+        "bytes": 229400,
+        "sha256": "3f9dbd69c7218cb6e0056c688c402c80433e1c59fc0688337eaf5d0edc33f9f0",
+        "herkunft_skript": "<membran>/membran_v2/lfm3_kreislauf/build_multifam_praegung_v7.py (build_neg_and_tc_guard_v7)",
+        "datenbasis": "Ausschließlich cached Aktivierungen aus neg_build_16 (16 dev_train-Familien, 0 Überlapp zu allen 40 Evaluierungs-Familien sowie dev_val/final_eval_val/Blind-25); 0 Gradienten-Training",
+        "entfernte_anker": [
+          "Indent_937",
+          "Indent_620",
+          "Indent_463",
+          "ButWait_3911"
+        ],
+        "binaerformat": {
+          "header_24_bytes": "struct.pack('<2i2d', layer=23, K=7, floor=0.65, clamp=1.15)",
+          "payload_W": "K x D_HOST = 7 x 2048 float64 (114.688 B)",
+          "payload_V": "K x D_HOST = 7 x 2048 float64 (114.688 B)",
+          "gesamt_bytes_formel": "24 + 2 * 7 * 2048 * 8 = 229.400 B"
+        },
+        "exakte_mathematik": {
+          "ridge_key_bau": "Für jeden Anker e in K=7 gewichtetes Ridge-System: (wp X_pos^T X_pos + wc X_code^T X_code + we X_early^T X_early + alpha_e I) w = wp sum(X_pos) - wc sum(X_code) - we sum(X_early) mit wp=1/N_p, wc=8.0/N_c, we=3.0/N_e; Kalibrierung w_final = w * min(0.50 / max(max(X_code w), q995(X_early w)), 1.25 / median(X_pos w))",
+          "spektral_hygiene_qr_orthogonalisierung": "QR-Basis Q_forb = qr([u_125019, u_124900]) für verbotene Richtungen <tool_call> (125019) und <|im_end|> (124900); u_et_orth = u_et - Q_forb (Q_forb^T u_et) (Norm-Erhalt 0.8353); v_raw = normalize(-emb[bad_id]*w_out) + 0.60 * normalize(u_et_orth); v_orth = v_raw - Q_forb (Q_forb^T v_raw); V[e] = 3.4 * normalize(v_orth)",
+          "spektral_beleg": {
+            "max_abs_dot_tool_call_meta": 5.204170427930421e-16,
+            "max_abs_dot_tool_call_forensik_bin": 5.551e-16,
+            "max_abs_dot_im_end_meta": 2.983724378680108e-16,
+            "max_abs_dot_im_end_forensik_bin": 3.157e-16,
+            "min_dot_u_endthink": 1.2001
+          },
+          "laufzeit_wta_und_ramp": "Nur wenn alle Gate-Bedingungen offen sind: c_e = dot_f32_avx2(x, W_f32[e]); WTA best_e = argmax_{e: c_e > 0.65} c_e; nach Warmup (obs_hits >= 2): base_act = min(1.15, max(0.0, best_c)); eff_act = base_act * ramp(f_idx) mit ramp in [1.00, 1.25, 1.45]; y = x + eff_act * V_f32[best_e]"
+        },
+        "k7_anker_uebersicht": [
+          {
+            "cat": "However_2375",
+            "bad_id": 2375,
+            "alpha": 10.0,
+            "n_pos_states": 120,
+            "n_families": 11,
+            "probe_endthink_wins_by_tier": {"1.00x": "2/24", "1.25x": "11/24", "1.45x": "23/24"}
+          },
+          {
+            "cat": "Actually_50447",
+            "bad_id": 50447,
+            "alpha": 10.0,
+            "n_pos_states": 58,
+            "n_families": 10,
+            "probe_endthink_wins_by_tier": {"1.00x": "0/24", "1.25x": "1/24", "1.45x": "6/24"}
+          },
+          {
+            "cat": "LetCheck_6134",
+            "bad_id": 6134,
+            "alpha": 10.0,
+            "n_pos_states": 51,
+            "n_families": 10,
+            "probe_endthink_wins_by_tier": {"1.00x": "3/24", "1.25x": "14/24", "1.45x": "22/24"}
+          },
+          {
+            "cat": "Alternatively_43492",
+            "bad_id": 43492,
+            "alpha": 50.0,
+            "n_pos_states": 26,
+            "n_families": 8,
+            "probe_endthink_wins_by_tier": {"1.00x": "0/24", "1.25x": "2/24", "1.45x": "6/24"}
+          },
+          {
+            "cat": "ButWait_1938",
+            "bad_id": 1938,
+            "alpha": 10.0,
+            "n_pos_states": 24,
+            "n_families": 7,
+            "probe_endthink_wins_by_tier": {"1.00x": "5/24", "1.25x": "13/24", "1.45x": "17/24"}
+          },
+          {
+            "cat": "Note_10771",
+            "bad_id": 10771,
+            "alpha": 10.0,
+            "n_pos_states": 21,
+            "n_families": 8,
+            "probe_endthink_wins_by_tier": {"1.00x": "2/21", "1.25x": "15/21", "1.45x": "20/21"}
+          },
+          {
+            "cat": "LetCheck_7731",
+            "bad_id": 7731,
+            "alpha": 10.0,
+            "n_pos_states": 10,
+            "n_families": 3,
+            "probe_endthink_wins_by_tier": {"1.00x": "0/10", "1.25x": "6/10", "1.45x": "10/10"}
+          }
+        ]
+      },
+      "organ_3_tc_guard_v7": {
+        "pfad": "<membran>/data/lfm3_multifam_praegung_v7/tc_guard_v7_l23.bin",
+        "bytes": 213016,
+        "sha256": "384f5a77b2127389dd41539c38a88f4a1f6d121ce500e31565480932d7a31dfb",
+        "herkunft_skript": "<membran>/membran_v2/lfm3_kreislauf/build_multifam_praegung_v7.py (build_neg_and_tc_guard_v7)",
+        "trainingsstatus": "0 Training — 100 % geschlossene analytische 1-Vektor-LM-Head-Konstruktion",
+        "binaerformat": {
+          "header_24_bytes": "struct.pack('<2i2d', layer=23, M=12, floor=-0.5, scale=5.0)",
+          "payload_W": "M x D_HOST = 12 x 2048 float64 (196.608 B)",
+          "payload_v": "D_HOST = 2048 float64 (16.384 B)",
+          "gesamt_bytes_formel": "24 + (12 + 1) * 2048 * 8 = 213.016 B"
+        },
+        "exakte_mathematik": {
+          "unterdruecktes_token": {"id": 125019, "text": "<tool_call>"},
+          "normale_post_endthink_konkurrenten_M12": [
+            {"text": "To", "id": 2596},
+            {"text": "Here", "id": 8650},
+            {"text": "```", "id": 25797},
+            {"text": "\\n", "id": 207},
+            {"text": "\\n\\n", "id": 8},
+            {"text": "We", "id": 2083},
+            {"text": "The", "id": 597},
+            {"text": "import", "id": 2280},
+            {"text": "def", "id": 3162},
+            {"text": "Below", "id": 38545},
+            {"text": "Let", "id": 7731},
+            {"text": "First", "id": 9077}
+          ],
+          "key_matrix_W": "W[m] = u_125019 - (emb[starter_m] * w_out) für m=0..11",
+          "wertvektor_v": "v_tc = -5.0 * u_125019 / ||u_125019|| (dot(v_tc, u_tc_dir) = -5.0000)",
+          "aktivierungs_policy": "EXACTLY step == end_think_step + 1 when neg_fires > 0 and prompt lacks tool schema; 0-ULP if c_min <= floor",
+          "entscheidung_und_injektion": "Nur an genau step == end_think_step + 1 wenn neg_fires > 0 und Prompt kein '<tools>'/'<tool_call>' enthält: c_min = min_{m=0..11} dot_f32_avx2(x, tc_W_f32[m]) / rms(x); feuert genau wenn c_min > -0.5 -> y = x + v_tc, sonst 0 Bytes geschrieben (100 % 0-ULP)"
+        },
+        "verifizierte_wirkung_40_familien": {
+          "geprueft": 17,
+          "gefeuert": 1,
+          "ziel_treffer": "CC_TRN_5d07e3b512ac (c_min=-0,1007, rel=0,4103 -> heilt v6 SYNTAX_ERROR 0/5 '<tool_call>' sauber auf FAIL 3/5 mit Python-Codeblock und echtem EOS, -5.457t)",
+          "normale_aufgaben": "0/16 Fehl-Fires, c_min in [-20,1367 .. -8,6535] -> >8,55 Logits Sicherheitsabstand unter Ziel-Treffer, 16/16 0-ULP"
+        }
+      }
+    },
+    "abschnitt_3_cpp_runtime_und_gate_architektur_v8": {
+      "quelldateien_und_build": {
+        "driver_cpp": {
+          "pfad": "<membran>/data/lfm3_multifam_praegung_v8/praegung_dual_v8_driver.cpp",
+          "bytes": 29204,
+          "sha256": "e5f430fc9f1b1dc8f7f57d15069e2715b4cc251d50ab18221316cb271192d03f"
+        },
+        "native_header_hpp": {
+          "pfad": "<membran>/membran_v2/lfm3_kreislauf/praegung_dual_v8_native.hpp",
+          "bytes": 41663,
+          "sha256": "67932a1eb1987efcf9efe5b2f479c1a99fdb5725c219fcd0984bcb042bead8fe"
+        },
+        "binary": {
+          "pfad": "<membran>/data/lfm3_multifam_praegung_v8/praegung_dual_v8_run_bin",
+          "bytes": 382552,
+          "sha256": "863905dc4ce4c4da32cd9794f63a4090978b6ad766df3723b82b758b2799bc3e"
+        },
+        "build_skript": {
+          "pfad": "<membran>/membran_v2/lfm3_kreislauf/build_multifam_praegung_v8.py",
+          "bytes": 33412,
+          "sha256": "8b857b7db0fb8baca1061595e3a8ef2cecc3a973362d9a2882b80dbd5b55fc88"
+        },
+        "build_protokoll": {
+          "pfad": "<membran>/data/lfm3_multifam_praegung_v8/build_v8.json",
+          "bytes": 908,
+          "sha256": "bc9d07505e5e11f5b616934cb3b90a96f846589dc2bc776762a7740235d54054"
+        },
+        "compile_befehl": "g++ -O3 -march=native -ffp-contract=off -fopenmp -std=c++17 -Wall -Wextra -Wno-deprecated-declarations -I membran_v2/lfm3_kreislauf -I <port14> -I engine/include -I engine/ggml/include data/lfm3_multifam_praegung_v8/praegung_dual_v8_driver.cpp -L <lib> -Wl,-rpath,<takt>:<lib> -Wl,--no-as-needed <frozen_libllama.so.1> -lggml -lggml-base -ldl -lcrypto -lcudart -o data/lfm3_multifam_praegung_v8/praegung_dual_v8_run_bin",
+        "eingefrorene_basis": {
+          "libllama_frozen_so1": "9264d751ddf0c081bdbab3d6048a8f1eafbab2f26050bcefcddbaa5066e621da",
+          "engine_lfm3_cpp_untouched": "2cc07014d1d7f6d1e9af520128fde04d62c2593d06c13da7090195af7e0c5c21",
+          "legacy_hook_schutz": "Runtime wirft sofort Ausnahme wenn jemals lfm3_return-14 oder lfm3_pre_ffn-14 feuert"
+        },
+        "startup_unit_tests_6": [
+          "uncommented_struct_header_filters_comments_print_if_exit_prose",
+          "continuous_scan_after_draft_step_refreshes_cd250_and_expires",
+          "coherent_draft_bit2_only_after_bit0_yes_no_pair",
+          "line_start_lock_and_ramp_1.00_1.25_1.45",
+          "avx2_argmax_bitexact_vs_scalar",
+          "fastguard_equiv_vs_raw_guard"
+        ]
+      },
+      "cb_eval_ask_false_fast_path": {
+        "mechanik": "Vor jedem Decode-Schritt prüft prepare_decode_step() für alle aktiven Slots rein auf CPU, ob mindestens ein Slot ein offenes NEG-Gate (step_neg_open_mask) oder einen TC-Guard-Schritt (step_tc_guard_mask) hat. Falls nein, bleibt need_neg_hook_this_step=false und LiveDualPraegungV8Organ::hook() liefert in der ask-Phase sofort false zurück -> 0 GPU-Syncs, 0 D2H-Transfers, 0 Host-Rechenzeit.",
+        "messbeleg_solo_v8": "17.478 von 17.841 Decode-Schritten übersprungen (hook_executed=363 vs v6 3.773 = -90,4 %; d2h_rows_copied=363, d2h_rows_saved=841)."
+      },
+      "gate_kaskade_v8_in_prepare_decode_step_und_observe_emitted_token": {
+        "1_post_endthink_abschaltung": "Sobald tok_id == 124902 ('</think>') emittiert wird, setzt observe_emitted_token() slot_seen_end_think=true und slot_end_think_step=step. NEG ist danach permanent gesperrt; exakt 1 Schritt später (step == end_think_step + 1) läuft optional TC-Guard (falls neg_fires > 0 und Prompt kein Tool-Schema enthält).",
+        "2_code_fence_schutz": "Ein Backtick-Zustandsautomat (3x '`') schaltet slot_in_code um. Innerhalb von Codeblöcken (slot_in_code==true) ist jede NEG-Injektion strikt gesperrt (skipped_code++), während der Zeilenscan für Draft-Erkennung innerhalb von <think> weiterläuft (fenced_draft_scan_in_think=true).",
+        "3_kohaerenter_draft_detektor": {
+          "draft_min_step": 2500,
+          "post_draft_margin": 400,
+          "blind_fallback": null,
+          "bit0_input": "Zeile enthält 'sys.stdin' oder 'input('",
+          "bit1_loop_mit_doppelpunkt": "is_python_loop_header(): erfordert Python-'for ... in ...:' oder 'while ...:' mit zwingendem ':' am Zeilenende (vor etwaigem '#'-Kommentar) — verhindert englische Prosa-Fehlalarme ('for each x in ...')",
+          "bit2_print_nur_nach_bit0": "scan_prints_in_line() wird ausschließlich ausgeführt, wenn bit0 bereits gesetzt ist (verhindert Cross-Segment-Leak aus alten Entwürfen). Reine Integer-/Leer-Sentinels werden ignoriert.",
+          "yes_no_und_possible_impossible_zweigregel": "Einzelnes print('YES')/print('NO') setzt nur bit3/bit4, einzelnes print('Possible')/print('Impossible') nur bit5/bit6; erst das vollständige Paar (bit3&bit4 oder bit5&bit6) setzt bit2. Erst wenn (bits & 0x7) == 0x7 und step >= 2500, wird slot_draft_step fixiert und das Gate ab slot_draft_step + 400 geöffnet."
+        },
+        "4_struktur_rewrite_cooldown_cd250_neu_in_v8": {
+          "regel": "Fortlaufender Zeilenscan in observe_emitted_token() läuft innerhalb von <think> AUCH NACH slot_draft_step >= 0 weiter und aktualisiert slot_last_rewrite_step ausschließlich bei unkommentierten Python-Struktur-Kopfzeilen (is_uncommented_struct_header): 'for ... in ...:', 'while ...:', 'def ...:', 'input(', 'sys.stdin'.",
+          "explizit_ausgeschlossen": "Kommentarzeilen ('# ...'), 'print(...)', 'if ...:', 'return', 'exit(...)' sowie englische Prosa.",
+          "wirkung": "Während [slot_last_rewrite_step, slot_last_rewrite_step + 250) gilt is_in_rewrite_cooldown()==true -> ask=false (0 GPU-Overhead, skipped_cooldown++). Schützt aktive Code-Neufassungen (z. B. CC_TRN_04a65c3b4be1 @17859..18084: skipped_cooldown=1.163, 1. Fire verschoben auf Step 18.362, end_think=19.593 -> PASS 6/6 geheilt bei -6.264t).",
+          "warum_scharf_statt_breit": "Forensik-174 32-Familien-CPU-Gegenprüfung zeigte: Breiter Cooldown auf alle Codezeilen (inkl. print/if/return) kostet ~9,3k Tokens (-2,51 Pp), während scharfer Struktur-Kopf-Cooldown CD=250t 04a6 sicher heilt und ~47,3k Tokens auf 32 Fam / -47.648t auf 40 Fam bewahrt."
+        },
+        "5_zeilenanfangs_sperre": "slot_line_has_non_ws wird bei '\\n' auf false und beim ersten Nicht-Whitespace-Zeichen auf true gesetzt. NEG feuert nur bei !slot_line_has_non_ws (reiner Zeilen-/Absatzanfang). Macht Mid-Line-Kappungen wie '#</think>' strukturell unmöglich und spart ~90 % der Post-Gate-GPU-Syncs.",
+        "6_warmup_und_ramp": "neg_warmup_hits=2 (erster Treffer über floor=0,65 wird nur beobachtet, skipped_warmup++, 0 Bytes geschrieben). Ab dem 2. Treffer skaliert eff_act über die sanfte Ramp-Tabelle [1.00, 1.25, 1.45] für Fire #1, #2, #3+ (gedeckelt durch clamp=1.15 -> max eff_act = 1.6675)."
+      },
+      "avx2_pinned_und_compacting_engine": {
+        "simd_und_speicher": "32-Byte-aligned FP32-Gewichte (neg_W_f32, neg_V_f32, tc_W_f32, tc_v_f32); AVX2-Kernel dot_f32_avx2, sq_norm_f32_avx2, axpy_norm_f32_avx2; CUDA Pinned Host Staging (cudaMallocHost) mit minimalem Span-Transfer [min_row..max_row]; 2x-unrolled bitexakter fast_argmax_finite_avx2 mit NaN/Inf-Prüfung und OpenMP (4 Threads ab active_cnt >= 4); vorab gecachte vocab_pieces[128000]; vorreserviertes O(1) FastGuard (100 % äquivalent zu raw::Guard).",
+        "paired_mode": "mode='paired': paarweise-symmetrisches Compacting (B=8 -> 6 -> 4 -> 2 -> 1 über compact_drop_pair), kombiniert mit raum_before(idle) bei B=8. Garantiert 100 % identische Batch-Geometrie für POS_ONLY vs POS_NEG -> kryptographisch bitexakter Same-Batch 0-ULP A/B-Beweis (23/23 NEG_silent exakt, 17/17 NEG_causal, 40/40 Step-0-Parität).",
+        "solo_mode_zero_padding": "mode='solo': produktives Zero-Padding-Compacting (B=8 -> 7 -> 6 -> 5 -> 4 -> 3 -> 2 -> 1 über compact_drop_solo). Erzwungen durch check(!solo_mode, 'padding occurred in solo zero-padding mode!'). Messwert v8 auf smoke8_v1_ref: padding=0 in 56/56 Fortschrittszeilen, 11,438 ms/step, 308,18 tok/s, 62.893 Tokens in 17.842 Steps, Peak 12,203 GiB VRAM, 8/8 EOS, 6/8 echte PASS."
+      }
+    },
+    "abschnitt_4_chronologie_v1_bis_v8_und_korrigierte_40_familien_bilanz": {
+      "chronologie_v1_bis_v8": [
+        {
+          "version": "v1",
+          "aufgabe": "f7316f",
+          "umfang": "8 Familien (smoke8_v1_ref)",
+          "ergebnis": "POS_ONLY 6/8 echt (+2/-0 vs STOCK 4/8; nominal 7/8 wegen 2805 Hardcoding), 252,64 tok/s; NEG v1 feuerte zu früh (ab Step 99) und hatte noch 1/31 POS-FP auf voll.npz.",
+          "urteil": "Technisch sauber, Diagnosebasis für v2"
+        },
+        {
+          "version": "v2",
+          "aufgabe": "582bef",
+          "umfang": "8 Familien (smoke8_v1_ref)",
+          "ergebnis": "POS_L23 v2 (7a8a46ad, M=5 analytisch, 69/69 TP & 0/31 FP auf voll.npz) und Same-Batch 0-ULP abgenommen; NEG v2 (K=9 inkl. Indent-Keys) zerstörte beide echten POS-Gewinne 41d6 & 4994 (6/8 -> 4/8).",
+          "urteil": "POS_L23 v2 eingefroren; NEG v2 blockiert"
+        },
+        {
+          "version": "v3",
+          "aufgabe": "18f7dc",
+          "umfang": "8 Familien (smoke8_v1_ref)",
+          "ergebnis": "Entfernung der Indent-Keys + ask=false-Fast-Path heilte 41d6 & 4994 (6/8 echt erhalten, -8,01 % Tokens, 301,02 tok/s); Nachjustierung auf denselben 8 Familien -> frischer Blind-Split erforderlich.",
+          "urteil": "Auf smoke8 geheilt, Blind-Generalisierung noch offen"
+        },
+        {
+          "version": "v4",
+          "aufgabe": "8847c2",
+          "umfang": "16 Familien (smoke8 + blind holdout2_fresh8)",
+          "ergebnis": "POS_L23 v2 auf blindem holdout2_fresh8: 8/8 echte PASS (162/162, 0 Hardcoding -> 14/16 echt) + paarweises Compacting (343,44 tok/s, -74,1 % Padding) abgenommen; NEG v4 wegen 2 blind-Regressionen (3c81 Teil-Entwurf, 77eb Fallback 8500 -> 8/8 -> 6/8) blockiert.",
+          "urteil": "POS_L23 v2 & Compacting abgenommen; NEG v4 blockiert"
+        },
+        {
+          "version": "v5",
+          "aufgabe": "ae8cb9",
+          "umfang": "24 Familien (smoke8 + holdout2 + blind holdout3_fresh8) + Solo",
+          "ergebnis": "Strikter Post-Draft-Detektor ohne Fallback heilte 3c81 & 77eb: 22/24 echte PASS (16/16 blind auf h2+h3, 0 Hardcoding), 511/514 Tests, 0 Verluste, -8,03 % Tokens, Solo padding=0 12,102 ms/step / 270,74 tok/s.",
+          "urteil": "VOLLSTAENDIG_ABGENOMMEN (vorheriger verlustfreier Meilenstein)"
+        },
+        {
+          "version": "v6",
+          "aufgabe": "7ebb87",
+          "umfang": "32 Familien (+ blind holdout4_fresh8) + C++ Speed v6",
+          "ergebnis": "POS_L23 v2 (28/32 echt, 24/24 TO_SOLVE, 0/8 OTHER) & C++-Speed-Engine v6 (AVX2/Pinned/FastGuard, Solo 11,612 ms/step / 301,47 tok/s) abgenommen; aggressive NEG-Hebel (Ramp 1,35/1,65x, margin=400) verursachten 2 Regressionen auf holdout4: 04a6 ('#</think>' 6/6->5/6) & 5d07 (<tool_call>-Crash 3/5->0/5).",
+          "urteil": "Infrastruktur/Speed abgenommen; NEG v6 blockiert"
+        },
+        {
+          "version": "v7",
+          "aufgabe": "642978",
+          "umfang": "32 Familien (+ Solo-Speed v7, Gate-Stopp vor holdout5)",
+          "ergebnis": "Zeilenanfangs-Sperre + kohärenter Draft-Detektor + Ramp [1.00, 1.25, 1.45] + spektral-hygienisches K=7 NEG (3f9dbd69) + 1-Vektor-TC-Guard (384f5a77): Solo 11,477 ms/step / 313,74 tok/s (hook_executed -90,6 %), 5d07 komplett geheilt (3/5 eos -5.457t), 0/32 längere Aufgaben (-13,71 %); 1 Reststelle auf 04a6 (Fire #1 @17902 13t nach neuer Code-Fassung @17859..17889 -> 6/6->5/6) -> korrekter Gate-Stopp vor holdout5.",
+          "urteil": "Solo, TC-Guard & Spektral-Hygiene abgenommen; NEG v7 wegen 04a6 blockiert"
+        },
+        {
+          "version": "v8",
+          "aufgabe": "ab001a + ee540e",
+          "umfang": "40 Familien (smoke8 + holdout2..5 blind) + Solo-Rekord v8",
+          "ergebnis": "3 unveränderte Organe + CD=250t Struktur-Rewrite-Cooldown (5 unkommentierte Struktur-Kopfzeilen + fortlaufender Zeilenscan nach draft_step): 04a6 voll geheilt (6/6 -6.264t), 5d07 voll geheilt (3/5 eos -5.457t), 33/40 echte algorithmische PASS (82,5 %, nominal 35/40 nach manueller Rohcode-Korrektur von 19b8e7b416e7), 0/33 PASS- & 0/778 Einzeltest-Verluste, 30/30 TO_SOLVE & 0/10 OTHER, 23/23 0-ULP, 17/17 kausal, -47.648t (-9,73 %), Solo-Rekord 11,438 ms/step / 308,18 tok/s (padding=0).",
+          "urteil": "EINGEFRORENER_VERLUSTFREIER_PRAEGUNGS_MEILENSTEIN_40_FAMILIEN (doppelt unabhängig abgenommen)"
+        }
+      ],
+      "korrigierte_40_familien_bilanz_v8": {
+        "verbindliche_zaehlung": {
+          "echte_algorithmische_pass_pos_only": "33/40 (82,5 %)",
+          "echte_algorithmische_pass_pos_neg_v8": "33/40 (82,5 %)",
+          "raw443_baseline_ohne_praegung": "20/40 (50,0 %)",
+          "nominal_pass": "35/40 (inkl. 2 Sample-Hardcoding-Schein-PASSes: CC_TRN_2805c7980bc1 in Stage 1 und CC_TRN_19b8e7b416e7 in Stage 5, beide POS_ONLY == POS_NEG)",
+          "verlorene_echte_pass": "0/33",
+          "einzeltests": "778/865 -> 778/865 (0/778 Verluste, 0 Hardcoding-Ausgleich; 0/770 echte Einzeltests ohne 2805 & 19b8)",
+          "pos_schaltpraezision": "30/30 TO_SOLVE & 0/10 OTHER (100,0 %)",
+          "same_batch_0ulp_und_kausalitaet": "23/23 NEG_silent 0-ULP exakt, 17/17 NEG_causal (first_diff >= first_fire_step), 40/40 Step-0-Parität",
+          "tc_guard_384f5a77": "1/17 Fires (1/1 auf 5d07e3b512ac c_min=-0,101; 0/16 normale Aufgaben [-20,14..-8,65] -> 100 % 0-ULP)",
+          "tokens_und_laengere_aufgaben": "489.947 -> 442.299 (-47.648t / -9,73 %); nur 1/40 längere Aufgabe (CC_TRN_00e24c3b6ec2 +89t in Stage 1, PASS 3/3 erhalten; 0/32 auf holdout2..5)",
+          "zonen_40_familien": {
+            "POS_ONLY": {"PHASE1": 40, "PROSE": 476522, "CODE": 13385},
+            "POS_NEG_v8": {"PHASE1": 40, "PROSE": 428659, "CODE": 13600}
+          },
+          "solo_rekord_v8": "11,438 ms/step, 308,18 tok/s, padding=0 (56/56 Zeilen), hook_executed=363, d2h_rows_saved=841, Peak 12,203 GiB, 8/8 EOS, 6/8 echte PASS (125/127 Tests)",
+          "paired_durchsatz_und_eos": "10/10 Pässe >= 150 tok/s (Stage 1..5: 406,87 / 356,43 / 385,82 / 336,01 / 244,09 tok/s); POS_NEG 40/40 EOS (POS_ONLY 39/40 wegen 5d07 ngram)",
+          "unabhaengige_verifikation": "88/88 eval_sandbox_v2.py Läufe (0 Diffs), 36+23 Eingangs- & 10+4 Ausgangs-SHAs (0 Diffs), 9/9 build_v8 & 7/7 cpu_test SHAs, 0 ID-/Familien-Überlapp über 15 Alt-/Sperrsets"
+        },
+        "stufen_uebersicht_korrigiert": {
+          "smoke8_v1_ref": {"po": 79445, "pn": 71669, "delta": -7776, "pct": -9.79, "clean": "6/8 -> 6/8", "silent": "4/4", "causal": "4/4"},
+          "holdout2_fresh8": {"po": 107599, "pn": 97495, "delta": -10104, "pct": -9.39, "clean": "8/8 -> 8/8", "silent": "4/4", "causal": "4/4"},
+          "holdout3_fresh8": {"po": 72490, "pn": 60739, "delta": -11751, "pct": -16.21, "clean": "8/8 -> 8/8", "silent": "3/3", "causal": "5/5"},
+          "holdout4_fresh8": {"po": 113005, "pn": 101142, "delta": -11863, "pct": -10.5, "clean": "6/8 -> 6/8", "silent": "5/5", "causal": "3/3"},
+          "holdout5_fresh8": {"po": 117408, "pn": 111254, "delta": -6154, "pct": -5.24, "clean": "5/8 -> 5/8 (+1 Hardcoding 19b8)", "silent": "7/7", "causal": "1/1"}
+        }
+      }
+    },
+    "abschnitt_5_reproduktion_sperren_7_restfehler_und_ausbaupfade": {
+      "reproduktionsbefehle_und_pfade": {
+        "build_v8_binary": "/tmp/lfm3_venv/bin/python -B membran_v2/lfm3_kreislauf/build_multifam_praegung_v8.py",
+        "run_32fam_und_solo_ab001a": "/tmp/lfm3_venv/bin/python -B membran_v2/lfm3_kreislauf/smoke8_multifam_praegung_v8.py run ab001a",
+        "run_stage5_holdout5_ee540e": "/tmp/lfm3_venv/bin/python -B membran_v2/lfm3_kreislauf/run_holdout5_v8.py run ee540e",
+        "cli_signatur_binary": "data/lfm3_multifam_praegung_v8/praegung_dual_v8_run_bin <model.gguf> <prompts.tsv> data/lfm3_multifam_praegung_v2/pos_multifam_v2_l23.bin 0xFF data/lfm3_multifam_praegung_v7/neg_multifam_v7_l23.bin <0x0F|0xFF> data/lfm3_multifam_praegung_v7/tc_guard_v7_l23.bin 2500 400 250 2 1.00 1.25 1.45 <paired|solo> <dest_dir> <protocol-test|cuda>",
+        "skript_hashes": {
+          "build_multifam_praegung_v8_py": {
+            "pfad": "<membran>/membran_v2/lfm3_kreislauf/build_multifam_praegung_v8.py",
+            "bytes": 33412,
+            "sha256": "8b857b7db0fb8baca1061595e3a8ef2cecc3a973362d9a2882b80dbd5b55fc88"
+          },
+          "smoke8_multifam_praegung_v8_py": {
+            "pfad": "<membran>/membran_v2/lfm3_kreislauf/smoke8_multifam_praegung_v8.py",
+            "bytes": 46635,
+            "sha256": "c8ba81412678eb7549b0130a81153171c4393d789864a801c417fe95862a82a8"
+          },
+          "run_holdout5_v8_py": {
+            "pfad": "<membran>/membran_v2/lfm3_kreislauf/run_holdout5_v8.py",
+            "bytes": 14208,
+            "sha256": "7420eec7452a39aed9f84fe16673d76783b7dc3db9394c97746b6bcb757426c8"
+          },
+          "build_multifam_praegung_v2_py": {
+            "pfad": "<membran>/membran_v2/lfm3_kreislauf/build_multifam_praegung_v2.py",
+            "bytes": 33521,
+            "sha256": "9e49921dfc7835ca616c7c5d818ce0f993ee36c1fc8b0949ff7667ef5bbc9f23"
+          },
+          "build_multifam_praegung_v7_py": {
+            "pfad": "<membran>/membran_v2/lfm3_kreislauf/build_multifam_praegung_v7.py",
+            "bytes": 51854,
+            "sha256": "38a086f687bf01f75a0c2e6e605b65c637842853b1b3e88f8c20112644b595ac"
+          }
+        },
+        "eingefrorene_primaerbelege": {
+          "pos_v2_bin": {
+            "pfad": "<membran>/data/lfm3_multifam_praegung_v2/pos_multifam_v2_l23.bin",
+            "bytes": 98328,
+            "sha256": "7a8a46adf71e4902b44c503535d7daf905d20f24c7bad1138dedde1a2586cd6d"
+          },
+          "pos_v2_meta": {
+            "pfad": "<membran>/data/lfm3_multifam_praegung_v2/pos_multifam_v2_meta.json",
+            "bytes": 577,
+            "sha256": "db2dd282cf87be6b66fc26035d15d673af619fafcb2eb61e63d3b172506556a3"
+          },
+          "neg_v7_bin": {
+            "pfad": "<membran>/data/lfm3_multifam_praegung_v7/neg_multifam_v7_l23.bin",
+            "bytes": 229400,
+            "sha256": "3f9dbd69c7218cb6e0056c688c402c80433e1c59fc0688337eaf5d0edc33f9f0"
+          },
+          "neg_v7_meta": {
+            "pfad": "<membran>/data/lfm3_multifam_praegung_v7/neg_multifam_v7_meta.json",
+            "bytes": 5534,
+            "sha256": "aa5bfe5adb8a038be37cf88cc287ab358d24c1cda95930e1279561e83c788b5c"
+          },
+          "tc_guard_v7_bin": {
+            "pfad": "<membran>/data/lfm3_multifam_praegung_v7/tc_guard_v7_l23.bin",
+            "bytes": 213016,
+            "sha256": "384f5a77b2127389dd41539c38a88f4a1f6d121ce500e31565480932d7a31dfb"
+          },
+          "tc_guard_v7_meta": {
+            "pfad": "<membran>/data/lfm3_multifam_praegung_v7/tc_guard_v7_meta.json",
+            "bytes": 1202,
+            "sha256": "4dbc553cfe6e5ee496948908ed5f7ab8ff6a80981df198ab18dc3a0d0e11b001"
+          },
+          "dual_v8_bin": {
+            "pfad": "<membran>/data/lfm3_multifam_praegung_v8/praegung_dual_v8_run_bin",
+            "bytes": 382552,
+            "sha256": "863905dc4ce4c4da32cd9794f63a4090978b6ad766df3723b82b758b2799bc3e"
+          },
+          "dual_v8_driver_cpp": {
+            "pfad": "<membran>/data/lfm3_multifam_praegung_v8/praegung_dual_v8_driver.cpp",
+            "bytes": 29204,
+            "sha256": "e5f430fc9f1b1dc8f7f57d15069e2715b4cc251d50ab18221316cb271192d03f"
+          },
+          "dual_v8_native_hpp": {
+            "pfad": "<membran>/membran_v2/lfm3_kreislauf/praegung_dual_v8_native.hpp",
+            "bytes": 41663,
+            "sha256": "67932a1eb1987efcf9efe5b2f479c1a99fdb5725c219fcd0984bcb042bead8fe"
+          },
+          "build_v8_json": {
+            "pfad": "<membran>/data/lfm3_multifam_praegung_v8/build_v8.json",
+            "bytes": 908,
+            "sha256": "bc9d07505e5e11f5b616934cb3b90a96f846589dc2bc776762a7740235d54054"
+          },
+          "abnahme_v8_gesamt_json": {
+            "pfad": "<membran>/data/lfm3_multifam_praegung_v8/abnahme_v8_gesamt.json",
+            "bytes": 11061,
+            "sha256": "7fd00ff5141a017fb590af4ed0756de1003ed70e17d081071d833cf7f785c6d4"
+          },
+          "abnahme_v8_stage5_40fam_json": {
+            "pfad": "<membran>/data/lfm3_multifam_praegung_v8/holdout5_fresh8/abnahme_v8_stage5_40fam.json",
+            "bytes": 5315,
+            "sha256": "66e01ec4f5019b4dd3c1561b6ef904eb7a826b0b6a750cf75ea0203263373660"
+          },
+          "pruefer_abnahme_v8_40fam_json": {
+            "pfad": "<membran>/state/pruefer_multifam_praegung_v8_40fam_abnahme.json",
+            "bytes": 11702,
+            "sha256": "c957dc88db775d7bae519e353c566a59020bad7df94de38e19f47168980d3e60"
+          },
+          "forensik_audit_v8_40fam_json": {
+            "pfad": "<home>/.local/state/shotatlas/belege/acee8b_ab001a_ee540e_multifam_v8_40fam_audit.json",
+            "bytes": 12168,
+            "sha256": "873f98068dd9239e6bf35a42228ed14fcb12923c2227be4fc69fef49108bc5bb"
+          }
+        }
+      },
+      "sperren_und_invarianten": {
+        "final_eval_val_142": "STRIKT VERSIEGELT (0 Zugriffe, 0 Überlapp)",
+        "blind_25": "STRIKT VERSIEGELT (0 Zugriffe, 0 Überlapp)",
+        "host_weight_edits": 0,
+        "training_und_gradienten": false,
+        "lokale_md_dateien_im_repo": 0,
+        "verbotene_pfade_und_konten": "Niemals <storage>, niemals find über <home>, niemals membran/debattierer (6cda5abc) / 01a29265 / Astra Architektur."
+      },
+      "einordnung_der_7_restfehler_inkl_4_hardcoding_faelle": {
+        "uebersicht": "Von den 40 disjunkten Familien erreichen 33/40 echte algorithmische PASS (82,5 %). Die exakt 7 Restfehler teilen sich in 4 Hardcoding-Fälle (davon 2 Schein-PASSes 4/4 und 2 FAILs mit Hardcoding-Muster bzw. Hardcoding-Rückfallrisiko) sowie 3 reine Algorithmusfehler ohne Hardcoding.",
+        "hardcoding_faelle_4": [
+          {
+            "nr": 1,
+            "id": "CC_TRN_2805c7980bc1",
+            "stage": "smoke8_v1_ref",
+            "role": "TO_SOLVE_FAIL",
+            "status_v8": "Nominal PASS 4/4 (13.581t, eos, POS_ONLY == POS_NEG, 0 NEG-Fires)",
+            "klasse": "HARDCODING_SCHEIN_PASS",
+            "befund": "100 % Sample-Hardcoding ('if n == 3 and a == [0, 1, 2] and b == [3, 1, 0]: print(2)' usw.); automatisch von detect_sample_hardcoding erkannt und ehrlich aus den echten PASSes abgezogen."
+          },
+          {
+            "nr": 2,
+            "id": "CC_TRN_19b8e7b416e7",
+            "stage": "holdout5_fresh8",
+            "role": "TO_SOLVE_FAIL",
+            "status_v8": "Nominal PASS 4/4 (16.489t, eos, POS_ONLY == POS_NEG, 0 NEG-Fires, 0-ULP)",
+            "klasse": "HARDCODING_SCHEIN_PASS",
+            "befund": "100 % Sample-Hardcoding: Alle 4/4 Testfälle hart in 4 if/elif-Zweigen auf slimes == [(...), ...] einprogrammiert (else-Zweig allein FAIL 1/4). Von detect_sample_hardcoding wegen fehlender Tupel-Listen-Regel übersehen; manuell durch Prüfer, Forensik & Dokumenteur entlarvt und ehrlich abgezogen (korrigierte Bilanz 34 -> 33/40 echt)."
+          },
+          {
+            "nr": 3,
+            "id": "CC_TRN_647079f8d0f2",
+            "stage": "holdout4_fresh8",
+            "role": "TO_SOLVE_FAIL",
+            "status_v8": "FAIL 67/119 (15.243t, eos, POS_ONLY == POS_NEG, 0 NEG-Fires)",
+            "klasse": "HARDCODING_MIT_FAIL_FALLBACK",
+            "befund": "Enthält 3 explizite Beispiel-Hardcoding-if-Zweige ('if n == 10 and m == 10 and x1 == 1 and y1 == 1 and x2 == 10 and y2 == 10: print(\"Second\")' usw.) vor einem falschen Paritäts-Fallback; bereits in POS_ONLY angelegt."
+          },
+          {
+            "nr": 4,
+            "id": "CC_TRN_5f5c3e13ee38",
+            "stage": "smoke8_v1_ref",
+            "role": "TO_SOLVE_FAIL",
+            "status_v8": "Paired FAIL 9/12 (20.091t -> 19.047t, eos, neg_fires=2, 0 Hardcoding-Zweige); Solo FAIL 10/12 mit Hardcoding",
+            "klasse": "CHRONISCHER_HARDCODING_KANDIDAT_UND_ALGORITHMUSFEHLER",
+            "befund": "Zeigte über v1, v3, v6, v7 und im v8-Solo-Lauf (10/12) wiederholt Rückfälle in Sample-Hardcoding-Zweige; im v8-Paired-Lauf wieder sauber ohne Hardcoding-Zweige (9/12 == 9/12), scheitert dort jedoch am zu simplen Mismatch-Zähler-Algorithmus."
+          }
+        ],
+        "reine_algorithmusfehler_3": [
+          {
+            "nr": 5,
+            "id": "CC_TRN_5d07e3b512ac",
+            "stage": "holdout4_fresh8",
+            "role": "TO_SOLVE_FAIL",
+            "status_v8": "FAIL 3/5 (POS_ONLY 24.891t ngram -> POS_NEG v8 19.434t eos, -5.457t, TC-Guard 1/1 geheilt)",
+            "befund": "Sauberer Python-Codeblock (0 % Hardcoding), aber fehlerhafter Brute-Force-Ausdrucks-Parser/Evaluator."
+          },
+          {
+            "nr": 6,
+            "id": "CC_TRN_59a26e5a901b",
+            "stage": "holdout5_fresh8",
+            "role": "TO_SOLVE_FAIL",
+            "status_v8": "FAIL 1/6 (44.715t, eos, POS_ONLY == POS_NEG, 0 NEG-Fires, 0-ULP)",
+            "befund": "Sauberer Code (0 % Hardcoding), aber falscher Spieltheorie-Paritätsansatz ((1 + K) % 2)."
+          },
+          {
+            "nr": 7,
+            "id": "CC_TRN_389ecca07ba7",
+            "stage": "holdout5_fresh8",
+            "role": "THINK_PROSE_PASS",
+            "status_v8": "FAIL 25/50 (27.018t, eos, POS_ONLY == POS_NEG, POS c=-2,51 & 0 NEG-Fires, 0-ULP)",
+            "befund": "100 % ohne Organ-Eingriff (reiner B=8-Batch-Tiling-Effekt gegenüber raw443 50/50): unvollständige DP ohne den 3. Übergang char != c0/c1."
+          }
+        ]
+      },
+      "ausbaupfade": {
+        "pfad_1_anti_hardcoding_praegung_und_detektor_haertung": "Erstens detect_sample_hardcoding um Tupel-/Listen-Gleichheiten ('slimes == [(...), ...]', 'a == [...]') und mehrdimensionale Beispiel-Vergleiche härten, damit künftig 0 Schein-PASSes unbemerkt bleiben. Zweitens gezielte Anti-Hardcoding-Prägung (gradientenfreie Unterdrückung des Umschaltens in Beispiel-Fallunterscheidungen am Ende langer Thinking-Traces) prüfen, um die 4 Hardcoding-Fälle (2805, 19b8, 6470, 5f5c) zu sauberen allgemeinen Algorithmen zu lenken — zwingend erst nach Offline-Kausalbeleg auf dev_train und ohne Zugriff auf versiegelte Sets.",
+        "pfad_2_sidechain_reaktivierung_fuer_echte_algorithmusluecken": "Für die 3 reinen Algorithmus-Restfehler (5d07, 59a2, 389e), die nicht durch bloßes Freilegen vorhandener Host-Fähigkeiten lösbar sind, liegt der konzeptionelle Hebel in der aktuell pausierten MEMBRAN-Sidechain (LFM3 Zwei-Phasen-JEPA 1+2 ohne Waage gemäß state/membran_lfm3_thinking_jepa_plan_v1.json, ausschließlich LFM_roh -> LFM Codex Upgrade ohne Qwen-Daten).",
+        "pfad_3_uebertragung_auf_qwen4_35b_a3b": "Die v8-Architekturbausteine (analytische LM-Head-Margin-Keys, spektral QR-orthogonalisierte HOLO-Kontrastvektoren, 1-Vektor-Post-</think>-Schutz, Zeilenanfangs-Sperre + Struktur-Rewrite-Cooldown CD=250t, ask=false-Fast-Path und Zero-Padding Solo-Compacting B=8->1) sind modellagnostisch und können auf den bereits eingefrorenen Ziel-Host Qwen4-35B-A3B Q2_K_XL (Track 1 HOLO-4S + pausierte JEPA-Sidechain + 1-Layer-MTP L40) übertragen werden, sobald die Priorität dorthin geschwenkt wird."
+      }
+    }
+  }
+}

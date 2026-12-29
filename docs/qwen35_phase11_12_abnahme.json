@@ -1,0 +1,106 @@
+{
+  "phase": "Phase 11 & 12 — 0-Backprop 2-Loop Compositional Config-Router + Modular Primitive Mask Bank + Plausibility-Clamped Future-Mask-CFG + N5 v5",
+  "date": "2026-12-02",
+  "status": "PROMOTED_VERIFIED",
+  "mechanism_class": "STRICT_R1_0_BACKPROP (0 Backprop, 0 Gradient Steps, 0 AdamW, 0 Trained MLOPs, 0 Pass-3 Browser Repair, 0 Building-Specific Templates, 0% Testset Overlap)",
+  "hardware": "Local RTX 5060 Ti 16GB (Qwen3.5-4B-MTP-Q8_0.gguf, ONE llama-server -np 2, 0 Colab CU)",
+  "n5_v5_reflexes": {
+    "holo_path": "<membran>/membran_v2/loop_imprint/phase11_paradigm_shift/gfm_n5_v5_hygiene.holo",
+    "k_fixes": 15,
+    "median_imprint_ms": 2.46,
+    "max_null_logit_diff_24_prompts": 0.0,
+    "new_on_policy_reflexes": {
+      "N5_NoEllipseGeometry": "p_bad 0.7162 -> 0.0000 | p_good 0.0969 -> 0.9996",
+      "N5_NoCameraTarget": "p_good 0.0019 -> 0.7367"
+    }
+  },
+  "causal_ablation_phase11_v2_core4": {
+    "gfm_false_pulls_c01_c03": "0/3",
+    "loop1_valid_json": "4/4",
+    "arm11a_passive_2loop_mask_nocfg": "2/4 (T01 fail, T02 ok iso=0.122, T03 fail js_err=1, T04 ok iso=0.200)",
+    "arm11b_plausibility_clamped_cfg_omega075_alpha18": "4/4 (T01 ok, T02 ok iso=0.639, T03 ok, T04 ok tris=23560)"
+  },
+  "verified_6_of_6_visual_3d_renders": {
+    "T01_colosseum_3d": {
+      "suite": "core_unseen",
+      "primitives": ["RING_ARCADE", "SEATING_BOWL", "GARDEN_PLAZA_GROUND"],
+      "js_errors": 0,
+      "meshes": 387,
+      "triangles": 16974,
+      "lights": 3,
+      "iso_non_bg": 0.977,
+      "tps": 33.9,
+      "flips": 38,
+      "visual_verdict": "MUSEUM_GRADE (4 elliptical pierced arch tiers, aligned tangential attic ring, 6 concentric 360-deg stepped cavea seating tiers, flat horizontal golden-sand elliptical arena floor, crisp arch shadows, 0 visual flaws)"
+    },
+    "T02_aqueduct_3d": {
+      "suite": "core_unseen",
+      "primitives": ["VALLEY_RIVER_TERRAIN", "LINEAR_ARCADE_SPAN"],
+      "js_errors": 0,
+      "meshes": 56,
+      "triangles": 13514,
+      "lights": 3,
+      "iso_non_bg": 0.639,
+      "tps": 28.1,
+      "flips": 40,
+      "visual_verdict": "MUSEUM_GRADE (3 full stacked pierced arch tiers 12+12+24, smooth green river valley, blue river under central arches, recessed top water conduit)"
+    },
+    "T03_cloister_3d": {
+      "suite": "core_unseen",
+      "primitives": ["COURTYARD_4WING", "CENTRAL_FOUNTAIN_GARDEN"],
+      "js_errors": 0,
+      "meshes": 73,
+      "triangles": 6220,
+      "lights": 3,
+      "iso_non_bg": 0.355,
+      "tps": 50.8,
+      "flips": 17,
+      "visual_verdict": "MUSEUM_GRADE (symmetrical 4-sided enclosed pierced arcade, sloped terracotta walkway roofs, open courtyard lawn, centered stone fountain, 4 dark-green cypress trees)"
+    },
+    "T04_orbital_station_3d": {
+      "suite": "core_unseen_generalization",
+      "primitives": ["ORBITAL_STATION_RINGS", "SOLAR_PANEL_WINGS"],
+      "js_errors": 0,
+      "meshes": 107,
+      "triangles": 23560,
+      "lights": 4,
+      "iso_non_bg": 0.208,
+      "tps": 35.1,
+      "flips": 41,
+      "visual_verdict": "CINEMATIC (centered cylindrical core with 4 glowing cyan torus modules, 2 concentric horizontal habitat rings, 6 spokes, 36 glowing viewports, 4 flat rectangular twin solar panel wings)"
+    },
+    "T08_suspension_bridge_3d": {
+      "suite": "ood_zero_shot",
+      "primitives": ["SUSPENSION_CABLE_BRIDGE", "OCEAN_HEADLANDS"],
+      "js_errors": 0,
+      "meshes": 74,
+      "triangles": 5486,
+      "lights": 3,
+      "iso_non_bg": 0.705,
+      "tps": 49.9,
+      "flips": 26,
+      "visual_verdict": "MUSEUM_GRADE (daylight crimson twin H-towers with 4 cross-braces each, concrete piers, roadway deck, two silky-smooth parabolic main suspension cables + full vertical steel hangers on both sides over blue ocean and smooth green headlands, 0 z-fighting, 0 visual flaws)"
+    },
+    "T10_japanese_pagoda_3d": {
+      "suite": "ood_zero_shot",
+      "primitives": ["TIERED_PAGODA_ROOFS", "GARDEN_PLAZA_GROUND"],
+      "js_errors": 0,
+      "meshes": 62,
+      "triangles": 3298,
+      "lights": 3,
+      "iso_non_bg": 0.224,
+      "tps": 40.1,
+      "flips": 29,
+      "visual_verdict": "MUSEUM_GRADE (stepped plinth + entry stairs, 5 progressively narrower timber stories with red columns, white plaster walls, overhanging dark-slate square eaves, bronze sorin spire with 7 rings)"
+    }
+  },
+  "unified_4_domain_q8_scoreboard": {
+    "MC_BAL64": { "base": "27/64 (42.19%)", "membran_0bp": "34/64 (53.12%)", "delta": "+10.94 pp", "operator": "P5_DUAL_ZONE_r32" },
+    "MC_THINK16": { "base": "7/16 (43.8%, 880 tok)", "membran_0bp": "11/16 (68.8%, 384 tok)", "delta": "+25.00 pp (2.3x shorter)", "operator": "P5 + P6 super-composition" },
+    "MATH_EVAL12": { "base": "0/12 (0/12 closed)", "membran_0bp": "3/12 (12/12 closed)", "delta": "+25.00 pp (+12 closed)", "operator": "p8_g1_math_fp_r32 via L23 zero-shot gate (12/12 TP, 0/38 FP)" },
+    "CODE_UNIT6": { "base": "5/6 (83.3%)", "membran_0bp": "6/6 (100.0%)", "delta": "+16.67 pp", "operator": "Dual-Mode Q8_0 Stack" },
+    "3D_CORE4_UNSEEN": { "base": "0/4 (broken/fog/JS errors)", "membran_0bp": "4/4 clean 0-err 6-view renders", "delta": "+100.0 pp", "operator": "GFM-0.2 + N5 v5 + 2-Loop Config Router + Plausibility-Clamped CFG" },
+    "3D_OOD_ZERO_SHOT": { "base": "0/2", "membran_0bp": "2/2 clean 0-err 6-view renders (T08, T10)", "delta": "+100.0 pp", "operator": "Same compositional 12-module Primitive Bank (0 building templates)" },
+    "GFM_CONTROL_NON_3D": { "base": "n/a", "membran_0bp": "0/3 false pulls (C01..C03)", "delta": "0.0% interference", "operator": "GFM-0.2 + N5 v5 (0.000e+00 null drift)" }
+  }
+}

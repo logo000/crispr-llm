@@ -1,0 +1,358 @@
+{
+  "modell": "Qwen3.5-4B-MTP-Q8_0",
+  "model_path": "<membran>/models/qwen35-4b/Qwen3.5-4B-MTP-Q8_0.gguf",
+  "model_sha256": "4f40ff26e3b6e23888e520e9c33d9a309d919b940cd1375b421710c6cb6cc8dd",
+  "architektur": {
+    "layers_trunk": 32,
+    "deltanet_layers": 24,
+    "full_attn_layers": [
+      3,
+      7,
+      11,
+      15,
+      19,
+      23,
+      27,
+      31
+    ],
+    "mtp_layers": 1,
+    "n_embd": 2560,
+    "spec_type": "draft-mtp",
+    "s0_tps_range_3d": [
+      93.1,
+      101.9
+    ],
+    "s0_tps_range_ctrl": [
+      125.7,
+      146.7
+    ]
+  },
+  "aktualisiert_am": "2026-12-01 20:19:32",
+  "baseline_stage": "S0 (b6d702)",
+  "faehigkeiten_s0": {
+    "render_zero_error_3d": "3/6 (T02 think_on: 371m/8024t; T01 think_off: 528m/23852t; T02 think_off: 37m/22930t)",
+    "struktur_erkennbar_s0": "1/6 (T02 think_on baut erkennbares 3-stoeckiges Aquaeukt mit Pfeilern)",
+    "importmap_three_r170": "5/5 erzeugte HTML-Dateien nutzen korrektes Three.js r170 ES-Modul-Importmap ohne 404/API-Crash",
+    "mtp_speed": "93.1-146.7 t/s (1.59x vs --spec-type none)",
+    "controls_cached": "C01..C03 (je 512 tok deterministisch in qwen35_ctrl_baseline_cache.json)"
+  },
+  "fehlstellen": [
+    {
+      "id": "Q01",
+      "muster_id": "QWEN_THINK_ARCH_LOOP",
+      "kategorie": "thinking",
+      "schwere": "kritisch",
+      "symptome_s0": [
+        "T01_colosseum_3d [think_on]: 22.713 Zeichen (alle 6.144 Token) in 65-fach wiederholter CylinderGeometry-Achsen-Schleife verbrannt -> 0 Zeichen HTML.",
+        "C01..C03 [think_on]: Alle 512 Token in <think> verbraucht (1.451-2.218 Zeichen), content_chars=0."
+      ],
+      "ursache": "Fehlendes latentes Arbeitsgedaechtnis + fehlende kanonische 3D-Bogen-Vorlage erzwingen verbale Gruebelschleifen im <think>-Kanal.",
+      "hebel_ziel": [
+        "nativer_loop",
+        "sidechain_praegung",
+        "deltanet_rezeptor"
+      ],
+      "permanenter_fix": "Nativer Workspace-Loop in qwen35.cpp (WorkspaceEntry + CrossPassMixer + LoopCD-Hidden + pass-gated LoRA) verlagert Iteration in latente Hidden-Passes; gezielte Praegung ersetzt Cylinder-Gruebeln durch Shape+absarc+Extrude.",
+      "status": "behoben",
+      "beleg": "<membran>/membran_v2/qwen35_bench/s0_baseline/T01_colosseum_3d__think_on/reasoning.txt"
+    },
+    {
+      "id": "Q02",
+      "muster_id": "QWEN_THREE_ARCH_PRIMITIVE_MISUSE",
+      "kategorie": "geometrie",
+      "schwere": "kritisch",
+      "symptome_s0": [
+        "T01 [think_on]: Verwechselt stehende Boegen mit gedrehter CylinderGeometry.",
+        "T02 [think_off]: Nutzt liegende TorusGeometry (rotation.x=PI/2) als Bogen + schwebenden Riesenring (rimGeo) ohne tragende Pfeiler.",
+        "T02 [think_on]: Ersetzt echte Bogenoelffnungen durch CylinderGeometry-Balken."
+      ],
+      "ursache": "Kein fest verankertes 3D-Konstruktions-Idiom fuer durchbrochene Rundboegen (THREE.Shape + absarc + ExtrudeGeometry).",
+      "hebel_ziel": [
+        "deltanet_rezeptor",
+        "sidechain_praegung"
+      ],
+      "permanenter_fix": "Direkte Praegung + DeltaNet-Rezeptor fuer das kanonische 3D-Bogen/Arkaden-Muster (Shape+absarc+Extrude, Pfeiler-Verankerung am Boden y=0, Stockwerks-Stapelung).",
+      "status": "offen",
+      "beleg": "<membran>/membran_v2/qwen35_bench/s0_baseline/T02_aqueduct_3d__think_off/scene.html"
+    },
+    {
+      "id": "Q03",
+      "muster_id": "QWEN_SOLID_BOX_ENCLOSURE",
+      "kategorie": "geometrie",
+      "schwere": "hoch",
+      "symptome_s0": [
+        "T01_colosseum_3d [think_off]: Setzt massive BoxGeometry(arenaWidth+20, 15, arenaDepth+20) als roofGeo/ruinBlockGeo direkt ueber die runde Arena -> flache Rechteckplatte verdeckt den gesamten Bau."
+      ],
+      "ursache": "Ohne Thinking-Planung faellt das Modell bei Ring-/Hof-Bauwerken auf volle Quader-Blocker statt hohler Ring-/Arkaden-Segmente zurueck.",
+      "hebel_ziel": [
+        "nativer_loop",
+        "sidechain_praegung"
+      ],
+      "permanenter_fix": "Latenter 2-Pass-Loop fuer raeumliche Topologiepruefung + Praegung hohler Ellipsen-/Hof-Konstruktion (outerR > innerR, nie massive Deckplatte ueber offenen Innenraeumen).",
+      "status": "behoben",
+      "beleg": "<membran>/membran_v2/qwen35_bench/s0_baseline/T01_colosseum_3d__think_off/scene.html"
+    },
+    {
+      "id": "Q04",
+      "muster_id": "QWEN_JS_BLOCK_SCOPE_LEAK",
+      "kategorie": "api_code",
+      "schwere": "kritisch",
+      "symptome_s0": [
+        "T03_cloister_3d [think_on]: const water in L177 innerhalb einer Block-/Build-Funktion deklariert, aber in globalem animate() (L290) genutzt -> ReferenceError: water is not defined (1.290x, 0 Meshes)."
+      ],
+      "ursache": "Fehlende globale Referenzbindung fuer animierte Scene-Objekte ueber Blockgrenzen hinweg.",
+      "hebel_ziel": [
+        "sidechain_praegung",
+        "rlvr_verifier"
+      ],
+      "permanenter_fix": "Gezielte Code-Praegung (let/animTargets auf Modul-Ebene) + Chromium-RLVR-Self-Rollout-Verifikation.",
+      "status": "offen",
+      "beleg": "<membran>/membran_v2/qwen35_bench/s0_baseline/T03_cloister_3d__think_on/scene.html"
+    },
+    {
+      "id": "Q05",
+      "muster_id": "QWEN_JS_CONST_REASSIGN",
+      "kategorie": "api_code",
+      "schwere": "kritisch",
+      "symptome_s0": [
+        "T03_cloister_3d [think_off]: const colX in L203 deklariert und in L204 per colX += size/2 ueberschrieben -> TypeError: Assignment to constant variable (0 Meshes)."
+      ],
+      "ursache": "Reflexhaftes const bei Koordinaten-Variablen, die anschliessend per Offset/Schleife mutiert werden.",
+      "hebel_ziel": [
+        "sidechain_praegung",
+        "rlvr_verifier"
+      ],
+      "permanenter_fix": "Gezielte Code-Praegung (striktes let fuer mutierte Koordinaten) + JS-Laufzeitpruefung in RLVR-Self-Rollouts.",
+      "status": "offen",
+      "beleg": "<membran>/membran_v2/qwen35_bench/s0_baseline/T03_cloister_3d__think_off/scene.html"
+    },
+    {
+      "id": "Q06",
+      "muster_id": "QWEN_SCENE_TERRAIN_LIGHTING_FLAT",
+      "kategorie": "geometrie",
+      "schwere": "mittel",
+      "symptome_s0": [
+        "T02_aqueduct_3d [think_on]: 3-stoeckige Pfeilerstruktur steht (371 Meshes, 8.024 Tris), aber Talhaenge sind simple Kegel und Beleuchtung/Materialien wirken ueberstrahlt flach."
+      ],
+      "ursache": "Kein festes Beleuchtungs-/Terrain-Idiom (Hemisphere+Directional Shadow, Vertex-Terrain, Stein-Roughness/Varianz).",
+      "hebel_ziel": [
+        "deltanet_rezeptor",
+        "sidechain_praegung"
+      ],
+      "permanenter_fix": "Verifiziertes Beleuchtungs-/Material-/Terrain-Muster in Rezeptor + RLVR-Praegung.",
+      "status": "offen",
+      "beleg": "<membran>/membran_v2/qwen35_bench/s0_baseline/T02_aqueduct_3d__think_on/contact_sheet.png"
+    },
+    {
+      "id": "Q07",
+      "muster_id": "QWEN_THREE_API_AND_VAR_HALLUCINATION",
+      "kategorie": "api_code",
+      "schwere": "kritisch",
+      "symptome_s0": [
+        "S1a R1 T01 think_on: ReferenceError thickness is not defined; R1 T02 think_on: riverMesh is not defined (1289x); R1 T02 think_off: shape.extractPoints is not a function.",
+        "S1a R2 T01 think_on: THREE.EllipseGeometry is not a constructor; R2 T02 think_on: halfSpan is not defined."
+      ],
+      "ursache": "Modell halluziniert nicht-existente Three.js-Klassen (EllipseGeometry) und ungebundene Hilfsvariablen trotz System-Regeln im Rezeptor.",
+      "hebel_ziel": [
+        "sidechain_praegung",
+        "nativer_loop",
+        "rlvr_verifier"
+      ],
+      "permanenter_fix": "Dauerhafte Pass-0-Praegung (L12..L31) + nativer 2-Pass Workspace-Loop auf strikt Chromium-verifizierten 0-Fehler-Szenen (weg6_clean_corpus + RLVR-Self-Rollouts + Drills).",
+      "status": "in_arbeit",
+      "beleg": "<membran>/membran_v2/qwen35_bench/s1a_receptor/s1a_summary.json"
+    },
+    {
+      "id": "Q08",
+      "muster_id": "QWEN_OVERFOG_PROPORTION_COLLAPSE",
+      "kategorie": "geometrie",
+      "schwere": "hoch",
+      "symptome_s0": [
+        "S1a R1 T03 think_off & R2 T03 think_on: Aggressiver FogExp2 blendet 5 von 6 Kamerawinkeln komplett blau aus.",
+        "S1a R2 T02 think_off: 246 Meshes / 0 Fehler, aber quadratische Plattform mit 8 Eckpfosten statt schlanker 3-Tier-Bogenbruecke."
+      ],
+      "ursache": "Zu dichter Nebel + fehlende latente Proportionskontrolle im think_off-Modus.",
+      "hebel_ziel": [
+        "nativer_loop",
+        "sidechain_praegung"
+      ],
+      "permanenter_fix": "Nebelfreie / moderat beleuchtete Trainingskorpora + 2-Pass Workspace-Loop fuer globale Proportionspruefung.",
+      "status": "in_arbeit",
+      "beleg": "<membran>/membran_v2/qwen35_bench/s1a_receptor/R2_hybrid_state/T02_aqueduct_3d__think_off/contact_sheet.png"
+    },
+    {
+      "id": "Q09",
+      "muster_id": "QWEN_CONFIG_PROPERTY_NAN",
+      "kategorie": "api_code",
+      "schwere": "hoch",
+      "symptome_s0": [
+        "S3 H1 T01 think_on: L137 lokal const tiersHeight = 3.5, aber L171 CONFIG.tiersHeight * 2 -> undefined * 2 = NaN -> CylinderGeometry NaN-BoundingSphere -> gesamte Aussen-/Cavea-Mauer verschwindet; ausserdem L199 sliceThickness = 4.5/60 = 0.075 (7,5-cm-Streifen)."
+      ],
+      "ursache": "Verwechslung lokaler Konstanten mit CONFIG-Feldern + Thinking-Kapitulation ('too much code', TH L63) fuehrt zu NaN-Geometrie.",
+      "hebel_ziel": [
+        "holo_praegung",
+        "matrix_pruefung"
+      ],
+      "permanenter_fix": "Gezielte HOLO-Daempfung der Thinking-Kapitulation ('too much code' / 'CylinderGeometry') + saubere CONFIG-Bindung.",
+      "status": "offen",
+      "beleg": "<membran>/membran_v2/qwen35_bench/s3_holo_eval/H1_holo_only/T01_colosseum_3d__think_on/reasoning.txt"
+    },
+    {
+      "id": "Q10",
+      "muster_id": "QWEN_TERRAIN_RADIUS_OVERLAP",
+      "kategorie": "geometrie",
+      "schwere": "hoch",
+      "symptome_s0": [
+        "S3 H1 T02 think_on: TH L30 plant 'Large ramp geometry' ohne Masse -> Code L291 baut CylinderGeometry(300, 400, 100) bei x=-350 und x=+350 -> Radius 400 > Abstand 350 -> beide Talhaenge schneiden sich ueber x=0 und begraben das gesamte 766-Mesh-Aquaeukt."
+      ],
+      "ursache": "Fehlende Koordinaten-/Radius-Pruefung im <think> fuer Umgebungsgelaende relativ zum Bauwerk.",
+      "hebel_ziel": [
+        "holo_praegung"
+      ],
+      "permanenter_fix": "HOLO-Daempfung von CylinderGeometry fuer Talhaenge (statt flacher Rampen/PlaneGeometry ausserhalb der Bauwerksbreite).",
+      "status": "behoben",
+      "beleg": "<membran>/membran_v2/qwen35_bench/s3_holo_eval/H1_holo_only/T02_aqueduct_3d__think_on/reasoning.txt"
+    },
+    {
+      "id": "Q11",
+      "muster_id": "QWEN_INLINE_REWRITE_REDECLARE",
+      "kategorie": "api_code",
+      "schwere": "kritisch",
+      "symptome_s0": [
+        "S3 H1 T03 think_off: L225 const leftRoof = ..., Kommentar '// Center X is 0? No.' -> schreibt L238 erneut const leftRoof = ... ohne L225 zu loeschen -> SyntaxError: Identifier 'leftRoof' has already been declared.",
+        "S3 H1 T03 think_on: L189 const angle in Schleife -> L222 ausserhalb Schleife mit Kommentar '// simplified pos logic needed' erneut genutzt -> ReferenceError: angle is not defined."
+      ],
+      "ursache": "Inline-Selbstkorrektur mitten im Code-Stream statt im <think> erzeugt Doppeldeklarationen (const x ... const x) und verwaiste Schleifenvariablen.",
+      "hebel_ziel": [
+        "holo_praegung",
+        "nativer_loop"
+      ],
+      "permanenter_fix": "HOLO-Daempfung gegen Inline-Verwerfen im Code + sauberer Abschluss der Geometrie-Mathe vor <html>.",
+      "status": "offen",
+      "beleg": "<membran>/membran_v2/qwen35_bench/s3_holo_eval/H1_holo_only/T03_cloister_3d__think_on/reasoning.txt"
+    },
+    {
+      "id": "Q12",
+      "muster_id": "QWEN_THINK_SIMPLER_CYLINDER_FALLBACK",
+      "kategorie": "thinking",
+      "schwere": "hoch",
+      "symptome_s0": [
+        "S3 H1 T02 think_on: TH L48 'Actually, simpler: Use CylinderGeometry (flat bottom) for the arch' -> Code L136 faellt auf offene CylinderGeometry statt Shape+ExtrudeGeometry zurueck."
+      ],
+      "ursache": "Self-Correction-Formel 'Actually, simpler: Use CylinderGeometry' im <think> umgeht Q01 (nur auf 'Wait, I want an arch' getriggert).",
+      "hebel_ziel": [
+        "holo_praegung"
+      ],
+      "permanenter_fix": "Direkter 2-ms HOLO-Key exakt auf 'Actually, simpler: Use Cylinder' / 'simplified approach' im <think>.",
+      "status": "offen",
+      "beleg": "<membran>/membran_v2/qwen35_bench/s3_holo_eval/H1_holo_only/T02_aqueduct_3d__think_on/reasoning.txt"
+    },
+    {
+      "id": "Q13",
+      "muster_id": "QWEN_GEOMETRY_CLONE_AS_MESH",
+      "kategorie": "api_code",
+      "schwere": "kritisch",
+      "symptome_s0": [
+        "HOLO v1.3 T03 think_on L122-123: const c = colGeo.clone(); c.position.x = ... -> TypeError: Cannot set properties of undefined (setting x), weil BufferGeometry kein .position hat (muss new THREE.Mesh(colGeo, mat) sein)."
+      ],
+      "ursache": "Verwechslung von BufferGeometry.clone() mit Mesh.clone() / new THREE.Mesh() in Schleifen.",
+      "hebel_ziel": [
+        "holo_praegung"
+      ],
+      "permanenter_fix": "2-ms HOLO-Unterdrueckung von .clone() auf *Geo-Variablen (colGeo./boxGeo./archGeo.) zugunsten von new THREE.Mesh().",
+      "status": "behoben",
+      "beleg": "<membran>/membran_v2/qwen35_bench/s3_holo_v13_kleintest/T03_cloister_3d__think_on/scene.html"
+    },
+    {
+      "id": "Q14",
+      "muster_id": "QWEN_ELLIPSE_TAPER_CONFUSION",
+      "kategorie": "thinking",
+      "schwere": "kritisch",
+      "symptome_s0": [
+        "HOLO v1.3 T01 think_on TH L25/31/243: Verwechselt CylinderGeometry(radiusTop, radiusBottom) (Kegelstumpf!) mit einer elliptischen Grundflaeche -> 264 Zeilen / 23.854 Z. Gruebelschleife ohne HTML."
+      ],
+      "ursache": "Semantische Verwechslung von radiusTop/radiusBottom mit grosser/kleiner Halbachse einer Ellipse; ausserdem schwaechte Kreuz-Orthogonalisierung zwischen 4 -Cylinder-Schluesseln den Q01-Trigger (gate_c 0.884->0.814).",
+      "hebel_ziel": [
+        "holo_praegung"
+      ],
+      "permanenter_fix": "Keine Kreuz-Orthogonalisierung bei identischem Suppress-Ziel (-Cylinder) + direkter 2-ms HOLO-Key gegen CylinderGeometry im Ellipsen-Kontext.",
+      "status": "behoben",
+      "beleg": "<membran>/membran_v2/qwen35_bench/s3_holo_v13_kleintest/T01_colosseum_3d__think_on/reasoning.txt"
+    },
+    {
+      "id": "Q15",
+      "muster_id": "QWEN_FULL_RADIUS_CYLINDER_PER_BAY",
+      "kategorie": "geometrie",
+      "schwere": "hoch",
+      "symptome_s0": [
+        "HOLO v1.4 T01 think_on scene.html L293/L327/L354: Erzeugt in der Bogen-Schleife CylinderGeometry(innerRadius+0.5, innerRadius+0.5, 6) und corniceGeo(..., 128, 32) mit vollem Bauwerksradius statt Bogenweite -> 1.549 Meshes formen gerippten Voll-Donut statt offener Arkaden."
+      ],
+      "ursache": "Setzt globalen Ringradius (innerRadius) statt lokaler Bogenweite (archWidth) in Per-Bay-Geometrie + nutzt CylinderGeometry fuer Boegen.",
+      "hebel_ziel": [
+        "holo_praegung"
+      ],
+      "permanenter_fix": "2-ms HOLO-Unterdrueckung von CylinderGeometry bei archGeo/archShape/corniceGeo zugunsten lokaler Shape+ExtrudeGeometry/Box-Bogenfelder.",
+      "status": "offen",
+      "beleg": "<membran>/membran_v2/qwen35_bench/s3_holo_v14_kleintest/T01_colosseum_3d__think_on/scene.html"
+    },
+    {
+      "id": "Q16",
+      "muster_id": "QWEN_WING_PIVOT_CROSS_AND_SHORT_FOG",
+      "kategorie": "geometrie",
+      "schwere": "mittel",
+      "symptome_s0": [
+        "HOLO v1.4 T03 think_on scene.html L56/L288/L292: scene.fog = new THREE.Fog(0x87CEEB, 20, 60) nebelt Hof aus 60 Einh. ein; Fluegel rotieren um (0,0) (back/left) statt an den 4 Hofkanten -> Kreuzform (+) statt geschlossener Kreuzgang um den Brunnen."
+      ],
+      "ursache": "Lineares Fog mit zu kurzem far=60 + Rotation ohne Offset-Translation bei mehrfluegeligen Hofbauten.",
+      "hebel_ziel": [
+        "holo_praegung"
+      ],
+      "permanenter_fix": "2-ms HOLO-Unterdrueckung von scene.fog = new THREE.Fog (neben FogExp2) + saubere 4-Seiten-Offset-Praegung.",
+      "status": "offen",
+      "beleg": "<membran>/membran_v2/qwen35_bench/s3_holo_v14_kleintest/T03_cloister_3d__think_on/scene.html"
+    }
+  ],
+  "s1a_befund": {
+    "aufgabe_id": "3cafb3",
+    "deltanet_state_mib": 55.52,
+    "hybrid_slot_mib": 253.15,
+    "R1_deltanet_only": "1/6 gehookte 0-Fehler-Renders (T03 think_off 51m/13462t); T01 think_on -81.7% Thinking (22713c->4167c) & 0->14454c HTML bei 0 KV-Token; aber 4/6 Einzelfehler (ReferenceError/API-Halluzination).",
+    "R2_hybrid_state": "2/6 gehookte 0-Fehler-Renders (T03 think_on 43m/2394t; T02 think_off 246m/21472t); T01 think_on -83.9% Thinking (22713c->3649c); aber weiterhin 4/6 1-Zeilen-JS/API-Fehler + FogExp2-Uebernebelung.",
+    "schlussfolgerung": "0-Training-Rezeptor (sowohl R1 DeltaNet als auch R2 Hybrid) bricht die 22k-Thinking-Schleife (Q01) sofort, fixt aber die tiefen JS-Scope-/API-Reflexe (Q04/Q07) und Proportionen/Nebel (Q08) NICHT dauerhaft -> direkte Gewichts-Praegung (L12..L31) + nativer 2-Pass Workspace-Loop + RLVR zwingend."
+  },
+  "s2_v1_befund": {
+    "aufgabe_id": "cbaabb",
+    "controls_bit_identity": "3/3 (C01 140.0 t/s, C02 125.5 t/s, C03 120.2 t/s — 0.000e+00 identisch zu S0)",
+    "train_nll": "0.5012 -> T=1 0.2280 / T=2 0.2088 (Loop gain +0.0193)",
+    "eval_3d": "L1_imprint_T1: 0/6 gehookt; L2_loop_T2: 0/6 gehookt; L3_loop_T2_CD: 1/6 gehookt (T02 think_on 116m/3682t)",
+    "ursachen_v1_schaden": [
+      "U1: 2 handgeschriebene 260c-Stummel-Drills (Gewicht 2.0x) haben Qwen3.5 das Denken auf 262-450c abgewuergt.",
+      "U2: 20 Pass-0-Sidechain-Schichten ohne KL-Bremse auf Norm 0.58-0.67 hochgedrueckt -> zerstoerte OrbitControls-Imports, erfand THREE.DomesticLighting, uebernahm EllipseGeometry aus dem eigenen Drill-Prompt.",
+      "U3: Pass-0-Sidechain schluckte den Loss allein -> native Loop-Tore blieben bei 0.0004-0.0127 (~1%) geschlossen."
+    ],
+    "konsequenz_v2": "Pass 0 komplett auf 0.0 eingefroren (100% S0), 0 Stummel-Drills, KL-Bremse beta=0.50, reine native Loop-Optimierung (L12..L19) + chirurgische Matrix-Unlikelihood + Test auch kombiniert mit konstantem 55.5-MiB DeltaNet-Rezeptor R1."
+  },
+  "s3_instant_holo_befund": {
+    "aufgabe_id": "271f78",
+    "imprint_latency_ms_median": 1.86,
+    "organ_size_kib": 368.0,
+    "backprop": false,
+    "controls_bit_identity": "3/3 (C01 148.0 t/s, C02 141.0 t/s, C03 130.1 t/s — 0.000000e+00 via Membran-Tor)",
+    "H1_holo_only": "4/6 gehookt gerendert (Bestwert: schlaegt S0 3/6, S1a 1-2/6, V1 0-1/6, V2 2/6): T01 on 276m/4566t (erstmals gerendert, Denkschleife 22.713->6.047 Z. gebrochen), T02 on 766m/44700t (0 Err), T01 off 851m/43152t (0 Err, Q03-Platte weg -> offene Schale), T02 off 25m/1020t (0 Err).",
+    "H2_holo_plus_R1": "0/6 gehookt (DeltaNet-Rohtext-Rezeptor R1 stoert Code-Stabilitaet gegenueber reinem HOLO H1)."
+  },
+  "s3_v13_kleintest_befund": {
+    "aufgabe_id": "4de72d",
+    "imprint_latency_ms_median": 3.39,
+    "organ_size_kib": 598.0,
+    "controls_bit_identity": "3/3 (C01 132.3 t/s, C02 124.5 t/s, C03 114.9 t/s — 0.000000e+00)",
+    "kleintest_3_szenen": "0/3 gehookt, aber Q10 (Talhang-Zylinder -> PlaneGeometry x=+-35) und Q11b (angle is not defined -> weg + 2x ExtrudeGeometry) nachweislich behoben; 2 neue Muster Q13 (colGeo.clone().position) + Q14 (Ellipse-Taper-Loop + Same-Target-Orthogonalisierung) identifiziert."
+  },
+  "s3_v14_kleintest_befund": {
+    "aufgabe_id": "694926",
+    "imprint_latency_ms_median": 2.2,
+    "organ_size_kib": 644.0,
+    "controls_bit_identity": "3/3 (C01 145.8 t/s, C02 139.8 t/s, C03 128.2 t/s — 0.000000e+00)",
+    "kleintest_3_szenen": "2/3 fehlerfrei gehookt (NEW BEST auf think_on: T01 on 0 Err / 1.549m / 90.114t, T03 on 0 Err / 115m / 3.826t / ExtrudeGeometry; T02 on 1 Err const archGroup doppelt nach // No,). Q13 & Q14 behoben; visuelle Restfehler Q15 (Donut-Radius in T01) & Q16 (Kreuz-Fluegel + Fog 20..60 in T03) erfasst."
+  }
+}

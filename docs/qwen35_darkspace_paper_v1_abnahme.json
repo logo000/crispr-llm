@@ -1,0 +1,735 @@
+{
+  "manuscript": "<membran-symbiont>/paper/membran_paper.tex",
+  "bibliography": "<membran-symbiont>/paper/references.bib",
+  "version": "paper_v14_living_manuscript",
+  "date": "2026-12-12",
+  "status": "PENDING_PRUEFER_V14",
+  "pdflatex_available": false,
+  "md_files_written": 0,
+  "latex_bibtex_audit": {
+    "balanced_environments": true,
+    "balanced_braces": true,
+    "unescaped_special_chars_in_text": 0,
+    "tables_total": 33,
+    "tabular_column_mismatches": 0,
+    "bib_entries_total": 58,
+    "cited_keys_total": 58,
+    "missing_citations": 0,
+    "unused_bib_entries": 0,
+    "unused_bib_keys": [],
+    "missing_refs": 0
+  },
+  "claim_to_json_matrix": [
+    {
+      "claim_id": "T1_V11_4_H3P_H4",
+      "section": "Section 3.3 & Table 1 (T1)",
+      "claim_summary": "12-arm single-pass H3'/H4 XOR-conjunction causal proof on frozen Qwen/Qwen3.5-4B (n=200): ARM_5=100.0% (200/200), ARM_7A=100.0%, ARM_7B=100.0% counterfactual flip, ARM_8B=100.0% cross-comp OOD vs ARM_6=2.0% (4/200), ARM_8C=2.0% (4/200), ARM_8A=0.0%; GateAUROC=1.00000; McNemar p<=1.99e-59; 10/10 gates pass; weights SHA-256 identical.",
+      "source_json": "<membran-symbiont>/reports/v11_4/v11_4_h3h4_report.json",
+      "verified_keys": [
+        "r1_compliance_audit.weights_sha256_identical=true",
+        "arms.ARM_5_FULL_CHAIN_A_B1_B2_B3.accuracy_pct=100.0",
+        "arms.ARM_6_LINEAR_ADDITIVE_PATCH_FALSIFIER.accuracy_pct=2.0",
+        "arms.ARM_7A_SAME_DELTA_C_TRANSPLANT.accuracy_pct=100.0",
+        "arms.ARM_7B_COUNTERFACTUAL_C_SWAP.counterfactual_flip_pct=100.0",
+        "arms.ARM_8B_CROSS_COMPOSITION_NO_MEMORIZATION.accuracy_pct=100.0",
+        "arms.ARM_8C_MEDIATION_CLAMP_ABLATOR.accuracy_pct=2.0",
+        "preregistered_statistics.gate_auroc.preregistered_5_7a_vs_1_2_3_6_8a=1.0",
+        "preregistered_statistics.mcnemar_exact_tests.ARM_5_vs_ARM_6.p_value_exact_two_sided=1.9913648889155653e-59"
+      ]
+    },
+    {
+      "claim_id": "METHOD_V14_DELTA_W_FORENSICS",
+      "section": "Section 3.2 & Table 5 (T5)",
+      "claim_summary": "V14 DeltaW forensics (ccore/Qwen3.5-4B-3D-Coder minus Qwen/Qwen3.5-4B, 427/427 tensors, global_rel_fro=0.045365): lm_head/embed_tokens r_eff=8.27 (top1=70.53%, r90=50, 56.55% combined energy) vs Top-7 modified layers L13-L19 mlp.gate_proj r_eff=1178.94-1258.30 (r99=2226-2253); 2.3s 0-backprop sidechain closes 54.2% of 60h-SFT HTML gap (PPL 4.6072->3.9367, HTML 84.980%->89.317% vs 92.981%).",
+      "source_json": [
+        "<membran-symbiont>/reports/v14/v14_delta_w_forensics.json",
+        "<membran-symbiont>/reports/v14/v14_val3way_report.json"
+      ],
+      "verified_keys": [
+        "n_common_tensors=427",
+        "global.global_rel_fro=0.045365",
+        "top10_matrices_svd[0].svd.effective_rank=8.27",
+        "top10_matrices_svd[2].svd.effective_rank=1258.3",
+        "4B_BASE.overall.ppl=4.6072",
+        "4B_MEMBRAN_V14_0BACKPROP.overall.ppl=3.9367",
+        "4B_MEMBRAN_V14_0BACKPROP.html_code_segment.acc_pct=89.317",
+        "CCORE_3DCODER_60H_SFT.html_code_segment.acc_pct=92.981"
+      ]
+    },
+    {
+      "claim_id": "T2_V19_V20_V21_PUBLIC_SOTA",
+      "section": "Section 4.2 & Table 2 (T2)",
+      "claim_summary": "Official HuggingFace Public SOTA (n=144: GSM8K-48, MATH-500-48, ARC-Challenge-48, max_new_tokens=2048, 0 backprop): Base 60.42% (87/144) -> V19 (B_think_commit) 79.17% (114/144, +18.75 pp, MATH-500 52.08%=2.08x, 0.000 pp PY harm) -> V20 (+2.546 MiB Rank-64 27B->4B) 81.25% (117/144, +20.83 pp, GSM8K 93.75%, ARC-C 100.00%, -0.147 pp PY harm) -> V21 (+underdetermined 1363-tok Qwen4) 78.47% (113/144).",
+      "source_json": [
+        "<membran-symbiont>/reports/v19/v19_public_sota_report.json",
+        "<membran-symbiont>/reports/v20/v20_build_report.json",
+        "<membran-symbiont>/reports/v20/v20_public_sota_report.json",
+        "<membran-symbiont>/reports/v21/v21_dual_interface_sota_report.json"
+      ],
+      "verified_keys": [
+        "v19:overall_delta_vs_base.ARM_1_4B_THINK_COMMIT.base_macro_avg_acc_pct=60.42",
+        "v19:overall_delta_vs_base.ARM_1_4B_THINK_COMMIT.macro_avg_acc_pct=79.17",
+        "v19:overall_delta_vs_base.ARM_1_4B_THINK_COMMIT.harm_gate_py_delta_pp=0.0",
+        "v20_build:ckpt_size_mb=2.546",
+        "v20_build:build_sec=400.88",
+        "v20_build:layer_metrics.L15<-L30.interface_test_r2=0.00826",
+        "v20_sota:arms.ARM_1_4B_COMMIT_PLUS_27B_IFACE_005.gsm8k.acc_pct=93.75",
+        "v20_sota:arms.ARM_1_4B_COMMIT_PLUS_27B_IFACE_005.arc_challenge.acc_pct=100.0",
+        "v21_sota:qwen4_layer_metrics.L13<-L16.n_tokens=1363",
+        "v21_sota:qwen4_layer_metrics.L19<-L24.interface_test_r2=-0.00406"
+      ]
+    },
+    {
+      "claim_id": "V17_3_ALL_DOMAIN_SOTA",
+      "section": "Section 4.2",
+      "claim_summary": "V17.3 internal 48-task multi-domain benchmark (2048 tok): Base 81.25% (39/48) -> ARM_1 95.83% (46/48), Math 60.0%->95.0% (12/20->19/20), mean_think_tok 1472.8->865.8 (-41.2%), PY harm 0.000 pp (69.336%, 12/12 NULL_MC).",
+      "source_json": "<membran-symbiont>/reports/v17/v17_3_2048_ctrl_report.json",
+      "verified_keys": [
+        "arms.ARM_0_BASE_4B.math.exact_match_pct=60.0",
+        "arms.ARM_1_4B_THINK_COMMIT.math.exact_match_pct=95.0",
+        "arms.ARM_0_BASE_4B.math.mean_think_tok=1472.8",
+        "arms.ARM_1_4B_THINK_COMMIT.math.mean_think_tok=865.8",
+        "arms.ARM_1_4B_THINK_COMMIT.harm_gate.py_acc_pct=69.336"
+      ]
+    },
+    {
+      "claim_id": "T3_V22_SWEBENCH_LITE",
+      "section": "Section 4.3 & Table 3 (T3)",
+      "claim_summary": "Official princeton-nlp/SWE-bench_Lite (n=32, no oracle file hint, 2048 tok): ARM_0 valid_diff=78.12% (25/32), tok_f1=0.1600, mean_think=763.1 -> ARM_1 (B_think_commit) valid_diff=96.88% (31/32, +18.76 pp), tok_f1=0.2625 (+64.1%), line_f1=0.0498 (+73.5%), mean_think=335.6 (-56.0%), 0.000 pp PY harm; honest ARM_2 (+V20 27B iface) drop: file_loc@1 56.25%->46.88% (-9.37 pp), line_f1 0.0156.",
+      "source_json": "<membran-symbiont>/reports/v22/v22_swebench_lite_report.json",
+      "verified_keys": [
+        "arms.ARM_0_BASE_4B.swebench_lite.valid_diff_rate=0.7812",
+        "arms.ARM_1_4B_THINK_COMMIT.swebench_lite.valid_diff_rate=0.9688",
+        "arms.ARM_1_4B_THINK_COMMIT.swebench_lite.token_edit_f1=0.2625",
+        "arms.ARM_1_4B_THINK_COMMIT.swebench_lite.mean_think_tok=335.6",
+        "arms.ARM_2_4B_COMMIT_PLUS_27B_IFACE.swebench_lite.file_loc_recall_at_1=0.4688",
+        "delta_vs_base.ARM_2_4B_COMMIT_PLUS_27B_IFACE.file_loc_recall_at_1_delta_pp=-9.37"
+      ]
+    },
+    {
+      "claim_id": "T4_V16_TRIDONOR_AND_1M_SCALING",
+      "section": "Section 4.4 & Table 4 (T4)",
+      "claim_summary": "V16 Cross-Gen Tri-Donor (16,376 unseen tokens, 6 domains): Val PPL 4.5594->4.0521, <think> PPL 31.9846->22.9059, 0.000 pp PY harm (69.189%, 12/12 NULL_MC); V11.1 1M SplitProtoVault (1,048,576 protos, 122.35 MB VRAM, 0.2501 ms CUDAGraph, 56.86 GB/s hot-swap); V11.3 1M BasinKV WHT-INT4 (8.86 GB RAM, 153.26 MB active VRAM, 18/20 vs 17/20 BF16, 73.22% PCIe overlap); V12.3 36-stage (49,327 gen tok, 63.82->66.00 tok/s, VRAM 14.89->16.34 GB).",
+      "source_json": [
+        "<membran-symbiont>/reports/v16/v16_tri_donor_val_report.json",
+        "<membran-symbiont>/reports/v11_1/v11_1_cgts_vault_g4_report.json",
+        "<membran-symbiont>/reports/v11_3/v11_3_basinkv_report.json",
+        "<membran-symbiont>/reports/v12_3/v12_3_32k_report.json"
+      ],
+      "verified_keys": [
+        "v16:arms.ARM_0_BASE_4B.val.overall.ppl=4.5594",
+        "v16:arms.ARM_TRI_DONOR_27B_CCORE_QWEN4.val.overall.ppl=4.0521",
+        "v16:arms.ARM_TRI_DONOR_27B_CCORE_QWEN4.py_delta_pp=0.0",
+        "v11_1:part_c_split_proto_vault_1m.mode_B_fixed_bucket_ivf_pq_1M.vram_resident_mb=122.35",
+        "v11_1:part_c_split_proto_vault_1m.mode_B_fixed_bucket_ivf_pq_1M.tver4_cudagraph_ms=0.2501",
+        "v11_3:part_a_quality_and_retrieval.accuracy_by_arm.WHT_INT4_PREROPE_N4.str=18/20",
+        "v11_3:part_b_1m_scaling_and_async_prefetch.overlap_hidden_pct=73.22",
+        "v12_3:summary.cum_gen_tok=49327",
+        "v12_3:summary.tok_s_stage31_to_36_mean=66.0"
+      ]
+    },
+    {
+      "claim_id": "T5_ZERO_LEAK_3D_OOD",
+      "section": "Section 4.5 & Table 5 (T5)",
+      "claim_summary": "Zero-leak 3D OOD (0% Colosseum/Cathedral leak): V12.1 78-mesh steam locomotive vs 0/6 Base; V13 M1 blind cathedral js=0, 176 eval meshes, g_err=0.0, sunk=0, coll=0; V15.2 CRAFT_3D=89.39% (NLL 0.5150 vs Base 84.51%/0.7007), REAL_JS=76.45%, REAL_PY=74.19% (+0.08 pp, 0.0 pp harm), 24/24 eos=True; V15.2 B_think_commit on ccore-SFT closes naturally at 3,459 tok vs unclosed >9,216 tok at 0.000 pp PY harm.",
+      "source_json": [
+        "<membran-symbiont>/reports/v12_1/v12_1_ood_all3arms_box3_audit.json",
+        "<membran-symbiont>/reports/v13/v13_m1_gothic_cathedral_audit.json",
+        "<membran-symbiont>/reports/v15_2/v15_2_n4_report.json",
+        "<membran-symbiont>/reports/v15_2/v15_2_think_commit_report.json"
+      ],
+      "verified_keys": [
+        "v12_1:ARM_B_4B_V12_ARCH_SIDECHAIN.OOD_01_STEAM_LOCOMOTIVE.n_meshes=78",
+        "v13:js_errors=0",
+        "v13:n_meshes=176",
+        "v13:sunk_meshes=0",
+        "v15_2_n4:harm_gate_report.ARM_2_V15_2_N4_DUAL_DONOR_M1.CRAFT_3D_MULTI_CHUNK.acc=89.39",
+        "v15_2_n4:harm_gate_report.ARM_2_V15_2_N4_DUAL_DONOR_M1.REAL_PY_MODULE.acc=74.19",
+        "v15_2_commit:models.ARM_4_RAW_CCORE_SFT.ablations.alpha_0p120[0].tracker.think_tokens_used=3459",
+        "v15_2_commit:models.ARM_4_RAW_CCORE_SFT.harm_gate.py_harm_pp=0.0"
+      ]
+    },
+    {
+      "claim_id": "SEC5_HONEST_NEGATIVES_V18_V23",
+      "section": "Section 5",
+      "claim_summary": "Honest negative results: V18 static 27B prototypes drop blind Math/Logic 35/48 (72.92%) -> 34/48 (70.83%) despite +0.20 pp PY gain; V23 18-hook 3D over-steering yields 0/3 RAW Chromium renders (js_errors=1, hooked=false, mesh_count=0; 10/10-stage JSON-wrapping in Colosseum, truncations and hallucinated APIs).",
+      "source_json": [
+        "<membran-symbiont>/reports/v18/v18_eval_report.json",
+        "<membran-symbiont>/reports/v23/v23_chromium_audit.json",
+        "<membran-symbiont>/state/v23_opus_world_3d_abnahme.json"
+      ],
+      "verified_keys": [
+        "v18:arms.ARM_0_4B_COMMIT_ONLY.total_score.pct=72.92",
+        "v18:arms.ARM_1_4B_COMMIT_PLUS_27B_MID.total_score.pct=70.83",
+        "v23_abnahme:selftest_metrics.hook_compat_n_checked=18",
+        "v23_audit:summary.raw_zero_error_and_hooked=0"
+      ]
+    },
+    {
+      "claim_id": "SEC3_6_V24_PENDING_GPU_EVAL",
+      "section": "Section 3.6 & Section 6",
+      "claim_summary": "V24 MixtureOfSubspacesDarkAtlas + Sequential Layer Coupling marked [IN PROGRESS / PENDING GPU EVAL]; CPU selftest verified: 4-region nonlinear proof test_r2=0.87607 vs Global-64 0.36183 (+0.51424), 2-layer sequential H3'/H4 residual L2 error reduction 83.69% (32.10->5.24, cos_gain=+0.83575), P_null leak 1.926e-6, logit_diff_max=0.0.",
+      "source_json": "<membran-symbiont>/state/v24_darkspace_atlas_abnahme.json",
+      "verified_keys": [
+        "status=CPU_SELFTEST_PASS",
+        "selftest_metrics.nonlinear_4region_proof.darkspace_atlas.test_r2=0.87607",
+        "selftest_metrics.nonlinear_4region_proof.global_rank64.test_r2=0.36183",
+        "selftest_metrics.sequential_2layer_h3h4.rel_err_reduction=0.83687",
+        "selftest_metrics.max_nullspace_leak_l2=1.926e-06",
+        "selftest_metrics.logit_diff_max=0.0"
+      ]
+    },
+    {
+      "claim_id": "T13_TRACK_R1_REV17_V51C_RAMP",
+      "track": "R1_SINGLE_PASS",
+      "section": "Section 4.13 (T13) & Table 13 (tab:t13_rev17_rev18)",
+      "claim_summary": "Track R1 Rev 1.7 (V51c_ramp, 13/13 exit gates, 0 donors, 0.000 pp PY harm at 69.189%, 12/12 NULL_MC): REV17_HOLDOUT_36 A0_BASE=0.00% (0/36), A2_LINEARKV32_V51B=30.56% (11/36, 7 strict ref), A3_LINEARKV32_V51C_ORTHO=25.00% (9/36, 2 strict ref), A3b_LINEARKV32_V51C_RAMP=44.44% (16/36, 0 ref, 36/36 route, 8:1 vs A3 p=0.039062, 6:1 vs A4_ORACLE 30.56% p=0.125); unseen MATH-500[200:296] M_BASE=22.92% -> M_V51B=56.25%, M_V51C_ORTHO=57.29%, M_V51C_RAMP=55.21% (33:2 vs Base, 0 ref); MBPP-64 89.06%/87.50%.",
+      "source_json": "<membran-symbiont>/reports/rev17/rev17_v51c_report.json",
+      "verified_keys": [
+        "exit_gate_checks.r1_ast_zero_violations=true",
+        "exit_gate_checks.all_5_procs_sha256_identical=true",
+        "exit_gate_checks.v51c_refusal_ortho_cos_lt_1e6_and_pnull_lt_1e5=true",
+        "primary_rev17_holdout_n36.summary.A0_BASE.pass_at_1_pct=0.0",
+        "primary_rev17_holdout_n36.summary.A2_LINEARKV32_V51B.pass_at_1_pct=30.56",
+        "primary_rev17_holdout_n36.summary.A2_LINEARKV32_V51B.strict_refusal_traces=7",
+        "primary_rev17_holdout_n36.summary.A3_LINEARKV32_V51C_ORTHO.pass_at_1_pct=25.0",
+        "primary_rev17_holdout_n36.summary.A3b_LINEARKV32_V51C_RAMP.pass_at_1_pct=44.44",
+        "primary_rev17_holdout_n36.summary.A3b_LINEARKV32_V51C_RAMP.passed=16",
+        "primary_rev17_holdout_n36.summary.A3b_LINEARKV32_V51C_RAMP.strict_refusal_traces=0",
+        "primary_rev17_holdout_n36.summary.A3b_LINEARKV32_V51C_RAMP.route_correct=36",
+        "primary_rev17_holdout_n36.paired_mcnemar.A3b_vs_A3_RAMP_PURE.mcnemar_p_exact=0.039062",
+        "primary_rev17_holdout_n36.summary.A4_ORACLE_V51C_ORTHO.pass_at_1_pct=30.56",
+        "unseen_math500_200_296_n96.summary.M_BASE.acc_pct=22.92",
+        "unseen_math500_200_296_n96.summary.M_V51C_RAMP.acc_pct=55.21",
+        "offdomain_zero_harm.harm_gate_all_arms.A3b_LINEARKV32_V51C_RAMP.py_harm_pp=0.0",
+        "offdomain_zero_harm.harm_gate_all_arms.A3b_LINEARKV32_V51C_RAMP.py_acc_pct=69.189"
+      ]
+    },
+    {
+      "claim_id": "T13_TRACK_R1_REV18_HYPIC_V50_N5000",
+      "track": "R1_SINGLE_PASS",
+      "section": "Section 4.13 (T13) & Table 13 (tab:t13_rev17_rev18)",
+      "claim_summary": "Track R1 Rev 1.8 (HYPIC & V50 L30 N=5,000, 12/12 exit gates, 0 donors, 0.000 pp PY harm at 69.189%, 12/12 NULL_MC): V50 L30 non_eval_midpoint (N=5,000, N/d_null=2.0559, 0.841s imprint) achieves 100.0%/100.0% canonical/rephrase recall, 0 off-domain tail FPs, 0.9398 ms unlearning of 1,000/5,000 at 0.0 drift (4000/4000 remaining, 0/1000 residual); SINGLE_API_24 M3_HYPIC_FULL_STACK=70.83% (17/24, 24/24 route, 0.51298 ms unlearn, 0.0 4-tensor drift, 12/12 exact token matches); honest 1-pass dual-HYPIC boundary on CROSS_API_24: M3=4.17% (1/24, 15 AttrErr) vs M4_ORACLE=8.33% (2/24, 2 AttrErr) despite 2.22e-16 HYPIC algebra error and 0.968074 dual prefill cosine.",
+      "source_json": "<membran-symbiont>/reports/rev18/rev18_hypic_report.json",
+      "verified_keys": [
+        "r1_integrity.all_5_processes_sha256_identical=true",
+        "r1_integrity.hypic_algebra_unit_test.conventions_verified.left.err_2seg_hypic=2.22e-16",
+        "r1_integrity.parity_checks.dual_hypic_vs_full_prefill.cosine_sim=0.968074",
+        "r1_integrity.parity_checks.off_domain_rho0_bit_diff=0.0",
+        "v50_l30_n5000_non_eval_midpoint.imprint_stats.imprint_sec=0.841",
+        "v50_l30_n5000_non_eval_midpoint.off_domain_tail_gate_fp_total=0",
+        "v50_l30_n5000_non_eval_midpoint.results.load_ratio_N_over_d_null=2.0559",
+        "v50_l30_n5000_non_eval_midpoint.results.unlearning_1000_of_5000.total_unlearn_ms=0.9398",
+        "v50_l30_n5000_non_eval_midpoint.results.unlearning_1000_of_5000.remaining_4000_recall_pct=100.0",
+        "v50_l30_n5000_non_eval_midpoint.results.unlearning_1000_of_5000.unlearned_1000_residual_hits=0",
+        "single_api_n24_and_multi_cassette_unlearning.single_api_m3_summary.pass_at_1_pct=70.83",
+        "single_api_n24_and_multi_cassette_unlearning.multi_cassette_unlearning_audit.unlearn_ms=0.51298",
+        "single_api_n24_and_multi_cassette_unlearning.multi_cassette_unlearning_audit.remaining_api_exact_token_matches=12",
+        "cross_api_n24.summary.M3_HYPIC_FULL_STACK.pass_at_1_pct=4.17",
+        "cross_api_n24.summary.M4_ORACLE_2API_IN_CONTEXT.pass_at_1_pct=8.33",
+        "offdomain_zero_harm.harm_gate_all_arms.M3_HYPIC_FULL_STACK.py_harm_pp=0.0"
+      ]
+    },
+    {
+      "claim_id": "T14_TRACK_R2_REV19_K4_SCALING",
+      "track": "R2_EBENE3_MULTI_SAMPLE_NOT_R1_SINGLE_PASS",
+      "section": "Section 5.1 (T14) & Table 14 (tab:t14_rev19)",
+      "claim_summary": "Strictly separated Track R2 / Ebene 3 Rev 1.9 (canonical 13:55 UTC audited A100-40GB + L4 split, k=4 verifier-free scaling, 11/11 exit gates, 1,200 traces, 0.000 pp PY harm at 69.189%, 12/12 NULL_MC, SHA-256 7ad0e7a7...): MATH-500[200:296] (L4 math_tpb=8) M0 Pass@1=21.88%/E3_MAJ=25.00% vs M1 Pass@1=57.29% (55/96) -> E3_A_DEGS=61.46% (59/96, p=0.34375) -> E3_MAJ_VOTE4=68.75% (66/96, 11W/0L p=0.000977, 98.5% of UB@4=69.79% [67/96], 0/384 ref); REV17_HOLDOUT_36 (A100-40GB api_tpb=6) B0=0.00%, B1 (36/36 route, 83,672 kv_inject_calls, 13/144 ref) Pass@1=52.78% (19/36) -> E3_A_DEGS=30.56% (11/36, -22.22 pp, 2W/10L p=0.038574, honest DEGS falsification), E3_B1_SYNTAX_DEGS=33.33% (12/36, 2W/9L p=0.06543), UB@4=61.11% (22/36); B2_ORACLE Pass@1=47.22% (17/36) -> E3_A_DEGS=50.00% (18/36, 3W/2L p=1.0), UB@4=66.67% (24/36), 10/144 ref.",
+      "source_json": "<membran-symbiont>/reports/rev19/rev19_track_r2_ebene3_report.json",
+      "verified_keys": [
+        "track=R2_EBENE3_MULTI_SAMPLE_NOT_R1_SINGLE_PASS",
+        "integrity.all_5_processes_sha256_identical=true",
+        "integrity.host_sha256.combined_sha256=7ad0e7a79602e8e5f7961f8fb2859ed0041f63096a48b2fcc8d5c8759b719416",
+        "benchmark2_math500_200_296_n96_k4.summary.M0_BASE_4B_K4.selectors.PASS_AT_1_S0.acc_pct=21.88",
+        "benchmark2_math500_200_296_n96_k4.summary.M1_MEMBRAN_32L_K4.selectors.PASS_AT_1_S0.acc_pct=57.29",
+        "benchmark2_math500_200_296_n96_k4.summary.M1_MEMBRAN_32L_K4.selectors.E3_A_DEGS_SELECT4.acc_pct=61.46",
+        "benchmark2_math500_200_296_n96_k4.summary.M1_MEMBRAN_32L_K4.selectors.E3_MAJ_VOTE4.acc_pct=68.75",
+        "benchmark2_math500_200_296_n96_k4.summary.M1_MEMBRAN_32L_K4.selectors.THEORETICAL_UPPER_BOUND_ORACLE_PASS_AT_4.acc_pct=69.79",
+        "benchmark2_math500_200_296_n96_k4.paired_mcnemar_within_arm.M1_MEMBRAN_32L_K4.E3_MAJ_VOTE_vs_Pass1.mcnemar_p_exact=0.000977",
+        "benchmark1_api_holdout_n36_k4.summary.B1_MEMBRAN_32L_K4.selectors.PASS_AT_1_S0.acc_pct=52.78",
+        "benchmark1_api_holdout_n36_k4.summary.B1_MEMBRAN_32L_K4.selectors.E3_A_DEGS_SELECT4.acc_pct=30.56",
+        "benchmark1_api_holdout_n36_k4.summary.B1_MEMBRAN_32L_K4.selectors.E3_B1_SYNTAX_DEGS_SELECT4.acc_pct=33.33",
+        "benchmark1_api_holdout_n36_k4.summary.B1_MEMBRAN_32L_K4.selectors.THEORETICAL_UPPER_BOUND_ORACLE_PASS_AT_4.acc_pct=61.11",
+        "benchmark1_api_holdout_n36_k4.summary.B1_MEMBRAN_32L_K4.strict_refusal_samples=13",
+        "benchmark1_api_holdout_n36_k4.summary.B1_MEMBRAN_32L_K4.activation_metrics.kv_inject_calls=83672",
+        "benchmark1_api_holdout_n36_k4.paired_mcnemar_within_arm.B1_MEMBRAN_32L_K4.E3_A_DEGS_vs_Pass1.mcnemar_p_exact=0.038574",
+        "benchmark1_api_holdout_n36_k4.paired_mcnemar_within_arm.B1_MEMBRAN_32L_K4.E3_B1_SYNTAX_DEGS_vs_Pass1.mcnemar_p_exact=0.06543",
+        "benchmark1_api_holdout_n36_k4.summary.B2_ORACLE_IN_CONTEXT_K4.selectors.PASS_AT_1_S0.acc_pct=47.22",
+        "benchmark1_api_holdout_n36_k4.summary.B2_ORACLE_IN_CONTEXT_K4.selectors.E3_A_DEGS_SELECT4.acc_pct=50.0",
+        "benchmark1_api_holdout_n36_k4.summary.B2_ORACLE_IN_CONTEXT_K4.strict_refusal_samples=10"
+      ]
+    },
+    {
+      "claim_id": "T15_TRACK_R2_REV20_2STEP_SWAP",
+      "track": "R2_EBENE3_2STEP_CASSETTE_SWAP_NOT_R1_SINGLE_PASS",
+      "section": "Section 5.2 (T15) & Table 15 (tab:t15_rev20)",
+      "claim_summary": "Strictly separated Track R2 / Ebene 3 Rev 2.0 (2-step single-API cassette-swap loop, 15/15 exit gates, 210 traces, A100-40GB uniform api_bs=6, 0.000 pp PY harm at 69.336%, 12/12 NULL_MC, SHA-256 7ad0e7a7...): POOLED_42 (CROSS_API_24 + CROSS_MO_18, 42/42 route) S0=0.00% (14 AttrErr), S1_1PASS_HYPIC=2.38% (1/42, 31 AttrErr, 3 ref), S2_MEMBRAN_2STEP_SWAP=2.38% (1/42, 5 AttrErr, -83.9% 28:2 p=1e-6, 0/42 ref, live swap 0.02755 ms / max 0.03088 ms, 20-swap bench 0.00477 ms at 0.0 drift), S3_ORACLE_1PASS=14.29% (6/42, 2 AttrErr), S4_ORACLE_2STEP=4.76% (2/42, 4 AttrErr, 5 ref); A100 bf16 single-cassette prefill parity >0.998 (obsidian_cache 0.998762, exact 0.0 tie on pulse_relay ties=2) and strict decode step-1 parity >0.999 (0.999674-0.999846).",
+      "source_json": "<membran-symbiont>/reports/rev20/rev20_track_r2_2step_swap_report.json",
+      "verified_keys": [
+        "track=R2_EBENE3_2STEP_CASSETTE_SWAP_NOT_R1_SINGLE_PASS",
+        "integrity_and_audits.all_5_processes_sha256_identical=true",
+        "integrity_and_audits.host_sha256.combined_sha256=7ad0e7a79602e8e5f7961f8fb2859ed0041f63096a48b2fcc8d5c8759b719416",
+        "integrity_and_audits.parity_and_swap.all_4api_prefill_cos_gt_0998_decode_gt_0999_top1_true=true",
+        "integrity_and_audits.parity_and_swap.all_4api_strict_prefill_cos_gt_0999=false",
+        "integrity_and_audits.parity_and_swap.swap_benchmark_20_swaps.mean_swap_ms=0.00477",
+        "integrity_and_audits.parity_and_swap.swap_benchmark_20_swaps.zero_tensor_drift_ok=true",
+        "pooled_n42.summary.S0_BASE_2STEP.pass_at_1_pct=0.0",
+        "pooled_n42.summary.S1_1PASS_HYPIC.pass_at_1_pct=2.38",
+        "pooled_n42.summary.S1_1PASS_HYPIC.attribute_error_count=31",
+        "pooled_n42.summary.S2_MEMBRAN_2STEP_SWAP.pass_at_1_pct=2.38",
+        "pooled_n42.summary.S2_MEMBRAN_2STEP_SWAP.attribute_error_count=5",
+        "pooled_n42.summary.S2_MEMBRAN_2STEP_SWAP.refusal_count=0",
+        "pooled_n42.summary.S2_MEMBRAN_2STEP_SWAP.mean_swap_ms=0.02755",
+        "pooled_n42.summary.S3_ORACLE_1PASS.pass_at_1_pct=14.29",
+        "pooled_n42.summary.S4_ORACLE_2STEP_IN_CONTEXT.pass_at_1_pct=4.76",
+        "pooled_n42.paired_mcnemar.S2_vs_S1_attr_error_reduction.mcnemar_p_exact=1e-06",
+        "harm_gate_all_arms.S2_MEMBRAN_2STEP_SWAP.py_harm_pp=0.0",
+        "harm_gate_all_arms.S2_MEMBRAN_2STEP_SWAP.py_acc_pct=69.336"
+      ]
+    },
+    {
+      "claim_id": "T16_TRACK_R2_REV24_REV28_SINGLE_API_AND_MATH",
+      "track": "R2_EBENE3_NATIVE_B8_AND_3LOOP_NOT_R1_SINGLE_PASS",
+      "section": "Section 5.3 (T16) & Table 16 (tab:t16_rev24_28)",
+      "claim_summary": "Native B=8 C++ engine (530-590 tok/s, scripts/rev26_batch_b8.patch): MATH-500[200:296] 6K pp=1.5 1-Pass V51c 76.04% (73/96) vs Base 50.00% (48/96, +26.04 pp, 27W/2L p=2e-6, -45.9% tok); Rev 2.4 Maj@16-UnitCluster 90.62% (87/96, UB@16 92.71%); Rev 2.8 v3 3-loop code-blind cracker (0 API prompt tokens, 0 eval-test leakage): REV17_HOLDOUT_36 77.78% (28/36 vs Oracle 47.22%, UB 80.56%, 96.55% SelEff), Unseen Stage E Single-24 83.33% (20/24 vs Oracle 50.0%, UB 91.67%).",
+      "source_json": [
+        "<membran-symbiont>/reports/rev24/rev24_math_deepconf16_report.json",
+        "<membran-symbiont>/reports/rev28/rev28_math500_pp15_6k_report.json",
+        "<membran-symbiont>/reports/rev28/rev28_v3_rev17_report.json",
+        "<membran-symbiont>/reports/rev28/rev28_v3_stagee_single_report.json"
+      ],
+      "verified_keys": [
+        "rev24:arms.REV24_DEEPCONF16.scores.maj_at_16_unit_cluster.pct=90.62",
+        "rev28_math:arms.V51C_PP15_6K.pass_at_1_pct=76.04",
+        "rev28_math:arms.BASE_PP15_6K.pass_at_1_pct=50.0",
+        "rev28_math:paired_v51c_vs_base.mcnemar_p_exact=2e-06",
+        "rev28_rev17:arms.REV28_THREE_LOOP_FINAL.pass_at_1_pct=77.78",
+        "rev28_rev17:arms.REV28_UB_ALL_ROUNDS.pass_at_1_pct=80.56",
+        "rev28_stagee:arms.REV28_THREE_LOOP_FINAL.pass_at_1_pct=83.33",
+        "rev28_stagee:arms.REV28_UB_ALL_ROUNDS.pass_at_1_pct=91.67"
+      ]
+    },
+    {
+      "claim_id": "T17_TRACK_R2_REV32_REV34_MULTILIB_K2_K4_K6",
+      "track": "R2_EBENE3_ISOLATED_PYI_AND_SSTAR_TOURNAMENT",
+      "section": "Section 5.4 (T17) & Table 17 (tab:t17_rev32_34)",
+      "claim_summary": "O(K) isolated .pyi contract factoring (Rev 3.2) + S* distinguishing inputs & k=5 code-blind majority hand-trace tournament (Rev 3.4), 0 bleed, 0 API prompt tokens: CROSS_API_24 v3 FINAL=37.50% (9/24=2.25x Oracle), v4 UB=54.17% (13/24=3.25x Oracle, Rev 3.4 FINAL 7/24); Unseen Stage E Cross-18 Rev 3.4 FINAL=50.00% (9/18=4.5x Oracle 2/18, 90.0% SelEff from UB 10/18 -> Combined Unseen Stage E n=42 = 29/42 = 69.05%, +35.72 pp over Oracle 14/42); multi4_stress (K=4 & K=6) UB=83.33% (5/6, 4/4 on K=4 + M6_02 solving all 6 private APIs simultaneously, FINAL=2/6).",
+      "source_json": [
+        "<membran-symbiont>/reports/rev32/rev32_v3_cross24_report.json",
+        "<membran-symbiont>/reports/rev32/rev32_v4_cross24_report.json",
+        "<membran-symbiont>/reports/rev32/rev32_v4_multi4_eval_summary.json",
+        "<membran-symbiont>/reports/rev34/rev34_all_suites_summary.json"
+      ],
+      "verified_keys": [
+        "rev32_v3:arms.REV32_FINAL.pass_at_1_pct=37.5",
+        "rev32_v4:arms.REV32_UB_ALL_ROUNDS.pass_at_1_pct=54.17",
+        "rev32_m4:ub_all=5",
+        "rev34:v3_stagee_cross18.pass_at_1_pct=50.0",
+        "rev34:v3_stagee_cross18.selection_efficiency_pct=90.0",
+        "rev34:v4_cross24.passed=7",
+        "rev34:v4_multi4_k4_k6.passed=2"
+      ]
+    },
+    {
+      "claim_id": "T18_TRACK_R2_REV33_REV36_12DOMAIN_ROUTER_AND_ADAPTIVE",
+      "track": "R2_EBENE3_12DOMAIN_SIDECHAIN_BANK_AND_ADAPTIVE_LOOP",
+      "section": "Section 5.5 (T18) & Table 18 (tab:t18_rev33_36)",
+      "claim_summary": "12-domain filled sidechain bank (0% eval overlap, 0 sidechain prompt tokens): Rev 3.6 zero-training 12-domain router achieves 52/52 (100.0%) across all 12 cassettes; adaptive 5-round strictly blind Node.js Box3 verification lifts Three.js r170 Spatial Stress-12 from Base 0/12 (0%) -> Rev 3.3 6/12 (50.0%) -> Rev 3.6 8/12 (66.67%, 100% UB, 12/12 zero JS errors, 12/12 zero sunk); adaptive 5-round line-numbered g++ -std=c++20 -O2 -Wall -Wextra -c verification lifts C++20 Creative-20 from Base 2/20 (10%) -> Rev 3.3 5/20 (25%) -> Rev 3.6 13/20 (65.0%=6.5x Base, 5/20 zero-warning).",
+      "source_json": [
+        "<membran-symbiont>/data/cassettes/cassettes_12domains_audit.json",
+        "<membran-symbiont>/reports/rev33/rev33_sidechain_benchmark_report.json",
+        "<membran-symbiont>/reports/rev33/rev33_cpp20_v2_report.json",
+        "<membran-symbiont>/reports/rev36/rev36_adaptive_router_report.json"
+      ],
+      "verified_keys": [
+        "rev36:router_12domain_accuracy=52/52 (100.0%)",
+        "rev36:threejs_spatial.final_pass=8/12 (66.67%)",
+        "rev36:threejs_spatial.ub_pass=8/12",
+        "rev36:cpp20_creative.compile_pass=13/20 (65.0%)",
+        "rev36:cpp20_creative.zero_warning_pass=5"
+      ]
+    },
+    {
+      "claim_id": "T19_TRACK_R2_REV33_REV35_AIME2025_HONEST_BOUNDARY",
+      "track": "R2_EBENE3_STATEFUL_STAGE_CHECKPOINTING",
+      "section": "Section 5.6 (T19) & Table 19 (tab:t19_rev35_aime25)",
+      "claim_summary": "AIME 2025 (n=30, unsaturated olympiad math): 6K Base 1/30 -> Linear 16K Base 10/30 (33.33%), V51c 9/30 (Maj@4 9/30, UB@4 11/30=36.67%, 32.5% closed); Rev 3.5 Stateful Stage Checkpointing (4x5120 tok + 512-tok head+tail compressor + hard GDN/FA reset) lifts Stage-1-only 5x (2/30 -> 10/30 UB@4, Maj@4 8/30, 8/8=100% strict boxed precision) and uniquely solves AIME25_27 (Union-UB 12/30=40.0%), while honestly remaining slightly below uninterrupted linear 16K due to lossy 5K compression and 8/8 boundary truncations at token 5120.",
+      "source_json": [
+        "<membran-symbiont>/reports/rev33/rev33_aime2025_16k_report.json",
+        "<membran-symbiont>/reports/rev35/rev35_aime25_checkpoint_report.json"
+      ],
+      "verified_keys": [
+        "rev33_aime16k:BASE_16K_1PASS=10/30 (33.33%)",
+        "rev33_aime16k:V51C_16K_UBK=11/30 (36.67%)",
+        "rev35:STAGE1_ONLY_UBK=2/30 (6.67%)",
+        "rev35:CKPT_MAJK=8/30 (26.67%)",
+        "rev35:CKPT_UBK=10/30 (33.33%)"
+      ]
+    },
+    {
+      "claim_id": "SEC6_HONEST_NEGATIVES_REV29_31_SINGLE_PASS_MERGING",
+      "section": "Section 6 (Negative #12)",
+      "claim_summary": "Honest falsification of 4 single-pass multi-cassette merging schemes on hybrid GDN+FA Qwen3.5-4B (CROSS_API_24): FA-Concat 75% bleed, Rev 2.9 v1-v3 prefix switching (150-300 flips shredding KV_W, max 1/6), Rev 3.0 Path-4D mid-layer residual bridge (off-manifold BPE corruption stratos_vaul/pulse_reley, 0/6), Rev 3.1 Star-Attention+APE (50/50 LSE weights + empty GDN states, 0/6).",
+      "source_json": [
+        "<membran-symbiont>/reports/rev29_31_falsifications/rev29_v3_smoke6_ab_report.json",
+        "<membran-symbiont>/reports/rev29_31_falsifications/rev30_smoke6_ab_report.json",
+        "<membran-symbiont>/state/membran_rev31_star_ape_abnahme.json"
+      ],
+      "verified_keys": [
+        "rev30:arms.P4D_BRIDGE_PLUS_ADACAD_L15_27.passed=0",
+        "rev30:arms.P4D_DEEP_L11_27_PLUS_ADACAD.passed=0"
+      ]
+    },
+    {
+      "claim_id": "T20_TRACK_R2_REV38_312_AIME2025",
+      "track": "R2_EBENE3_V51D_PYTHON_TIR_AND_SIDECHAIN",
+      "section": "Section 5.7 (T20) & Table 20 (tab:t20_rev38_312_aime25)",
+      "claim_summary": "AIME 2025 (n=30) breakthrough progression on 100% frozen Qwen/Qwen3.5-4B (0 weight edits, 0 sidechain prompt tokens, 0% overlap): Rev 3.8 early TIR 10/30 DeepConf/UB@4 (11,128.6 tok); Rev 3.9A zero-tool V51d (2.6x/3072) lifts Maj@4/DeepConf from 9/30 (V51c) to 15/30 (50.0%, +20.0 pp, k=4 14/14=100% strict boxed precision, UB@4 16/30=53.33%; 1-Pass 10/30 with 9/9=100% strict boxed, 14,396.2 tok); Rev 3.10 v4 (V51d-v2 + Python-TIR + 512-tok harvest) reaches 19/30 (63.33%) DeepConf, 18/30 (60.0%) Maj@4, 21/30 (70.0%) UB@4, 15/30 (50.0%) 1-Pass (111/120 boxed, 94/111 py_ok, 12,292.1 tok); Rev 3.12 (+ 8.2 KB 3-layer olympiad_python_tactics v2 sidechain) holds 19/30 DeepConf (0 degeneration), reaches 22/30 (73.33%) UB@4 (4 new UB=0 solves AIME25_11/12/14/29) at -41.3% tokens (7,215.2 tok, 126/195 py_ok); Hybrid Union k=8 (Rev 3.10 v4 + Rev 3.12) achieves 25/30 (83.33%) UB@8 (Maj@8 unweighted 19/30).",
+      "source_json": [
+        "<membran-symbiont>/reports/rev38/rev38_tir_aime25_report.json",
+        "<membran-symbiont>/reports/rev39/rev39_v51d_aime25_report.json",
+        "<membran-symbiont>/reports/rev310/rev310_v51d_tir_aime25_report.json",
+        "<membran-symbiont>/reports/rev312/rev312_aime25_olympiad_v2_report.json"
+      ],
+      "verified_keys": [
+        "rev38:TIR_DEEPCONF_TOP50=10/30 (33.33%)",
+        "rev39:V51D_16K_MAJK=15/30 (50.0%)",
+        "rev39:V51D_16K_DEEPCONF_TOP50=15/30 (50.0%)",
+        "rev39:V51D_16K_UBK=16/30 (53.33%)",
+        "rev39:STRICT_BOXED_PRECISION=14/14",
+        "rev310:V51D_TIR_1PASS=15/30 (50.0%)",
+        "rev310:V51D_TIR_DEEPCONF_TOP50=19/30 (63.33%)",
+        "rev310:V51D_TIR_UBK=21/30 (70.0%)",
+        "rev312:SC_V51D_TIR_DEEPCONF_TOP50=19/30 (63.33%)",
+        "rev312:SC_V51D_TIR_UBK=22/30 (73.33%)",
+        "rev312:mean_total_tokens=7215.2"
+      ]
+    },
+    {
+      "claim_id": "T21_TRACK_R2_REV311_314_14DOMAIN_BANK_AND_BLIND_LCB2025",
+      "track": "R2_EBENE3_14DOMAIN_BANK_ROUTER_AND_BLIND_LIVECODEBENCH_2025",
+      "section": "Section 5.8 (T21) & Table 21 (tab:t21_rev311_314_lcb)",
+      "claim_summary": "14-domain sidechain bank (cassettes_14domains_v3.json, 0% overlap, 0 prompt tokens): Zero-training router 56/56 (100.0%) across 13D (Rev 3.13) and 59/60 (98.33%, 18.14s, 4/4 on both new domains, single miss RT_3JS_09) across 14D (Rev 3.14C); C++20 Creative-20 Rev 3.11 cpp20_core v2 cracks 4/5 (80.0%) hard-core fails and achieves 13/20 (65.0%, R0=4/20, 5/20 0-warn, Union Rev 3.6+Rev 3.11 = 17/20 = 85.0%), while Rev 3.13 cert (line-number-strip fix) holds 13/20 (65.0%, R0=2/20, 6/20 0-warn, Union Rev 3.6+Rev 3.13 = 15/20); Rev 3.2 v6 CROSS_API_24 clean sanitizer 6/24 FINAL (0 bleed, UB 8/24); Strictly blind LiveCodeBench 2025 (2025-02-22..2025-04-06, competitive_coding_python): Smoke-4 v3 gate 3/4 (75.0%) vs Base 1/4 (25.0%); Full-30 (15 med + 8 easy + 7 hard, A100 -c 98304 --n-ctx-per-seq 12288): BASE_1PASS 14/30 (46.67%) -> UNIFIED_1PASS 16/30 (53.33%, -30.7% tok, 81.7% vs 43.3% closed) -> UNIFIED_SELF_VERIFY_FINAL 20/30 (66.67%, +20.0 pp, 7W/1L, p=0.0703, 95.2% UB-capture @ UB 21/30 = 70.0%); Easy 8/8 vs 8/8; Medium 12/15 (80.0%, +46.7 pp, 7W/0L, p=0.0156, UB 13/15) vs Base 5/15 (33.3%); Hard 0/7 vs Base 1/7 (abc400_e).",
+      "source_json": [
+        "<membran-symbiont>/data/cassettes/cassettes_14domains_v3.json",
+        "<membran-symbiont>/reports/rev311/rev311_cpp20_v2_failed5_report.json",
+        "<membran-symbiont>/reports/rev311/rev311_cpp20_v2_full20_report.json",
+        "<membran-symbiont>/reports/rev311/rev32_v6_cross24_report.json",
+        "<membran-symbiont>/reports/rev313/rev313_cert_report.json",
+        "<membran-symbiont>/reports/rev314/rev314_router14_report.json",
+        "<membran-symbiont>/reports/rev314/rev314_lcb_smoke4_v3_report.json",
+        "<membran-symbiont>/reports/rev314/rev314_lcb_full30_report.json"
+      ],
+      "verified_keys": [
+        "rev313:router_13domain=56/56 (100.0%)",
+        "rev313:cpp20_v2_fixed.compile_pass=13/20 (65.0%)",
+        "rev313:cpp20_v2_fixed.zero_warning_pass=6",
+        "rev311_f5:compile_pass=4/5 (80.0%)",
+        "rev314_rt14:hits=59",
+        "rev314_rt14:n_queries=60",
+        "rev314_rt14:accuracy_pct=98.33",
+        "rev314_smoke4:UNIFIED_SELF_VERIFY_FINAL=3/4 (75.0%)",
+        "rev314_full30:BASE_1PASS=14/30 (46.67%)",
+        "rev314_full30:UNIFIED_1PASS=16/30 (53.33%)",
+        "rev314_full30:UNIFIED_SELF_VERIFY_FINAL=20/30 (66.67%)",
+        "rev314_full30:UNIFIED_UB=21/30 (70.0%)"
+      ]
+    },
+    {
+      "claim_id": "SEC6_HONEST_NEGATIVES_REV313_314_V51D_REGIME_AND_LCB_HARD",
+      "section": "Section 6 (Negative #14)",
+      "claim_summary": "Honest V51d escalation regime & cross-GPU boundary: aggressive V51d-v2 (4.5x/2048) + verbose prompt regressed MATH-500[200:296] to 57/96 (59.38%, 4,304.5 tok) vs Rev 2.8 V51c (73/96 = 76.04%); universal V51d (2.6x/3072) shows 0 degeneration vs matched V51c on identical A100 hardware (Batch-1 --limit 8: V51d 4/8 [6/8 closed] vs V51c 4/8 [5/8 closed]), while full A100 MATH-500 ran longer than Blackwell (63/96 = 65.62%, 69/96 closed @ 87.0% closed acc, 4,336.5 tok); LiveCodeBench 2025 hard tasks stayed at 0/7 vs Base 1/7 (abc400_e off-by-1 sieve bound).",
+      "source_json": [
+        "<membran-symbiont>/reports/rev313/rev313_cert_report.json",
+        "<membran-symbiont>/reports/rev314/rev314_math500_a100_v51d_report.json",
+        "<membran-symbiont>/reports/rev314/rev314_math500_b1_v51c_from_pt_report.json",
+        "<membran-symbiont>/reports/rev314/rev314_math500_b1_v51d_from_pt_report.json",
+        "<membran-symbiont>/reports/rev314/rev314_lcb_full30_report.json"
+      ],
+      "verified_keys": [
+        "rev313:math500_v51d_v2_1pass_6k.passed=57/96 (59.38%)",
+        "rev314_a100:V51D_UNIVERSAL_6K.passed=63",
+        "rev314_a100:V51D_UNIVERSAL_6K.think_closed=69/96",
+        "rev314_b1_v51c:V51D_UNIVERSAL_6K.passed=4",
+        "rev314_b1_v51d:V51D_UNIVERSAL_6K.passed=4",
+        "rev314_b1_v51d:V51D_UNIVERSAL_6K.think_closed=6/8"
+      ]
+    },
+    {
+      "claim_id": "T22_TRACK_R2_REV315_QWEN4B_ZERO_TUNING_FRONTIER",
+      "track": "R2_EBENE3_MULTI_SAMPLE_NOT_R1_SINGLE_PASS",
+      "section": "Section 5.9 (T22) & Table 22 (tab:t22_rev315_frontier)",
+      "claim_summary": "Rev 3.15 zero-tuning frontier on 100% frozen Qwen/Qwen3.5-4B (0 weight edits, 0 sidechain prompt tokens, 0% eval overlap, Zero-Bleed v5.1): AIME 2024 Full-30 Base 3/30 (10.0%) -> U1 15/30 (50.0%) -> Maj@4/DeepConf 20/30 (66.67%), UB@4 24/30 (80.0%), -42.7% tokens, universal zero-GPU selector replay 23/30 (76.67%, 3:0, 95.83% cap) + AIME 2025 20/30 (66.67%) = 43/60 (71.67%); LCB 2025 [30:60] Base 9/30 -> U1 13/30 -> Final/UB 17/30 (56.67%, 8:0 p=0.00781, Hard 3/8 vs 0/8), fair float-tolerance (1e-6) combined n=60 38/60 (63.33%) vs Base 24/60 (40.0%, 15:1 p=5.19e-4; exact 37/60 vs 23/60); 15D Router 59/64 (92.19%, 19.5s); GPQA Diamond Full-198 Base 17/198 (8.59%, 12/198=6.1% closed @ 6144 tok) -> U1 137/198 (69.19%) -> DeepConf 145/198 (73.23%, 129:1 p=1.93e-37) -> Maj@4 149/198 (75.25%, 134:2 p=2.14e-37; clean replay 152/198=76.77%; Physics+Astro 95/105=90.5%, UB 97.1%) -> UB@4 175/198 (88.38%, 158:0), -32.8% tokens, 420/441 (95.2%) Python OK, PASS_CLEAN 0/1,627 true bleed.",
+      "source_json": [
+        "<membran-symbiont>/reports/rev315/rev315_aime24_report.json",
+        "<membran-symbiont>/reports/rev315/rev315_aime24_selector_replay_report.json",
+        "<membran-symbiont>/reports/rev315/rev315c_lcb_unseen30_report.json",
+        "<membran-symbiont>/reports/rev315/rev315c_lcb_unseen30_float_replay_report.json",
+        "<membran-symbiont>/reports/rev315/rev315d_router15_report.json",
+        "<membran-symbiont>/reports/rev315/rev315b_gpqa_full198_v5_report.json",
+        "<membran-symbiont>/reports/rev315/trace_forensik_gpqa_full198_audit.json"
+      ],
+      "verified_keys": [
+        "rev315_aime24:UNIFIED_MAJK=20/30 (66.67%)",
+        "rev315_aime24:UNIFIED_UBK=24/30 (80.0%)",
+        "rev315_aime24_replay:aime_2024.universal_selector_replay.DEEPCONF_CW=23/30 (76.67%)",
+        "rev315_lcb_replay:colab_anchored_combined_n60.float_tol_1e6_fair_both_arms.UNIFIED_FINAL=38/60 (63.33%)",
+        "rev315_gpqa198:UNIFIED_MAJK=149/198 (75.25%)",
+        "rev315_gpqa198:UNIFIED_UBK=175/198 (88.38%)",
+        "rev315_gpqa198_audit:PASS_CLEAN (0/1627 true bleed, Physics+Astro 95/105)"
+      ]
+    },
+    {
+      "claim_id": "T23_TRACK_R2_REV316_LFM3_1_7B_TRI_HYBRID",
+      "track": "R2_EBENE3_MULTI_SAMPLE_NOT_R1_SINGLE_PASS",
+      "section": "Section 5.10 (T23), Table 23 (tab:t23_rev316_lfm3) & Section 6 (Negative #15)",
+      "claim_summary": "Rev 3.16 cross-architecture port to 100% frozen 1.7B Tri-Hybrid LiquidAI/LFM3-1.7B (arXiv:2612.00514; B=64 Continuous Batching + OpenMP up to 3,480.6 tok/s; 0/3,148 true bleed across all 5 full audits and 0/3,254 incl. LCB v2/v3): pre-</think> P_null calibration (weights_sha256_identical=true, delta_logit </think>=+1.00 vs }=-0.57); AIME 2024 Base 12/30 -> live 23/30 -> commit-parser fix 19/30 1-Pass, 26/30 (86.67%, 14:0 p=1.22e-4, 53/56 boxed); AIME 2025 Base 9/30 -> 17/30 1-Pass (8:0) -> 19/30 (63.33%, 10:0 p=0.00195; tie replay 20/30, UB 22/30) -> Combined AIME 45/60 (75.0%, 24:0 p=1.19e-7; replay 46/60=76.67% 25:0, UB 48/60); LCB 2025 n=60 Base 26/60 -> v1 40/60 (33/60 1-Pass) -> v3 41/60 (68.33%, 15:0 p=6.10e-5, Easy 15/15, Med 22/30, Hard 4/15 vs 0/15); GPQA Diamond Full-198 Base 108/198 (54.55%) -> v2 k=4 125/198 (63.13%) -> v3 Deep-4096 k=4 130/198 (Mean Pass@1 61.49%) -> Hybrid k=8+Pairwise 133/198 (67.17%, 35:10 p=2.47e-4; 1-line gate fix 134/198=67.68% 35:9 p=1.06e-4, +3.80 pp above official 63.37%, UB@8 159/198=80.30%).",
+      "source_json": [
+        "<membran-symbiont>/reports/rev316/lfm3_v51c_calibration_report.json",
+        "<membran-symbiont>/reports/rev316/rev316_continuous_batching_throughput_report.json",
+        "<membran-symbiont>/reports/rev316/rev316_lfm3_aime24_commit_replay_report.json",
+        "<membran-symbiont>/reports/rev316/rev316_lfm3_aime25_report.json",
+        "<membran-symbiont>/reports/rev316/rev316_lfm3_lcb60_report.json",
+        "<membran-symbiont>/reports/rev316/rev316b_lfm3_lcb60_v3_report.json",
+        "<membran-symbiont>/reports/rev316/rev316_lfm3_gpqa_full198_report.json",
+        "<membran-symbiont>/reports/rev316/rev316_lfm3_gpqa_v3_hybrid_report.json",
+        "<membran-symbiont>/reports/rev316/trace_forensik_lfm3_gpqa_v3_audit.json",
+        "<membran-symbiont>/reports/rev316/trace_forensik_lfm3_aime25_audit.json",
+        "<membran-symbiont>/reports/rev316/trace_forensik_lfm3_lcb60_v3_audit.json"
+      ],
+      "verified_keys": [
+        "lfm3_cal:weights_sha256_identical=true",
+        "lfm3_cal:causal_logit_probe_pass=true",
+        "lfm3_tps:verified_peak_measurements_tok_s.gpqa_full198_cont64_peak=3480.6",
+        "lfm3_aime24_replay:UNIFIED_CONF_WEIGHTED=26/30 (86.67%)",
+        "lfm3_aime25:UNIFIED_CONF_WEIGHTED=19/30 (63.33%)",
+        "lfm3_lcb60_v3:UNIFIED_V3_FINAL=41/60 (68.33%)",
+        "lfm3_gpqa_v3:HYBRID_K8_PAIRWISE_VER=133/198 (67.17%)",
+        "lfm3_gpqa_v3:HYBRID_UB8=159/198 (80.3%)"
+      ]
+    },
+    {
+      "claim_id": "T24_TRACK_R2_REV316_LFM3_FRONTIER_CRITIC_AND_18D_ROUTER",
+      "track": "R2_EBENE3_MULTI_SAMPLE_NOT_R1_SINGLE_PASS",
+      "section": "Section 5.11 (T24), Table 24 (tab:t24_rev316_frontier) & Section 6 (Negative #16)",
+      "claim_summary": "Rev 3.16B v4 / D / E v2 / G on 100% frozen LFM3-1.7B (all production arms 100% PASS_CLEAN, Meta-Critic ablation falsified NO_GO): AIME 2025 v2 Hybrid k=8 reaches 22/30 (73.33%, 13:0, p=2.44e-4, UB@8 23/30, 0/365 bleed) -> combined AIME 24+25 48/60 (80.00%, 27:0, p=1.49e-8, UB 49/60, 0/754); LCB 2025 n=60 v4 reaches 43/60 (71.67%, 17:0, p=1.53e-5, Hard 6/15 vs Base 0/15, 0/82); GPQA-198 v3 Replay + v5.2 Bio reaches 136/198 (68.69%, 37:9, p=4.1e-5, Pool UB 173/198 = 87.37%, 0/392); 1:1 Verifier Ablation on 51 contested splits proves declarative domain cassettes outperform procedural Meta-Critic (+20.82 pp closed symmetry 42.22%->63.04%, 4.8x less echo 85.3%->17.6%, POST 1->0/103, -18.3% tokens); strictly separated External 18D Decision Router v2 (1.76M params, host_weights_sha256_identical=true) achieves 35/36 (97.22%) Top-1, 0/8 NONE-FP, 0.9524 Multi-Label F1, 0.0063 ms/query.",
+      "source_json": [
+        "<membran-symbiont>/reports/rev316/rev316g_lfm3_aime25_v2_hybrid8_report.json",
+        "<membran-symbiont>/reports/rev316/trace_forensik_lfm3_aime25_v2_audit.json",
+        "<membran-symbiont>/reports/rev316/rev316b_lfm3_lcb60_v4_report.json",
+        "<membran-symbiont>/reports/rev316/trace_forensik_lfm3_lcb60_v4_audit.json",
+        "<membran-symbiont>/reports/rev316/rev316d_lfm3_gpqa_v52_routed_report.json",
+        "<membran-symbiont>/reports/rev316/trace_forensik_lfm3_gpqa_v52_audit.json",
+        "<membran-symbiont>/reports/rev316/rev316d_lfm3_gpqa_v53_70plus_report.json",
+        "<membran-symbiont>/reports/rev316/trace_forensik_lfm3_gpqa_v53_audit.json",
+        "<membran-symbiont>/reports/rev316/rev316d_lfm3_gpqa_v53_domsym_report.json",
+        "<membran-symbiont>/reports/rev316/trace_forensik_lfm3_gpqa_v53_domsym_audit.json",
+        "<membran-symbiont>/reports/rev316/rev316e_decision_router_18d_v2_report.json"
+      ],
+      "verified_keys": [
+        "aime25_v2:HYBRID_K8=22/30 (73.33%)",
+        "lcb60_v4:FINAL=43/60 (71.67%, Hard 6/15)",
+        "gpqa_v52:COMBINED=136/198 (68.69%)",
+        "gpqa_v53_domsym:closed_sym=63.04% vs critic 42.22%",
+        "router_18d_v2:top1=35/36 (97.22%), none_fp=0/8, multi_f1=0.9524, host_weights_sha256_identical=true"
+      ]
+    },
+    {
+      "claim_id": "T25_TRACK_R2_REV316_RULER_1M_AND_PURE_KV_161K",
+      "track": "R2_EBENE3_LONG_CONTEXT_AND_PURE_KV_OUTPUT",
+      "section": "Section 5.12 (T25), Table 25 (tab:t25_rev316_longctx) & Section 6 (Negative #16)",
+      "claim_summary": "Long-context and long-output breakthroughs on 100% frozen LFM3-1.7B (all PASS_CLEAN): RULER 32K-128K fair 2048-tok single-pass (n=108, 0/2,916 bleed) Base 64.63% -> 71.53% (+6.90 pp, 22:12; 32K 81.81%, 128K 60.56% with 7.0x closure 21/36 vs 3/36); RULER 1M (1,000,045 exact tokens, 93 chunks/1M ~11K tok/chunk, 100% pure-neural, 0 retriever/regex, 0/1,246 bleed) 31.25% v3 (25.0% closed-only), niah_mk3 100% (v2), niah_mq 87.5% (v3), first verified pure-neural 2-hop rescue (RULER_1m_mq_01 -> granite-summit-31 -> 9285325 in c0038 -> 4/4 exact); Pure-KV 128K+ output (Rev 3.16K v2, 0/52 bleed) 161,513 exact tokens (84,750 at Ch16, 6.59x Base 24,521), 32/32 natural EOS & Sec.6, 194/223 (87.00%) strictly unprompted Pure-KV recall (64/64 + 130/159), 0.8771 d4, 1.48% dup8.",
+      "source_json": [
+        "<membran-symbiont>/reports/rev316/rev316h_lfm3_ruler_v2_report.json",
+        "<membran-symbiont>/reports/rev316/trace_forensik_lfm3_ruler_v2_audit.json",
+        "<membran-symbiont>/reports/rev316/rev316j_lfm3_cap_sweep_report.json",
+        "<membran-symbiont>/reports/rev316/rev316j_lfm3_1m_v2_report.json",
+        "<membran-symbiont>/reports/rev316/rev316j_lfm3_1m_v3_report.json",
+        "<membran-symbiont>/reports/rev316/trace_forensik_lfm3_1m_v3_audit.json",
+        "<membran-symbiont>/reports/rev316/rev316k_v2_pure_kv_128k_report.json",
+        "<membran-symbiont>/reports/rev316/trace_forensik_lfm3_pure_kv_128k_audit.json"
+      ],
+      "verified_keys": [
+        "ruler_v2:overall=71.53% vs Base 64.63% (0/2916 bleed)",
+        "ruler_1m_v3:n_chunks=93, avg_doc_tokens=1000045.3, recall=31.25% (closed_only=25.0%), niah_mq=87.5%, 2hop_rescue=RULER_1m_mq_01",
+        "pure_kv_128k:total_tokens=161513, natural_eos=52/52, strictly_unprompted_recall=194/223 (87.00%), dup8=1.48%"
+      ]
+    },
+    {
+      "claim_id": "T26_TRACK_R2_REV316I_BLIND_24H_END_HOLDOUT_N150",
+      "track": "R2_EBENE3_STRICTLY_BLIND_ONE_SHOT_HOLDOUT",
+      "section": "Section 5.13 (T26) & Table 26 (tab:t26_rev316i_holdout)",
+      "claim_summary": "Strictly blind one-shot 24h-end-holdout generalization on 100% frozen LFM3-1.7B (n=150 never-seen tasks, 0/1,342 bleed, 0 grader FPs, PASS_CLEAN): LCB 2025 [60:90] Base 14/30 (46.67%) -> 24/30 (80.00%, 10:0, p=0.00195, UB 25/30; combined [0:90] 67/90=74.44%, 27:0, p=1.49e-8); HMMT Feb 2025 Base 7/30 (23.33%) -> 17/30 (56.67%, 11:1, p=0.00635, 100% UB-capture); SuperGPQA stratified n=90 (A-J) Base 20/90 (22.22%) -> 34/90 (37.78%, 17:3, p=0.00258, UB 48/90); Aggregated Base 41/150 (27.33%) -> 75/150 (50.00%, +22.67 pp, 38:4, McNemar p=5.65e-8).",
+      "source_json": [
+        "<membran-symbiont>/reports/rev316/rev316i_holdout_lcb60_90_report.json",
+        "<membran-symbiont>/reports/rev316/rev316i_holdout_hmmt25_report.json",
+        "<membran-symbiont>/reports/rev316/rev316i_holdout_supergpqa_report.json",
+        "<membran-symbiont>/reports/rev316/trace_forensik_lfm3_blind_end_holdout_audit.json"
+      ],
+      "verified_keys": [
+        "holdout_lcb60_90:Base 14/30 -> 24/30 (80.00%, 10:0, p=0.00195)",
+        "holdout_hmmt25:Base 7/30 -> 17/30 (56.67%, 11:1, p=0.00635)",
+        "holdout_supergpqa:Base 20/90 -> 34/90 (37.78%, 17:3, p=0.00258)",
+        "holdout_agg:Base 41/150 (27.33%) -> 75/150 (50.00%, 38:4, p=5.65e-8, 0/1342 bleed, 0 grader FPs)"
+      ]
+    },
+    {
+      "claim_id": "T27_TRACK_R2_REV316_PRACTICAL_BREADTH",
+      "track": "R2_EBENE3_PRACTICAL_BREADTH",
+      "section": "Section 5.14 (T27) & Table 27 (tab:t27_rev316_breadth)",
+      "claim_summary": "Practical breadth on 100% frozen LFM3-1.7B (all 100%-trace PASS_CLEAN): Rev 3.16M IFEval (n=541, pure V51c) Base 218/541 (40.30%) -> 377/541 (69.69% strict, +29.39 pp, 164:5, p=2.982e-42; loose 71.16%, -12.5% tok, 0W/0L <896, 0/1082 bleed); Rev 3.16N BigCodeBench-Hard (n=148, blind) Base 9/148 (6.08%) -> 1-Pass 22/148 (14.86%, 15:2, p=0.00235) -> Blind-k=4 23/148 (15.54%, 16:2, p=0.00131) -> UB@4 41/148 (27.70%, 33:1, p=4.075e-9, 0/749 bleed); Rev 3.16O 18D External Router (n=240, 0% overlap) 177/180 (98.33% gated / 99.44% argmax), 0/36 NONE-FP, ML-24 F1 0.8713 (0.0014 ms/q); Rev 3.16L v8b Local RTX 5060 Ti 3D Observatory 0 JS err 57 meshes 4/4 WebGL & PulseBoard 6/6 zero-stub 9/24 pytest 3.08s (0/18 bleed).",
+      "source_json": [
+        "<membran-symbiont>/reports/rev316/rev316m_lfm3_ifeval_report.json",
+        "<membran-symbiont>/reports/rev316/trace_forensik_lfm3_ifeval_audit.json",
+        "<membran-symbiont>/reports/rev316/rev316n_lfm3_bigcodebench_hard_report.json",
+        "<membran-symbiont>/reports/rev316/trace_forensik_lfm3_bcb_hard_audit.json",
+        "<membran-symbiont>/reports/rev316/rev316o_decision_router_18d_n240_report.json",
+        "<membran-symbiont>/reports/rev316/trace_forensik_18d_router_n240_audit.json",
+        "<membran-symbiont>/reports/rev316/rev316l_v8_practical_proof_report.json",
+        "<membran-symbiont>/reports/rev316/trace_forensik_lfm3_practical_v8b_audit.json"
+      ],
+      "verified_keys": [
+        "ifeval:Base 218/541 (40.30%) -> V51c 377/541 (69.69%, 164:5, p=2.982e-42, 0/1082 bleed)",
+        "bcb_hard:Base 9/148 (6.08%) -> 1-Pass 22/148 -> Blind-k=4 23/148 (15.54%, 16:2) -> UB@4 41/148 (27.70%)",
+        "router_18d_n240:Single 177/180 (98.33% gated / 99.44% argmax), 0/36 NONE-FP, ML-F1 0.8713",
+        "local_5060ti_v8b:3D 0 JS err 57 meshes 4/4 WebGL; PulseBoard 6/6 zero-stub 9/24 pytest 3.08s"
+      ]
+    },
+    {
+      "claim_id": "T28_MEMBRAN_V2_WEG_B_POC0_TO_POC15",
+      "track": "STRICTLY_SEPARATED_MEMBRAN_V2_WEG_B",
+      "section": "Section 6.1 (T28) & Table 28 (tab:t28_membran_v2)",
+      "claim_summary": "Strictly separated MEMBRAN v2 Weg B (8.765M=0.50% external mantle, 100% frozen LFM3-1.7B SHA-256 33156da191d57c83, 0 host edits, 0 gradients/domain, 0 source prompt tokens, all PASS_CLEAN; PoC-14b vs PoC-15 M=4 strictly separated): PoC-12 120-bank 2.172s prefilter 16/16 M=4 15/16 (93.75%==Oracle), 115/119 real, 34/40 CF (p=1.164e-10); PoC-12b causal 2-stage 6G relay circuit (2G L14/22 collapses CF 34->0/40); PoC-14b all-time records 116/119 (97.48%, 37/40 exact; Real M=4 99/119=83.19%) & 36/40 CF (90.0% > Oracle 35/40, 36:0 two-sided exact McNemar p=2.910e-11, CF M=4 24/40=60.0%); PoC-14c ChronoFlow Blind-k=4 6/12 == TEXT_CASSETTE 6/12 (+1,779 tok) vs Base 0/12; PoC-15 first 0-JS-error 4/4 WebGL 3D Chromium render from pure binary zero-grad .mv2c (Astral 3D M1 & M4 12/12 symbols, 0 JS err, 9 meshes, ASTRAL_R170_LANTERN_V2, diff03=19.42/16.86 vs Base 0/4 blank; PoC-15 Real M=1/4 114/119=95.80% / 90/119=75.63%, CF M=1/4 36/40=90.0% / 21/40=52.5%, PY-Harm 10/12 parity).",
+      "source_json": [
+        "<membran-symbiont>/state/paper_triage_membran_v2_arch.json",
+        "<membran-symbiont>/reports/membran_v2/membran_v2_poc12_universal_report.json",
+        "<membran-symbiont>/reports/membran_v2/trace_forensik_membran_v2_poc12_audit.json",
+        "<membran-symbiont>/reports/membran_v2/membran_v2_poc12b_ablation_report.json",
+        "<membran-symbiont>/reports/membran_v2/trace_forensik_membran_v2_poc12b_audit.json",
+        "<membran-symbiont>/reports/membran_v2/membran_v2_poc14b_showdown_report.json",
+        "<membran-symbiont>/reports/membran_v2/trace_forensik_membran_v2_poc14b_audit.json",
+        "<membran-symbiont>/reports/membran_v2/membran_v2_poc14c_verified_report.json",
+        "<membran-symbiont>/reports/membran_v2/trace_forensik_membran_v2_poc14c_audit.json",
+        "<membran-symbiont>/reports/membran_v2/membran_v2_poc15_verified_report.json",
+        "<membran-symbiont>/reports/membran_v2/trace_forensik_membran_v2_poc15_audit.json"
+      ],
+      "verified_keys": [
+        "poc12:120-bank 2.172s, prefilter 16/16, M=4 15/16 (93.75%), 115/119 real, 34/40 CF (p=1.164e-10)",
+        "poc12b:FULL_6G 34/40 CF -> 3G Three.js 64->19/67 -> 2G L14/22 0/40 CF",
+        "poc14b:116/119 (97.48%, 37/40 exact), 36/40 CF (90.0% > 35/40 Oracle, two-sided p=2.910e-11), PY-Harm 11/12 vs 10/12",
+        "poc14c:ChronoFlow Blind-k=4 6/12 (0 extra tok) == TEXT_CASSETTE 6/12 (+1779 tok) vs Base 0/12",
+        "poc15:Astral 3D M1 & M4 12/12 symbols, 0 JS err, 9 meshes, 4/4 WebGL views (diff03 19.42/16.86) vs Base 0/4 blank"
+      ]
+    },
+    {
+      "claim_id": "T29_MEMBRAN_V2_NATIVE_CPP_V2_SM120A_RTX5060TI",
+      "track": "STRICTLY_SEPARATED_MEMBRAN_V2_WEG_B_CPP",
+      "section": "Section 6.2 (T29), Table 29 (tab:t29_cpp_5060ti), & Negatives #17-#18",
+      "claim_summary": "100% Native C++/llama.cpp sm_120a MEMBRAN v2 Engine & C++ v2 L14+L22+Lex Prefilter live on local RTX 5060 Ti 16 GB (0 PyTorch at runtime, 0 host edits, 0 CU): Base 111.84 tok/s (8.9417 ms/tok), 0-cassette & post-clear max_logit_diff=0.00000000; matched S=512 live bench FULL_6G (PoC-14b) 107.59 tok/s (9.2944 ms/tok, +4.09%) vs Sparse 2G (PoC-17 L14+L22) 110.46 tok/s (9.0527 ms/tok, +1.40%) -- only ~2.6% speed diff (+0.242 ms/tok) for +77.5 pp CF; FULL_6G M=1 chrono_store 108.21 tok/s (+0.300 ms / +3.35%, 8.21x faster port overhead vs PyTorch, STORE 2/2 & 4/4 ChronoFlow token-parity); 1.46K solar_kit 105.21 tok/s (+6.30%) / 1.30K Astral 3D 105.20 tok/s (12/12, 0 JS err, 4/4 WebGL); C++ v2 L14+L22+LexicalSketch (4096-dim) upgrades blind 120-bank prefilter from v1 H0 (0/7 Top-1, 3/7 Top-4, 43.80s) to 7/7 (100.0%) Top-4 & 5/7 (71.43%) Top-1 in 42.73s (356.1 ms/cass, 0 PyTorch), preserving M=1 (Astral 12/12 @ 105.19 tok/s, STORE 2/2 @ 108.15 tok/s) while exposing same-domain sibling bleed under M=4 (Astral 12->0/12, STORE 2->0/2).",
+      "source_json": [
+        "<membran-symbiont>/state/membran_v2_cpp_llama_port_design.json",
+        "<membran-symbiont>/reports/membran_v2/membran_v2_cpp_rtx5060ti_bench_report.json",
+        "<membran-symbiont>/reports/membran_v2/membran_v2_cpp_120bank_e2e_rtx5060ti_report.json",
+        "<membran-symbiont>/reports/membran_v2/membran_v2_cpp_120bank_e2e_v2_l14l22lex_report.json",
+        "<membran-symbiont>/reports/membran_v2/trace_forensik_membran_v2_poc15_audit.json",
+        "<membran-symbiont>/reports/membran_v2/trace_forensik_membran_v2_poc16_audit.json"
+      ],
+      "verified_keys": [
+        "base:111.84 tok/s (8.9417 ms/tok), 0-cassette/clear max_logit_diff=0.00000000",
+        "matched_s512:Sparse 2G 110.46 tok/s (9.0527 ms, +1.40%) vs FULL_6G 107.59 tok/s (9.2944 ms, +4.09%)",
+        "full_6g_m1_chrono_store:108.21 tok/s (+0.300 ms / +3.35%), STORE 2/2, 4/4 token-parity",
+        "full_6g_m1_3d:solar_kit 105.21 tok/s (+6.30%), Astral 105.20 tok/s (12/12, 0 JS err, 4/4 WebGL)",
+        "cpp_v2_l14l22lex:prefilter_top4=7/7 (100%), prefilter_top1=5/7 (71.43%), 42.728s/120 docs, 0 PyTorch, M=4 sibling bleed Astral 12->0/12 & STORE 2->0/2"
+      ]
+    },
+    {
+      "claim_id": "T30_MEMBRAN_V2_POC16_REPO_POC17_2G_LAW_POC18_FALSIFICATION",
+      "track": "STRICTLY_SEPARATED_MEMBRAN_V2_WEG_B",
+      "section": "Section 6.3 (T30), Table 30 (tab:t30_membran_v2_poc16_18), & Negative #18",
+      "claim_summary": "Strictly separated MEMBRAN v2 Weg B PoC-16..18 (100% frozen LFM3-1.7B SHA-256 33156da191d57c83, 100% trace-forensik audited, 0 metric discrepancies): (1) PoC-16 VortexOps 16-file unseen repo in 120-file bank (2.243s zero-grad compile, 235.96 MB, 0 retraining on PoC-15): framed strictly vs BASE 0/24, PREFILTER_EXACT hits 7/24 Pass@1/Blind-k=4 (Single 7/16=43.75%, Cross 0/8, UB@4 9/24 [Single 9/16=56.25%], 8/8=100% verbatim error constants on k=0 at 0 extra prompt tok) & BANK120_M4 3/24 (UB@4 5/24); transparently discloses TEXT_CASSETTE 0/24 (UB@4 2/24) as invalidated by max_new=240 unclosed <think> truncation on 40/48 candidates; (2) PoC-17 dedicated 2G (L14+L22) from-scratch compiler (2.92M=0.1689% host, 78.65 MB 120-bank = 3.0x smaller, 1,400 steps ending gold_loss 0.1802): Real M=1 97/119 (81.51%), Real M=4 56/119 (47.06%), Zero-Prior CF M=1 5/40 (12.5% vs FULL_6G 36/40=90.0%), VortexOps 0/24, PY-Harm 10/12 parity -- proving mechanistically that 2G suppresses priors (36/40 non-reversions) and recalls digits (6/8 ports, 8/8 error suffixes) but suffers 31/40 (77.5%) BPE multi-subword blurs without L2/6/10/18 relays (paired with PoC-12b & matched S=512 110.46 vs 107.59 tok/s); (3) PoC-18 Hard-Sibling Negative Mining (750 steps, 290/290 raw outputs audited, 0/290 own bleed): honest falsification NO_GO vs PoC-15 (VortexOps 7/24->0/24, CF M=1 36/40->29/40=-17.5pp, Real M=1 111/119, Astral M=1 11/12, ChronoFlow M=1 4/8 vs ALL4_M4 0/8, PY-Harm 10/12) + critical trace-forensik correction proving script solar_sibling_bleed=false on ASTRAL_HARD_SIBLING_M4 (5/12) was a narrow-regex false negative (mountStudioRig & coreGlowHex still bled in raw text), causally justifying Top-1->M=1 routing + sub-ms swapping for same-domain structural siblings.",
+      "source_json": [
+        "<membran-symbiont>/reports/membran_v2/membran_v2_poc16_multifile_repo_report.json",
+        "<membran-symbiont>/reports/membran_v2/trace_forensik_membran_v2_poc16_audit.json",
+        "<membran-symbiont>/reports/membran_v2/membran_v2_poc17_2g_scratch_report.json",
+        "<membran-symbiont>/reports/membran_v2/trace_forensik_membran_v2_poc17_audit.json",
+        "<membran-symbiont>/reports/membran_v2/membran_v2_poc18_hard_sibling_report.json",
+        "<membran-symbiont>/reports/membran_v2/trace_forensik_membran_v2_poc18_audit.json"
+      ],
+      "verified_keys": [
+        "poc16:BASE 0/24 vs PREFILTER_EXACT 7/24 (Single 7/16, UB@4 9/24, 8/8 error constants on k0), M=4 3/24 (UB@4 5/24), TEXT_CASSETTE 0/24 invalidated by 40/48 <think> truncation",
+        "poc17:2.92M (0.1689%), 78.65 MB 120-bank, Real M1 97/119 (81.51%), Real M4 56/119 (47.06%), CF M1 5/40 (12.5%), VortexOps 0/24, 36/40 non-reversions, 31/40 BPE subword blurs, 1400 steps gold_loss 0.1802",
+        "poc18:NO_GO vs PoC-15 -- VortexOps 0/24, CF M1 29/40 (72.5%), Real M1 111/119, Astral M1 11/12 / M4 5/12 (true solar_bleed mountStudioRig+coreGlowHex correcting report false negative), ChronoFlow M1 4/8 vs ALL4_M4 0/8"
+      ]
+    },
+    {
+      "claim_id": "T31_MEMBRAN_V2_POC19_20_MEGABANK_1024_INT8_BTGECR_AND_CPP_V3",
+      "track": "STRICTLY_SEPARATED_MEMBRAN_V2_WEG_B",
+      "section": "Section 6.4 (T31), Table 31 (tab:t31_membran_v2_megabank_cpp3), & Negative #19",
+      "claim_summary": "MEMBRAN v2 Weg B PoC-19, PoC-20 & Native C++ v3 (100% frozen LFM3-1.7B SHA-256 33156da191d57c83, 0 host edits, 0 text in prompts, all PASS_CLEAN): PoC-19 1,024-sidechain multi-ecosystem megabank (20.433s, 19.95 ms/SC, 13 ecosystems, 666,659 tok), lossless symmetric INT8 (1,030.53 MB vs 2,029.36 MB = 1.969x, 77/80=96.25% bit-identical, Real 114/119, CF 37/40=92.5% > Oracle 35/40, PY-Harm 11/12, KL=0.001393), pure-latent BTG-ECR v3 (Astral Hard-M4 0->12/12 0 bleed, ChronoFlow ALL4 M=4 0->3/8 bk4 / 4/8 ub4, blind N=1,024 VortexOps 5/24 bk4 / 7/24 ub4 vs TEXT_CASSETTE_FAIR_1024 4/24 bk4 / 14/24 ub4, Polyglot zero-shot 30/80 vs Base 5/80); PoC-20 L14+L22+IDF-Lex on N=1,024 (18->27/30=90.0% Top-1, 29/30=96.67% Top-4, 6/6 Cross-6, VortexOps Single-8 2->6/8), Polyglot 67/80 (83.75% == Oracle, 7/16 exact 5/5, first live g++ C++20 PG_CPP_04_CIPHER & live node-ESM PG_JS_04_GUARD in BTG-M4), VortexOps 9/24 bk4 / 15/24 ub4 incl. first single-pass 2-file cross-pass VX_12 2/2, ChronoFlow ALL4 M=4 5/8 bk4 / 8/8 ub4, honest falsification of Slot-Dedup (7/16->0/16) and 3/5 retention gate keeping PoC-15 as champion (CF 35/40, Astral 11/12); Native C++ v3 (RTX 5060 Ti, 0 PyTorch): MV2C v2 INT8 139.48 MB (1.97x smaller, 49.43s, lossless M=1 Astral 12/12 @ 105.22 tok/s & STORE 2/2 @ 108.07 tok/s), L14+L22+IDF-Lex 7/7 Top-4 & 5/7 Top-1, PoC-21 Relevance-Off-Switch tau=0.18 (7/7 in-domain 0.204-0.312 vs 0/3 off-domain FP 0.115-0.151, 3/3 bit-identical to Base), honest M=4 cross-language prose distractor boundary.",
+      "source_json": [
+        "<membran-symbiont>/reports/membran_v2/membran_v2_poc19_megabank_report.json",
+        "<membran-symbiont>/reports/membran_v2/trace_forensik_membran_v2_poc19_audit.json",
+        "<membran-symbiont>/reports/membran_v2/membran_v2_poc20_polyglot_cross_report.json",
+        "<membran-symbiont>/reports/membran_v2/trace_forensik_membran_v2_poc20_audit.json",
+        "<membran-symbiont>/reports/membran_v2/membran_v2_cpp_120bank_e2e_v3_btgecr_int8_report.json",
+        "<membran-symbiont>/reports/membran_v2/trace_forensik_membran_v2_poc23_audit.json"
+      ],
+      "verified_keys": [
+        "poc19:1024 sidechains in 20.433s (19.95 ms/SC), INT8 1030.53 MB (1.969x), Real 114/119, CF 37/40, Astral M4 12/12 0 bleed, VortexOps 5/24 bk4 vs Text 4/24 bk4",
+        "poc20:IDF-Lex N=1024 Top-1 27/30 (90.0%), Top-4 29/30, Cross 6/6, Polyglot 67/80==Oracle, VortexOps 9/24 bk4 / 15/24 ub4 (VX_12 2/2), CF ALL4 M4 5/8 bk4 / 8/8 ub4, Slot-Dedup 7/16->0/16 falsified, retention 3/5 (PoC-15 stays champion)",
+        "cpp_v3:MV2C v2 INT8 139.48 MB (49.43s), M=1 Astral 12/12 @ 105.22 tok/s & STORE 2/2 @ 108.07 tok/s, L14+L22+IDF-Lex 7/7 Top-4 / 5/7 Top-1, Relevance-Off-Switch tau=0.18 0/3 FP & 3/3 bit-identical"
+      ]
+    },
+    {
+      "claim_id": "T32_MEMBRAN_V2_POC21_BCB_HARD_GATE_AND_POC22_TASTE_TOMOGRAPHY",
+      "track": "STRICTLY_SEPARATED_MEMBRAN_V2_WEG_B",
+      "section": "Section 6.5 (T32), Table 32 (tab:t32_poc21_poc22_taste), & Negative #20",
+      "claim_summary": "PoC-21 & PoC-22 (100% frozen LFM3-1.7B SHA-256 33156da191d57c83, 0 host edits, PASS_CLEAN): PoC-21 BigCodeBench-Hard (v0.1.4, n=148, 1,024-INT8 real Python library megabank compiled in 28.738s, 593.87 MB INT8, 0% BCB overlap, 748/748 traces): ARM_1 V2-Only 12/148 (8.11%, 44.59% closure) vs Base 9/148 (6.08%, 25.68% closure, 7:4 p=0.5488); honest ARM_3 ungated stacking 12/148 vs Rev 3.16N 23/148 (1:12, p=0.00342), stratified lib_match=True n=44 neutral 3 vs 4 (p=1.0) vs lib_match=False n=104 9 vs 19 (p=0.00635, 67/600 unclosed fences + 5 foreign imports) proving strict relevance-gating necessity. PoC-22 24-layer Taste Tomography (0 training, 0 backprop, 56/56 raw outputs + 20 Chromium 3D HTMLs): Micro-93 Top-2 L22 & L2 Global-GQA 95.83% held-out pair-acc, Macro-20 100% AUC across all 24 layers, r_eff=3.0-3.6 (E@8 93-96%), 89-94% in P_null; causal dissociation against ungated additive steering (off-context KL 0.070677-0.11096, PY-Harm 10->9/12, 0/20 Chromium 3D).",
+      "source_json": [
+        "<membran-symbiont>/reports/membran_v2/membran_v2_poc21_bcb_hard_report.json",
+        "<membran-symbiont>/reports/membran_v2/trace_forensik_membran_v2_poc21_audit.json",
+        "<membran-symbiont>/reports/membran_v2/membran_v2_poc22_taste_tomography_report.json",
+        "<membran-symbiont>/reports/membran_v2/trace_forensik_membran_v2_poc22_audit.json"
+      ],
+      "verified_keys": [
+        "poc21:1024-INT8 Python libs 593.87 MB in 28.738s, ARM_1 12/148 vs Base 9/148, ARM_3 12/148 vs Rev 3.16N 23/148 (1:12 p=0.00342; lib_match=False 9 vs 19 p=0.00635)",
+        "poc22:Micro-93 Top-2 L22 & L2 Global-GQA 95.83% pair-acc, Macro-20 100% AUC all 24L, r_eff=3.0-3.6, 89-94% P_null, ungated steering KL 0.0707-0.1110, PY-Harm 9/12, 0/20 WebGL"
+      ]
+    },
+    {
+      "claim_id": "T33_MEMBRAN_V2_POC23_CONSTRUCTIVE_TASTE_CRITIC_AND_NULLPORT",
+      "track": "STRICTLY_SEPARATED_MEMBRAN_V2_WEG_B",
+      "section": "Section 6.6 (T33), Table 33 (tab:t33_poc23_constructive), & Negative #21",
+      "claim_summary": "PoC-23 Constructive Exploitation of the L22+L2 Taste Space (Directive 3e26d7, 100% frozen LFM3-1.7B SHA-256 33156da191d57c83, 0 host edits, 228/228 JSONL rows PASS_CLEAN, 0/100 bleed, 0 discrepancies): Arm A1 BigCodeBench-Hard n=148 archived Rev 3.16N k=4 pools (592 cands, 0.0 Host-KL, 0% BCB supervision): Zero-Shot L22+L2 Taste-Critic (fit solely on pack_v58+spatial_64) lifts Rev 3.16N 23/148 (15.54%) to 30/148 (20.27%, +7 tasks, 73.17% of UB@4 41/148, 11:4 McNemar p=0.1185, 3.33x Base 9/148), beating BLIND_MEAN_LOGP (26/148), BLIND_DEEPCONF_BOTTOM10 (28/148), random blind-ok (24.42/148), and 5-fold OOF (25-26/148); Arm A2 Unseen 3D max_new=2500 k=8 (CPU SwiftShader Chromium + medien_pruefen.py): BASE k0 0/4 & Pure Critic 0/4 vs Blind-0Err+Critic 2/4 technically non-blank 0-JS-err renders (4/32 cands), visually 1/4 recognizable dark dome (Observatory k7; k4 better lit) & 1/4 white pier polygon only; Arm B Gated Null-Slot Taste-Port (1.60M=0.09% host, SWA L12/16/20 vs Global L14/18/22): cuts off-context KL 71-161x vs PoC-22 to 0.000998 (SWA) & 0.000690 (Global), holds PY-Harm 10/12 exact Base parity (9/12 SWA & 10/12 Global bit-identical, null_off 0.9979/0.9994), flips held-out Micro-24 (+0.1730 -> +0.6225 SWA / +0.5321 Global [87.5% pref]) and Macro-6 (-1.4743 [33.3%] -> +1.2809 [66.7%] SWA / +0.2243 [50.0%] Global), while honestly remaining 0/4 on free-form 3D HTML generation (SWA DPO self-critique prose drift; Global empty HTML chrome / 24x addToParent loop).",
+      "source_json": [
+        "<membran-symbiont>/reports/membran_v2/membran_v2_poc23_taste_constructive_report.json",
+        "<membran-symbiont>/reports/membran_v2/trace_forensik_membran_v2_poc23_audit.json"
+      ],
+      "verified_keys": [
+        "arm_a1:ARM_A1_ZEROSHOT_TASTE_L22_L2=30/148 (20.27%, +7 vs Rev 3.16N 23/148, 73.17% UB@4 41/148, 11:4 p=0.118469, 0.0 Host-KL) vs LogP 26/148, DeepConf 28/148, OOF5 25-26/148",
+        "arm_a2:BASE k0 0/4, Pure L22+L2 0/4, Blind-0Err+Critic 2/4 tech / 1/4 visual dark dome (Observatory k7; k4 visually better lit)",
+        "arm_b:SWA L12/16/20 KL=0.000998 (9/12 bit-id PY-Harm 10/12), Micro +0.62247, Macro +1.28093 (66.7%); Global L14/18/22 KL=0.000690 (10/12 bit-id PY-Harm 10/12), Micro +0.5321 (87.5%), Macro +0.2243 (50.0%); free 3D gen 0/4"
+      ]
+    }
+  ],
+  "abnahme": [
+    {
+      "kriterium": "Lebendes akademisches LaTeX-Manuskript membran_paper.tex (Version 14: Track R1 V11-Rev 1.8 & Rev 3.9A V51d + strikt getrennte Track R2 / Ebene 3 Rev 1.9-3.16O + strikt getrennte MEMBRAN v2 Weg B Sektion T28-T33 inkl. PoC-0..23, C++ v3 INT8/Off-Switch & Direktive 3e26d7) vollstaendig aktualisiert",
+      "erfuellt": true,
+      "ergebnis": "membran_paper.tex auf Version 14 aktualisiert (33 booktabs-Tabellen T1-T33, strikte Trennung Track R1 vs Track R2 vs MEMBRAN v2 Weg B, 21 ehrliche Negativ-Befunde, 10 Completed Release Milestones, 0 Syntax-/Balance-/Tabellenspalten-/Non-ASCII-Fehler).",
+      "beleg": "<membran-symbiont>/paper/membran_paper.tex"
+    },
+    {
+      "kriterium": "BibTeX-Bibliographie references.bib mit gueltigen Eintraegen fuer alle 58 im Manuskript zitierten Referenzen (inkl. IFEval, BigCodeBench, ANCHOR, TokenMem, CAS)",
+      "erfuellt": true,
+      "ergebnis": "references.bib mit 58 BibTeX-Eintraegen; 58/58 im Manuskript zitierte Schluessel vorhanden (0 fehlende Zitate, 0 ungenutzte Eintraege).",
+      "beleg": "<membran-symbiont>/paper/references.bib"
+    },
+    {
+      "kriterium": "Claim-zu-JSON-Belegmatrix state/paper_v1_abnahme.json mit 100% programmatisch verifizierten Zahlen aus Repo-JSONs (Rev 3.16L-O & MEMBRAN v2 PoC-0..23 + C++ v3), 0 lokale .md-Dateien im Repo",
+      "erfuellt": true,
+      "ergebnis": "state/paper_v1_abnahme.json auf Version 14 erweitert (T28-T33 + Negativ-Befunde #18-#21); alle PASS_CLEAN-Audits inkl. PoC-19..23 & C++ v3 sauber gesynct; 0 .md-Dateien im Repo.",
+      "beleg": "<membran-symbiont>/state/paper_v1_abnahme.json"
+    }
+  ]
+}
