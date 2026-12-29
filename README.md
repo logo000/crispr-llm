@@ -1,27 +1,26 @@
 # CRISPR-LLM
 
-**CRISPR-LLM explores how to correct recurring mistakes and keep facts up to date without retraining a language model.**
+**Activation imprinting helps a language model use knowledge and skills it already has.**
 
-An [*imprint*](docs/MATHEMATICS.md) is a correction you can switch on and off.
-When the model's internal signals (its *activations*) match a chosen pattern,
-the imprint changes what the model is likely to write next.
-The model's weights stay unchanged.
+A model can get stuck even on a task it knows how to solve. When its internal
+signals (*activations*) match a chosen pattern, an [*imprint*](docs/MATHEMATICS.md)
+makes a different continuation more likely. You can switch this correction
+on and off. The model's trained weights stay unchanged.
 
 ## What is this useful for?
 
-- **Get a model out of a loop.** In [one HTML task](docs/QWEN35_4B_BENCHMARKS.md#2-stage-progression-s0-baseline-to-s3-holo-v14),
-  Qwen3.5-4B produced 22,713 characters of repetitive text and no HTML.
-  With the correction enabled, it produced a page that passed the rendering
-  test. The same experiment found no change on three control prompts.
-- **Remove outdated facts selectively.** If a support number changes, you
-  want to remove the old number and keep the rest of the directory.
-  The [V50 memory test](docs/QWEN35_4B_BENCHMARKS.md#4-dark-space-scaling-v42--v48--v50)
-  found no measurable change in 4,000 entries after removing 1,000 others.
-  This works on facts added through imprinting. The model retains what it
-  learned during pretraining.
+**Qwen3.5-4B could already write HTML.** It passed three of six
+[rendering tests](docs/QWEN35_4B_BENCHMARKS.md#2-stage-progression-s0-baseline-to-s3-holo-v14)
+on its own. On one of the remaining tasks (`T01`), the same prompt produced
+two very different outcomes.
 
-A new prompt can still trigger an unintended correction. Test both the
-behavior you want to change and the responses you want to preserve.
+- **Without the imprint**, the model repeated itself for 22,713 characters
+  and produced no HTML.
+- **With the imprint**, it produced a page that passed the rendering test.
+
+The imprint helped the model use its existing HTML skills on a prompt where
+it had previously stalled. The experiment found no change on three control
+prompts. New prompts can still trigger unintended corrections.
 
 > **Note:** This research is being published openly as-is rather than left in a drawer. There is no further time to maintain or expand it — if any of these implementations, measurements, or negative results help someone else, great; if not, that is fine too.
 
@@ -29,8 +28,15 @@ behavior you want to change and the responses you want to preserve.
 
 ## Quickstart
 
-Try selective removal with Python and NumPy. The [demo](examples/minimal_nullspace_imprint.py)
-uses synthetic data, so you can run it without downloading a model.
+The [NumPy demo](examples/minimal_nullspace_imprint.py) covers a **separate memory experiment**.
+Can we remove selected associations from a memory while preserving the rest?
+The [V50 test](docs/QWEN35_4B_BENCHMARKS.md#4-dark-space-scaling-v42--v48--v50)
+reported no measurable change in 4,000 entries after removing 1,000 others.
+These numbers describe the contents of that memory. They do not measure
+changes in the model's knowledge.
+
+Run the smaller example with Python and NumPy. It uses synthetic vectors
+and runs without a language model.
 
 ```bash
 python3 examples/minimal_nullspace_imprint.py
@@ -77,7 +83,7 @@ For the implementation details, see [gradient-free activation editing](docs/MATH
 - **Context Extension (Exact N4 Host-KV & 1M-Token BasinKV):** [docs/CONTEXT_EXTENSION.md](docs/CONTEXT_EXTENSION.md)
 - **Output / Generation Extension & Patched `llama.cpp` Engine:** [docs/OUTPUT_EXTENSION_AND_ENGINE.md](docs/OUTPUT_EXTENSION_AND_ENGINE.md)
 - **Patched `llama.cpp` Engine Hooks:** [llama_cpp_patch/README.md](llama_cpp_patch/README.md) (`+717/-3` unified patch against `8e23278`, `llama-membran.{cpp,h}`, `llama-qwen35-{gfm,loop}.{cpp,h}`, and `5` native C++ tools)
-- **Runnable Demo:** [examples/minimal_nullspace_imprint.py](examples/minimal_nullspace_imprint.py)
+- **Synthetic memory demo** [examples/minimal_nullspace_imprint.py](examples/minimal_nullspace_imprint.py)
 - **Mathematics:** [docs/MATHEMATICS.md](docs/MATHEMATICS.md) & [docs/M1_KAPAZITAET.md](docs/M1_KAPAZITAET.md)
 - **Dark-Space, 1M BasinKV, SplitProtoVault & Public SOTA:** [docs/DARKSPACE_AND_CONTEXT.md](docs/DARKSPACE_AND_CONTEXT.md)
 - **Qwen-3.5-4B HOLO / N5 / Phase 11–12:** [docs/QWEN35_4B_BENCHMARKS.md](docs/QWEN35_4B_BENCHMARKS.md)
@@ -90,7 +96,7 @@ For the implementation details, see [gradient-free activation editing](docs/MATH
 
 ## Proven Boundaries & Negative Evidence
 
-1. **Unlocks latent capability — does not invent missing algorithms:** Surgical activation editing breaks loops, fixes local API/formatting traps, and stores/unlearns facts cleanly, but cannot synthesize absent global algorithms.
+1. **Imprinting draws on existing capabilities.** The experiments show how targeted corrections can break loops and resolve local API or formatting errors. They provide no evidence that imprinting teaches the model a missing algorithm.
 2. **Dynamic batch-compaction drift:** `B=8 -> 1` dynamic compaction with `LLAMA_FLASH_ATTN_TYPE_AUTO` introduces floating-point rounding drift across untouched slots when another slot terminates early/late. Always validate stability in fixed solo mode (`B=1`).
 3. **Quantization transfer:** `BF16` activation keys do not transfer 1:1 to `Q4` without native refitting (`~10x` scale shift).
 4. **Always-on ungated adapters fail:** Ungated adapters collapse under the KKT silence trade-off (`0/1,080` held-out operating points).
